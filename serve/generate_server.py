@@ -695,6 +695,15 @@ def _startup() -> None:
     else:
         raise ValueError("MOTION_BACKEND must be mdm, dart, hymotion_lite or tacd_hymotion_lite")
     app.state.backend = backend
+    if backend == "hymotion_lite" and os.getenv("HYMOTION_PREWARM_FILE"):
+        from serve.hymotion_prewarm import fill_response_cache
+        try:
+            app.state.prewarm = fill_response_cache(os.environ["HYMOTION_PREWARM_FILE"],
+                app.state.hymotion,app.state.motion_cache,
+                lambda row:_hymotion_request(GenerateRequest(**row)))
+        except Exception:
+            app.state.hymotion.close()
+            raise
 
 
 @app.get("/health")
@@ -706,9 +715,19 @@ def health():
     if getattr(app.state, "backend", "mdm") == "dart":
         return {"status": "ok", "backend": "dart", "fps": app.state.dart.fps}
     if getattr(app.state, "backend", "mdm") == "hymotion_lite":
+        worker=getattr(app.state.hymotion,"process",None)
+        if worker is not None and worker.poll() is not None:
+            raise HTTPException(503,"HY worker exited; restart the service")
         return {"status":"ok", "backend":"hymotion_lite", "fps":30, "startup_s":app.state.hymotion.startup_s, "streaming_mode":"whole_sequence", "continuation_supported":False,
                 "default_sampling_steps":int(os.getenv("HYMOTION_DEFAULT_STEPS", "16")),
-                "response_cache_default":os.getenv("MOTION_CACHE", "0")=="1"}
+                "response_cache_default":os.getenv("MOTION_CACHE", "0")=="1",
+                "worker_handshake_wall_s":getattr(app.state.hymotion,"startup_wall_s",None),
+                "text_cache_default":os.getenv("HYMOTION_TEXT_CACHE", "1")=="1",
+                "dtype":os.getenv("HYMOTION_DTYPE", "fp32"),
+                "torch_compile":os.getenv("HYMOTION_TORCH_COMPILE", "0")=="1",
+                "startup_geometry":getattr(app.state.hymotion,"startup_geometry",{}),
+                "prewarm_requests":len(getattr(app.state,"prewarm",[])),
+                "prewarm_s":sum(x['elapsed_s'] for x in getattr(app.state,"prewarm",[]))}
     return {"status": "ok"}
 
 
@@ -752,13 +771,13 @@ def generate_stream(req: GenerateRequest):
         request = _tacd_request(req)
         def tacd_sequence():
             for chunk in app.state.tacd.chunks(request):
-                yield json.dumps(chunk, allow_nan=False)+"\n"
+                yield json.dumps(chunk, allow_nan=False, default=_json_array_default)+"\n"
         return StreamingResponse(tacd_sequence(), media_type="application/x-ndjson")
     if getattr(app.state, "backend", "mdm") == "hymotion_lite":
         request = _hymotion_request(req)
         def whole_sequence():
             for chunk in app.state.hymotion.chunks(request):
-                yield json.dumps(chunk, allow_nan=False)+"\n"
+                yield json.dumps(chunk, allow_nan=False, default=_json_array_default)+"\n"
         return StreamingResponse(whole_sequence(), media_type="application/x-ndjson")
     if getattr(app.state, "backend", "mdm") == "dart":
         request = _dart_request(req)
@@ -829,7 +848,9 @@ def _hymotion_request(req):
         steps = int(os.getenv('HYMOTION_DEFAULT_STEPS', '16'))
     if not 1 <= steps <= 100:
         raise HTTPException(400, "HY-Motion default steps must be 1..100")
-    data.update(num_frames=n,continue_from_previous=False,sampling_steps=steps)
+    data.update(num_frames=n,continue_from_previous=False,sampling_steps=steps,
+                seed=0 if data.get("seed") is None else data["seed"],
+                guidance_scale=data.get("guidance_scale") or 5.0)
     return data
 
 
@@ -839,3 +860,9 @@ def _tacd_request(req):
         raise HTTPException(400, "TACD distilled model requires sampling_steps=8")
     data['sampling_steps'] = 8
     return data
+
+
+def _json_array_default(value):
+    if isinstance(value,np.ndarray):return value.tolist()
+    if isinstance(value,np.generic):return value.item()
+    raise TypeError('Unsupported JSON value '+type(value).__name__)

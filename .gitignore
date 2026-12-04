@@ -170,3 +170,8 @@ stream_batch_outputs/
 
 /outputs/hymotion_production_20261204/
 /outputs/hymotion_production/
+
+/outputs/hymotion_perf_issue6_20261204/
+/outputs/hymotion_compile_cache/
+
+/outputs/hymotion_perf_issue6_release_20261204/

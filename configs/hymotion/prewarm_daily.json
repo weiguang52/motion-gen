@@ -1,0 +1,38 @@
+[
+  {
+    "text": "A person stands still and nods their head repeatedly.",
+    "num_frames": 90,
+    "seed": 0,
+    "sampling_steps": 16
+  },
+  {
+    "text": "A person stands still and waves their right hand.",
+    "num_frames": 90,
+    "seed": 0,
+    "sampling_steps": 16
+  },
+  {
+    "text": "A person stands still and waves their left hand.",
+    "num_frames": 90,
+    "seed": 0,
+    "sampling_steps": 16
+  },
+  {
+    "text": "A person transitions from standing to sitting on the floor.",
+    "num_frames": 90,
+    "seed": 0,
+    "sampling_steps": 16
+  },
+  {
+    "text": "A person sits on the floor and waves their right hand.",
+    "num_frames": 90,
+    "seed": 0,
+    "sampling_steps": 16
+  },
+  {
+    "text": "A person stands still.",
+    "num_frames": 90,
+    "seed": 0,
+    "sampling_steps": 16
+  }
+]

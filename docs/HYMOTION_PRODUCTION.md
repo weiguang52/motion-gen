@@ -50,3 +50,5 @@ curl -s -D headers.txt http://127.0.0.1:8018/generate \
 ```
 
 单元/协议测试不需要大模型；真实质量/耗时报告由issue #4/#5记录。启动健康信息应包含backend=hymotion_lite、default_sampling_steps=16、response_cache_default=true。回退时停止该服务并使用之前明确指定的后端启动命令，模型与旧数据保持原状。
+
+工程提速、文本缓存、可选compile及字典预热见[性能说明](HYMOTION_PERFORMANCE.md)。BF16和compile不默认启用。

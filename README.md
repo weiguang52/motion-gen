@@ -385,3 +385,5 @@ Optional HY-Motion Lite whole-sequence backend and 50/16/8-step audit: [document
 HY-Lite服务端动作缓存与TACD接入状态：[说明](docs/TACD_AND_RESPONSE_CACHE.md)。缓存默认关闭，命中与实际推理分开统计。
 
 当前正式选定的 **HY-Motion-Lite 16步＋LRU生产基线**：启动、默认参数和回退见[生产说明](docs/HYMOTION_PRODUCTION.md)。TACD不替换该基线。
+
+HY16严格一致FP32工程提速、可选编译和字典预热：[性能说明](docs/HYMOTION_PERFORMANCE.md)。生产脚本固定FP32，BF16不启用。

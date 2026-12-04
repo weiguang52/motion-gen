@@ -32,13 +32,13 @@ def forward_kinematics(local,rest,parents,translation):
     return xyz,world
 
 
-def export_chunk(rot6d,translation,rest,parents,text,meta):
+def export_chunk(rot6d,translation,rest,parents,text,meta,as_arrays=False):
     rotations=rot6d_to_matrix(rot6d)
     if rotations.ndim!=4 or rotations.shape[1] not in (22,52):raise ValueError('Expected [T,22/52,6] native rotations')
     local=rotations[:,:22];xyz,_=forward_kinematics(local,rest[:22],parents[:22],translation)
     n=len(xyz);root=local[:,0].copy();local=local.copy();local[:,0]=np.eye(3)
     yaw=np.unwrap(np.arctan2(root[:,0,2],root[:,2,2]))
-    arr=lambda x:np.asarray(x).tolist()
+    arr=lambda x:np.asarray(x) if as_arrays else np.asarray(x).tolist()
     return dict(backend='hymotion_lite',variant='HY-Motion-1.0-Lite',fps=30,segment_index=0,num_segments=1,segment_frames=n,segment_seconds=n/30,frames=n,seconds=n/30,text=text,motion=arr(xyz.transpose(1,2,0)),local_rot_mats=arr(local),head_rot_mats=arr(local[:,15]),left_wrist_rot_mats=arr(local[:,20]),right_wrist_rot_mats=arr(local[:,21]),global_orient=arr(root),transl=arr(translation),robot=dict(root_pos=arr(xyz[:,0]),root_rot_ang=arr(-yaw/2),root_yaw=arr(yaw),next_root_rot_ang=float(-yaw[-1]/2)),coordinate_system='right-handed Y-up metres; official fixed SMPL-H-order rig; native parent-local rotation basis; root identity in local_rot_mats',streaming_mode='whole_sequence',continuation_supported=False,meta=meta,done=True)
 
 EXTERNAL_RIG_BUFFERS=frozenset('body_model.'+name for name in ('v_template','j_template','skin_weights','skin_indices','parents'))
