@@ -387,3 +387,5 @@ HY-Lite服务端动作缓存与TACD接入状态：[说明](docs/TACD_AND_RESPONS
 当前正式选定的 **HY-Motion-Lite 16步＋LRU生产基线**：启动、默认参数和回退见[生产说明](docs/HYMOTION_PRODUCTION.md)。TACD不替换该基线。
 
 HY16严格一致FP32工程提速、可选编译和字典预热：[性能说明](docs/HYMOTION_PERFORMANCE.md)。生产脚本固定FP32，BF16不启用。
+
+HY16第二轮深度提速探针（分档RoPE、局部精度、GPU后处理、AB2与CFG末段消融）：[实验说明](docs/HYMOTION_DEEP_PROBES.md)。负责人已批准GPU后处理默认开启、生产脚本默认推荐编译；其余探针保持关闭。新的生产命令与回退见该说明。

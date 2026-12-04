@@ -76,6 +76,21 @@ class Runtime:
         if self.dtype=='bf16':network.to(dtype=torch.bfloat16)
         self.rope_cache=os.getenv('HYMOTION_ROPE_DEVICE_CACHE','1')=='1'
         self.rope_tables_moved=move_rotary_tables(network,self.device) if self.rope_cache else 0
+        from hymotion_experiments import Experiments
+        self.experiments=Experiments(self.pipeline)
+        self.gpu_post=os.getenv("HYMOTION_GPU_POST","1")=="1"
+        if self.gpu_post:
+            from hymotion_gpu_post import install_gpu_smoothing
+            install_gpu_smoothing(self.pipeline)
+        self.stage_times={}
+        original_decode=self.pipeline.decode_motion_from_latent
+        def timed_decode(*args,**kwargs):
+            torch.cuda.synchronize(self.device);tick=time.perf_counter()
+            self.stage_times["inference_s"]=tick-self.sample_started
+            result=original_decode(*args,**kwargs)
+            torch.cuda.synchronize(self.device);self.stage_times["postprocess_s"]=time.perf_counter()-tick
+            return result
+        if os.getenv("HYMOTION_PROFILE","0")=="1":self.pipeline.decode_motion_from_latent=timed_decode
         original_forward=network.forward
         def precision_forward(*args,**kwargs):
             with torch.autocast('cuda',dtype=torch.bfloat16,enabled=self.dtype=='bf16'):
@@ -84,7 +99,7 @@ class Runtime:
         self.forward_calls=0
         def counted(*args,**kwargs):
             self.forward_calls+=1
-            return compute(*args,**kwargs)
+            return self.experiments.forward(compute,*args,**kwargs)
         network.forward=counted
         self.compile_warmup_s=0.
         if self.compiled:
@@ -93,7 +108,9 @@ class Runtime:
                 hidden=self.pipeline.encode_text({'text':['A person stands still.']})
                 self.pipeline.validation_steps=16
                 self.profiled_cuda_graph_launches=None
-                for frames in (60,360):
+                for frames in (60,120,240,360) if self.experiments.trim!="off" else (60,360):
+                    self.experiments.prepare(frames,16)
+                    self.sample_started=time.perf_counter()
                     torch.compiler.cudagraph_mark_step_begin()
                     if frames==360 and os.getenv('HYMOTION_COMPILE_PROFILE','1')=='1':
                         with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA]) as profile:
@@ -125,17 +142,27 @@ class Runtime:
         t.cuda.synchronize(self.device);encoded=time.perf_counter()
         self.pipeline.validation_steps=steps
         self.forward_calls=0
+        self.experiments.prepare(n,steps)
         if self.compiled:t.compiler.cudagraph_mark_step_begin()
+        self.sample_started=time.perf_counter()
         output=self.pipeline.generate(text,[seed],n/30,cfg_scale=cfg,hidden_state_dict=hidden,length=n)
-        if self.forward_calls!=steps:raise RuntimeError('Euler model-call count mismatch')
+        if self.forward_calls!=steps:raise RuntimeError('Sampler model-call count mismatch')
         t.cuda.synchronize(self.device);generated=time.perf_counter()
         rot6d=output['rot6d'][0].numpy();translation=output['transl'][0].numpy()
         if len(rot6d)!=n:raise RuntimeError('HY returned unexpected frame count')
         meta=dict(sampling_steps=steps,model_forward_calls=self.forward_calls,seed=seed,guidance_scale=cfg,num_seeds=1,mesh_batch_frames=self.mesh_batch_frames,disable_rewrite=True,disable_duration_est=True,text_cache_hit=hit,text_cache_enabled=self.cache_enabled,text_encode_s=encoded-start,generate_decode_s=generated-encoded,aits_model_s=generated-start,native_rotation_joints=int(rot6d.shape[1]),predicted_finger_motion=False,postprocessing='upstream SLERP sigma1 + Savitzky-Golay11/poly5; one clip-global mesh-floor offset')
+        meta.update(self.stage_times)
+        meta.update(self.experiments.metadata())
+        meta["experimental_gpu_post"]=self.gpu_post
         meta.update(dtype=self.dtype,torch_compile=self.compiled,compile_warmup_s=self.compile_warmup_s,
                     fast_floor=self.fast_floor,ipc=self.ipc,rope_device_cache=self.rope_cache,rope_tables_moved=self.rope_tables_moved,compile_metrics=self.compile_metrics,fk_validation='startup',
                     fk_reference_max_abs_m=self.startup_fk_error)
-        chunk=export_chunk(rot6d,translation,self.rest,self.parents,text,meta,as_arrays=self.ipc=='npz')
+        geometry=None
+        if self.gpu_post:
+            from hymotion_gpu_post import export_geometry
+            geometry=export_geometry(rot6d,translation,self.rest,self.parents,self.device)
+        chunk=export_chunk(rot6d,translation,self.rest,self.parents,text,meta,as_arrays=self.ipc=='npz',precomputed_geometry=geometry)
+        meta['export_s']=time.perf_counter()-generated
         meta['worker_total_s']=time.perf_counter()-start
         chunk['native_rot6d']=rot6d if self.ipc=='npz' else rot6d.tolist()
         chunk['source_metadata']=dict(skeleton='official HY fixed 52-joint SMPL-H-order rig; first22 exported',parents=self.parents[:22].tolist(),rest_joints=self.rest[:22].tolist(),rotation_6d_convention='first two columns interleaved',no_rewrite=True,continuation_supported=False)

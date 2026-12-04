@@ -32,10 +32,18 @@ def forward_kinematics(local,rest,parents,translation):
     return xyz,world
 
 
-def export_chunk(rot6d,translation,rest,parents,text,meta,as_arrays=False):
-    rotations=rot6d_to_matrix(rot6d)
+def export_chunk(rot6d,translation,rest,parents,text,meta,as_arrays=False,precomputed_geometry=None):
+    if precomputed_geometry is None:rotations=rot6d_to_matrix(rot6d)
+    else:
+        if not np.array_equal(np.asarray(parents)[:22],PARENTS):raise ValueError("Invalid precomputed skeleton")
+        if np.asarray(translation).shape!=(len(rot6d),3) or not np.isfinite(translation).all():raise ValueError("Invalid precomputed translation")
+        rotations=np.asarray(precomputed_geometry[0],dtype=np.float32)
     if rotations.ndim!=4 or rotations.shape[1] not in (22,52):raise ValueError('Expected [T,22/52,6] native rotations')
-    local=rotations[:,:22];xyz,_=forward_kinematics(local,rest[:22],parents[:22],translation)
+    local=rotations[:,:22]
+    if precomputed_geometry is None:xyz,_=forward_kinematics(local,rest[:22],parents[:22],translation)
+    else:
+        xyz=np.asarray(precomputed_geometry[1],dtype=np.float32)
+        if local.shape!=(len(rot6d),22,3,3) or xyz.shape!=(len(rot6d),22,3) or not np.isfinite(xyz).all() or not np.isfinite(local).all():raise ValueError("Invalid precomputed GPU geometry")
     n=len(xyz);root=local[:,0].copy();local=local.copy();local[:,0]=np.eye(3)
     yaw=np.unwrap(np.arctan2(root[:,0,2],root[:,2,2]))
     arr=lambda x:np.asarray(x) if as_arrays else np.asarray(x).tolist()
