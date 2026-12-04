@@ -152,3 +152,21 @@ language_models/
 Agent/
 motion/
 stream_batch_outputs/
+
+# Optional DART runtime and generated acceptance artifacts
+/.dart-env/
+/vendor/DART/
+/vendor/DART_upstream/
+/outputs/dart_issue2_20261204/
+
+/outputs/dart_issue3_20261204/
+
+/vendor/hymotion_assets/
+/outputs/hymotion_issue4_20261204/
+
+/outputs/hymotion_hml_duration_20261204/
+/outputs/tacd_issue5_20261204/
+/vendor/tacd_assets/
+
+/outputs/hymotion_production_20261204/
+/outputs/hymotion_production/

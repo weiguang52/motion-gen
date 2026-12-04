@@ -97,6 +97,14 @@ class GenerateRequest(BaseModel):
         description="Override the number of new frames used for boundary smoothing.",
     )
 
+    use_cache: Optional[bool] = Field(None, description="Stateless /generate response cache; disabled by default")
+    sampling_steps: Optional[int] = Field(None, ge=1, le=100, description="HY-Motion flow sampling steps")
+    seed: Optional[int] = Field(None, ge=0, le=2147483646, description="DART request RNG seed")
+    hand_guard: Optional[bool] = Field(None, description="Override DART unilateral-hand check")
+    hand_guard_block_primitives: Optional[int] = Field(None, ge=1, le=4)
+    hand_guard_retries: Optional[int] = Field(None, ge=0, le=8)
+    guidance_scale: Optional[float] = Field(None, gt=0, le=20, description="DART CFG scale")
+
     if ConfigDict is not None:
         model_config = ConfigDict(extra="forbid")
     else:
@@ -664,16 +672,68 @@ app = FastAPI()
 
 @app.on_event("startup")
 def _startup() -> None:
-    app.state.mdm = _init_state()
+    backend = os.getenv("MOTION_BACKEND", "mdm").lower()
+    if backend == "dart":
+        from serve.dart_backend import DartBackend
+        app.state.dart = DartBackend()
+    elif backend == "hymotion_lite":
+        from serve.hymotion_backend import HYMotionBackend
+        app.state.hymotion = HYMotionBackend()
+        from serve.motion_cache import MotionResponseCache
+        app.state.motion_cache = MotionResponseCache(
+            int(os.getenv("MOTION_CACHE_ENTRIES", "64")),
+            int(os.getenv("MOTION_CACHE_BYTES", str(256*1024*1024))))
+    elif backend == "tacd_hymotion_lite":
+        from serve.tacd_backend import TACDBackend
+        from serve.motion_cache import MotionResponseCache
+        app.state.tacd = TACDBackend()
+        app.state.motion_cache = MotionResponseCache(
+            int(os.getenv("MOTION_CACHE_ENTRIES", "64")),
+            int(os.getenv("MOTION_CACHE_BYTES", str(256*1024*1024))))
+    elif backend == "mdm":
+        app.state.mdm = _init_state()
+    else:
+        raise ValueError("MOTION_BACKEND must be mdm, dart, hymotion_lite or tacd_hymotion_lite")
+    app.state.backend = backend
 
 
 @app.get("/health")
 def health():
+    if getattr(app.state, "backend", "mdm") == "tacd_hymotion_lite":
+        return {"status":"ok", "backend":"tacd_hymotion_lite", "fps":30,
+                "startup_s":app.state.tacd.startup_s, "streaming_mode":"whole_sequence",
+                "continuation_supported":False, "distilled_steps":8}
+    if getattr(app.state, "backend", "mdm") == "dart":
+        return {"status": "ok", "backend": "dart", "fps": app.state.dart.fps}
+    if getattr(app.state, "backend", "mdm") == "hymotion_lite":
+        return {"status":"ok", "backend":"hymotion_lite", "fps":30, "startup_s":app.state.hymotion.startup_s, "streaming_mode":"whole_sequence", "continuation_supported":False,
+                "default_sampling_steps":int(os.getenv("HYMOTION_DEFAULT_STEPS", "16")),
+                "response_cache_default":os.getenv("MOTION_CACHE", "0")=="1"}
     return {"status": "ok"}
 
 
 @app.post("/generate")
 def generate(req: GenerateRequest):
+    if getattr(app.state, "backend", "mdm") == "tacd_hymotion_lite":
+        request = _tacd_request(req)
+        enabled = req.use_cache if req.use_cache is not None else os.getenv("MOTION_CACHE", "0") == "1"
+        payload, cache_status = app.state.motion_cache.sample(
+            "tacd_hymotion_lite", request, app.state.tacd.sample, enabled=enabled)
+        return Response(content=payload, media_type="application/octet-stream", headers={
+            "Content-Disposition":"attachment; filename=results.npy", "X-Motion-Cache":cache_status})
+    if getattr(app.state, "backend", "mdm") == "hymotion_lite":
+        request = _hymotion_request(req)
+        enabled = req.use_cache if req.use_cache is not None else os.getenv("MOTION_CACHE", "0") == "1"
+        payload, cache_status = app.state.motion_cache.sample(
+            "hymotion_lite", request, app.state.hymotion.sample, enabled=enabled)
+        return Response(content=payload, media_type="application/octet-stream", headers={
+            "Content-Disposition":"attachment; filename=results.npy",
+            "X-Motion-Cache": cache_status})
+    if getattr(app.state, "backend", "mdm") == "dart":
+        payload = app.state.dart.sample(_dart_request(req))
+        return Response(content=payload, media_type="application/octet-stream",
+                        headers={"Content-Disposition": "attachment; filename=results.npy"})
+    _reject_dart_options(req)
     state = app.state.mdm
     with state.lock:
         payload = _sample(state, req)
@@ -686,5 +746,96 @@ def generate(req: GenerateRequest):
 
 @app.post("/generate_stream")
 def generate_stream(req: GenerateRequest):
+    if req.use_cache is not None:
+        raise HTTPException(400, "Response cache is available only on /generate")
+    if getattr(app.state, "backend", "mdm") == "tacd_hymotion_lite":
+        request = _tacd_request(req)
+        def tacd_sequence():
+            for chunk in app.state.tacd.chunks(request):
+                yield json.dumps(chunk, allow_nan=False)+"\n"
+        return StreamingResponse(tacd_sequence(), media_type="application/x-ndjson")
+    if getattr(app.state, "backend", "mdm") == "hymotion_lite":
+        request = _hymotion_request(req)
+        def whole_sequence():
+            for chunk in app.state.hymotion.chunks(request):
+                yield json.dumps(chunk, allow_nan=False)+"\n"
+        return StreamingResponse(whole_sequence(), media_type="application/x-ndjson")
+    if getattr(app.state, "backend", "mdm") == "dart":
+        request = _dart_request(req)
+        def events():
+            for chunk in app.state.dart.chunks(request):
+                yield json.dumps(chunk, allow_nan=False) + "\n"
+        return StreamingResponse(events(), media_type="application/x-ndjson")
+    _reject_dart_options(req)
     state = app.state.mdm
     return _stream_autoregressive(state, req)
+
+
+@app.on_event("shutdown")
+def _shutdown_dart():
+    if hasattr(app.state, "tacd"):
+        app.state.tacd.close()
+    if hasattr(app.state, "hymotion"):
+        app.state.hymotion.close()
+    if hasattr(app.state, "dart"):
+        app.state.dart.close()
+
+
+def _dart_request(req):
+    if req.use_cache is not None:
+        raise HTTPException(400, "Response cache is restricted to stateless /generate backends")
+    if req.sampling_steps is not None:
+        raise HTTPException(400, "sampling_steps is a HY-Motion option")
+    data = req.model_dump() if hasattr(req, "model_dump") else req.dict()
+    if bool(data.get("text")) == bool(data.get("texts")):
+        raise HTTPException(400, "Provide exactly one of text or texts")
+    texts = data.get("texts") or [data["text"]]
+    if any(not isinstance(x, str) or not x.strip() or len(x)>200 for x in texts):
+        raise HTTPException(400, "Each prompt must contain 1 to 200 characters")
+    if data.get("num_frames") and data.get("motion_length"):
+        raise HTTPException(400, "Provide num_frames or motion_length, not both")
+    if any(data.get(k) for k in ("lookahead_frames", "prefix_frames", "blend_frames")):
+        raise HTTPException(400, "DART uses primitive history; MDM prefix/blend/lookahead options are unsupported")
+    fps = app.state.dart.fps
+    frames = data.get("num_frames") or (round(data["motion_length"]*fps) if data.get("motion_length") else len(texts)*8)
+    if not 1 <= frames <= fps*120:
+        raise HTTPException(400, "DART request duration must be 1 frame to 120 seconds")
+    return data
+
+
+def _reject_dart_options(req):
+    if any(getattr(req, key) is not None for key in ("seed", "hand_guard", "hand_guard_retries", "guidance_scale", "hand_guard_block_primitives", "sampling_steps", "use_cache")):
+        raise HTTPException(400, "DART-specific request options require MOTION_BACKEND=dart")
+
+
+def _hymotion_request(req):
+    data = req.model_dump() if hasattr(req,"model_dump") else req.dict()
+    fields = req.model_fields_set if hasattr(req,"model_fields_set") else req.__fields_set__
+    if data.get("texts") is not None:
+        raise HTTPException(400,"HY-Motion supports one text, not a dynamic texts timeline")
+    if not data.get("text") or not data["text"].strip():
+        raise HTTPException(400,"Provide a nonempty text")
+    if "continue_from_previous" in fields and data["continue_from_previous"]:
+        raise HTTPException(400,"HY-Motion is stateless; continue_from_previous must be false")
+    if any(data.get(k) is not None for k in ("hand_guard","hand_guard_retries","hand_guard_block_primitives")) or any(data.get(k) for k in ("prefix_frames","blend_frames","lookahead_frames")):
+        raise HTTPException(400,"DART hand guard and MDM prefix/blend options are unsupported by HY-Motion")
+    if data.get("num_frames") and data.get("motion_length"):
+        raise HTTPException(400,"Specify num_frames or motion_length, not both")
+    n = data.get("num_frames") or round((data.get("motion_length") or 3)*30)
+    if not 20<=n<=360:
+        raise HTTPException(400,"HY-Motion requires 20..360 frames at 30fps")
+    steps = data.get('sampling_steps')
+    if steps is None:
+        steps = int(os.getenv('HYMOTION_DEFAULT_STEPS', '16'))
+    if not 1 <= steps <= 100:
+        raise HTTPException(400, "HY-Motion default steps must be 1..100")
+    data.update(num_frames=n,continue_from_previous=False,sampling_steps=steps)
+    return data
+
+
+def _tacd_request(req):
+    data = _hymotion_request(req)
+    if req.sampling_steps not in (None, 8):
+        raise HTTPException(400, "TACD distilled model requires sampling_steps=8")
+    data['sampling_steps'] = 8
+    return data

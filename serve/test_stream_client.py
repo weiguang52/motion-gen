@@ -44,6 +44,15 @@ def _build_args():
         type=float,
         help="Optional motion length for single-prompt streaming.",
     )
+    parser.add_argument("--session_id", default="default")
+    parser.add_argument("--reset_session", action="store_true")
+    parser.add_argument("--num_frames", type=int, default=0)
+    parser.add_argument("--sampling_steps", type=int, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--hand_guard", type=int, choices=[0,1], default=None)
+    parser.add_argument("--hand_guard_retries", type=int, default=None)
+    parser.add_argument("--hand_guard_block_primitives", type=int, choices=[1,2,3,4], default=None)
+    parser.add_argument("--guidance_scale", type=float, default=None)
     return parser.parse_args()
 
 
@@ -148,6 +157,14 @@ def _save_merged(out_dir, texts, fps, segment_motions, segment_hml_vecs, robot_r
 def main():
     args = _build_args()
     payload, texts = _build_payload(args)
+    payload.update(session_id=args.session_id, reset_session=args.reset_session)
+    for option in ("seed", "hand_guard", "hand_guard_retries", "hand_guard_block_primitives", "guidance_scale", "sampling_steps"):
+        value = getattr(args, option)
+        if value is not None:
+            payload[option] = bool(value) if option == "hand_guard" else value
+    if args.num_frames:
+        payload.pop("motion_length", None)
+        payload["num_frames"] = args.num_frames
     os.makedirs(args.out_dir, exist_ok=True)
 
     req = request.Request(
@@ -163,6 +180,7 @@ def main():
     robot_angles = []
     fps = None
     decode_state = None
+    dart_chunks = []
     try:
         with request.urlopen(req) as resp:
             while True:
@@ -173,6 +191,18 @@ def main():
                 if not line:
                     continue
                 payload = json.loads(line)
+                if payload.get("backend") in ("dart", "hymotion_lite", "tacd_hymotion_lite"):
+                    from serve.dart_backend import pack_chunks
+                    if dart_chunks and dart_chunks[-1]["done"]:
+                        raise SystemExit("Unexpected chunk after done")
+                    dart_chunks.append(payload)
+                    one = pack_chunks([dict(payload, segment_index=0, done=True)])
+                    one.update(segment_index=payload["segment_index"], num_segments=payload["num_segments"], done=payload["done"])
+                    np.save(os.path.join(args.out_dir, f"segment_{payload['segment_index']:03d}.npy"), one)
+                    print(f"saved backend segment {payload['segment_index']+1}/{payload['num_segments']}")
+                    continue
+                if dart_chunks:
+                    raise SystemExit("Backend changed during stream")
                 motion, decode_state, robot = _decode_hml_vec_chunk_stateful(
                     payload["hml_vec"],
                     state=decode_state,
@@ -198,6 +228,12 @@ def main():
     except error.URLError as exc:
         raise SystemExit(f"request failed: {exc}") from exc
 
+    if dart_chunks:
+        from serve.dart_backend import pack_chunks
+        result_path = os.path.join(args.out_dir, "results.npy")
+        np.save(result_path, pack_chunks(dart_chunks))
+        print(f"saved merged backend result to {result_path}")
+        return
     if not segment_motions:
         raise SystemExit("no segments were received from the streaming endpoint.")
 

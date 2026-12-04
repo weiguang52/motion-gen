@@ -375,3 +375,13 @@ python3 serve/benchmark_server.py \
   --runs 20 \
   --texts_path assets/example_dynamic_text_prompts.txt
 ```
+
+Optional DART backend, streaming protocol, setup and validation: [DART_BACKEND.md](docs/DART_BACKEND.md).
+
+Issue #3 adds optional unilateral-hand checking/retries; configuration, latency tradeoffs and JSON/NPY metadata are documented in docs/DART_BACKEND.md.
+
+Optional HY-Motion Lite whole-sequence backend and 50/16/8-step audit: [documentation](docs/HYMOTION_LITE_BACKEND.md).
+
+HY-Lite服务端动作缓存与TACD接入状态：[说明](docs/TACD_AND_RESPONSE_CACHE.md)。缓存默认关闭，命中与实际推理分开统计。
+
+当前正式选定的 **HY-Motion-Lite 16步＋LRU生产基线**：启动、默认参数和回退见[生产说明](docs/HYMOTION_PRODUCTION.md)。TACD不替换该基线。

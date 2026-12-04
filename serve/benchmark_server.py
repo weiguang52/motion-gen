@@ -39,6 +39,7 @@ def _build_args():
         type=float,
         help="Motion length for single-prompt benchmarking.",
     )
+    parser.add_argument("--reset_session", action="store_true", help="Reset before each measured request")
     return parser.parse_args()
 
 
@@ -155,15 +156,23 @@ def _benchmark_stream(base_url, payload, runs):
     first_chunk_times = []
     total_times = []
     segment_counts = []
+    chunk_intervals = []
+    equivalent_fps = []
 
     for run_idx in range(runs):
         start = time.perf_counter()
         first_chunk = None
         segment_count = 0
+        previous = None
+        frames = 0
         for obj in _request_json_lines(url, payload):
             now = time.perf_counter()
             if first_chunk is None:
                 first_chunk = now - start
+            if previous is not None:
+                chunk_intervals.append(now - previous)
+            previous = now
+            frames += obj["segment_frames"]
             segment_count += 1
             if obj.get("done"):
                 break
@@ -171,6 +180,7 @@ def _benchmark_stream(base_url, payload, runs):
         first_chunk_times.append(first_chunk if first_chunk is not None else total)
         total_times.append(total)
         segment_counts.append(segment_count)
+        equivalent_fps.append(frames / total)
         print(
             f"[stream] run {run_idx + 1:02d}/{runs}: "
             f"first={first_chunk_times[-1]:.3f}s, total={total:.3f}s, segments={segment_count}"
@@ -180,6 +190,8 @@ def _benchmark_stream(base_url, payload, runs):
         "endpoint": "/generate_stream",
         "runs": runs,
         "first_chunk_latency_s": _summarize(first_chunk_times),
+        "inter_chunk_latency_s": _summarize(chunk_intervals) if chunk_intervals else None,
+        "equivalent_fps": _summarize(equivalent_fps),
         "total_latency_s": _summarize(total_times),
         "segments": {
             "avg": round(float(np.mean(segment_counts)), 2),
@@ -195,6 +207,8 @@ def main():
         raise SystemExit("--runs must be > 0.")
 
     payload = _build_payload(args)
+    if args.reset_session:
+        payload["reset_session"] = True
     summaries = []
 
     if args.mode in ("generate", "both"):

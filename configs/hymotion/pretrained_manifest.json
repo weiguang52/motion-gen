@@ -1,0 +1,18 @@
+{
+  "repository": "tencent/HY-Motion-1.0",
+  "revision": "620dd559f8d964aac2f82f1204fe6a35ad8ad14d",
+  "files": [
+    {
+      "file": "HY-Motion-1.0-Lite/config.yml",
+      "bytes": 955,
+      "sha256": "f670588ebbde4b05fa7ad77a01b762700d52870cb9fda4e8319c2d58196aee53",
+      "lfs_sha256": null
+    },
+    {
+      "file": "HY-Motion-1.0-Lite/latest.ckpt",
+      "bytes": 1843542538,
+      "sha256": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+      "lfs_sha256": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486"
+    }
+  ]
+}
