@@ -1,0 +1,16 @@
+[
+  {
+    "variant": "lite",
+    "n_warm": 8,
+    "first_encode_s": 0.2893792139366269,
+    "warm_uncached_encode_mean_s": 0.055585535446880385,
+    "path": "full resident Runtime, not HTTP; core8 repeated twice; cache disabled; compile0"
+  },
+  {
+    "variant": "standard",
+    "n_warm": 8,
+    "first_encode_s": 0.2904357051011175,
+    "warm_uncached_encode_mean_s": 0.056210489536169916,
+    "path": "full resident Runtime, not HTTP; core8 repeated twice; cache disabled; compile0"
+  }
+]

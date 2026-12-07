@@ -1,0 +1,6 @@
+................HAND_GUARD {"expected": "right", "dominance": 1.7374395767581494, "reversed": false, "ambiguous": false, "features": {"left": {"mean_height": -0.6000000238418579, "max_height": -0.6000000238418579, "height_range": 0.0, "travel": 0.0, "speed": 0.0, "arm_length": 0.6000000238418579, "score": -1.0}, "right": {"mean_height": 0.0, "max_height": 0.20000004768371582, "height_range": 0.40000009536743164, "travel": 0.40000009536743164, "speed": 1.7142861230032784, "arm_length": 0.6199056580931674, "score": 0.7374395767581495}}, "retries_used": 1, "selected_attempt": 1, "fallback": false, "candidate_dominance": [-1.7374395767581494, 1.7374395767581494], "hand_guard_enabled": true, "hand_guard_triggered": true, "final_seed": 1009186, "seed_scope": "primitive_retry", "candidate_seeds": [7, 1009186], "guidance_scale": 5, "worker_elapsed_s": 0.00182152702473104}
+..................................................
+----------------------------------------------------------------------
+Ran 66 tests in 1.735s
+
+OK

@@ -1,0 +1,17 @@
+{
+  "README.md": "04f5756956292ec542aeabd8de763a7dbbf663b1c81d1043125375dbaceaf9e0",
+  "serve/generate_server.py": "0069ba7499e9d66a0803c7b6faedb543ae8bc275bd7694e712907404cb1e4142",
+  "serve/hymotion_backend.py": "3c44b9e65bda42613aff543f03e7a39774426dc45b09eaf1ac63a6df1d23350f",
+  "serve/hymotion_worker.py": "5444d062e6bf6a54e5a72d5213bb78f6a2ab7ceb919d6b5772233508ffe627ec",
+  "configs/hymotion/pretrained_1b_manifest.json": "fda575738cea053864418b2e491a25d96f1200b06d71276b6b8044b9b8aedfdd",
+  "docs/HYMOTION_STANDARD_1B.md": "3c086a5001db3e80a94991980f2bb1df3079137320d6eee19e2595a054751d10",
+  "serve/hymotion_identity.py": "4bf71fcc89b654afe5c0d4a8593fda09c54e1b41225745b2c0ad23eae4bdd647",
+  "tests/test_hymotion_identity.py": "2857e51a3577771438f993cd28053623b03772caa3743a93f73a1d82cef6cd0b",
+  "tools/benchmark_hymotion_1b.py": "7bba8cb41f25ecd3ec284c3e018f6b24abd40bd8a66e6283a5086c421e230b74",
+  "tools/hymotion_1b_diagnostics.py": "9a470a235951cdc2989e6d0eebe5da6f9234867d7e324027cd389f55752071c4",
+  "tools/hymotion_1b_protocol.py": "1fd6480be4cd58061b0ee672392438ef6839d5300f53d60ebdbd1d6a0076eafd",
+  "tools/preencode_hymotion_1b.py": "6f4564efdc8ad37aa182dda9de3a5cc8ff3157bc272a608aaf40dd66579747be",
+  "tools/probe_hymotion_1b_startup.py": "b0e6bb967fe14c4e803f4db659e5ce8742c1ef733059f6685b98d014363d2f69",
+  "tools/report_hymotion_1b.py": "8040e343283d0e56960a32ff9a117bfc4032f060b4d2fda9ccfc20694d27e9a0",
+  "tools/verify_hymotion_1b.py": "c94b31ce141e9406820b8330e9520878608f438662de143aef86a13945c095c1"
+}

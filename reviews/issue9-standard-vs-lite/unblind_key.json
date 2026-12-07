@@ -1,0 +1,2029 @@
+{
+  "selected_compile": "c1",
+  "pairs": [
+    {
+      "id": "case_001",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s1_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_002",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_003",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s1_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_004",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_005",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_006",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_007",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s1_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_008",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s1_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_009",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s1_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_010",
+      "group": "humanml",
+      "action": "000001",
+      "chinese": "跌坐地面后迅速回到站立",
+      "text": "a person falls to the ground in a sitting motion and then pops back up in a standing position.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000001_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000001_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_011",
+      "group": "humanml",
+      "action": "000001",
+      "chinese": "跌坐地面后迅速回到站立",
+      "text": "a person falls to the ground in a sitting motion and then pops back up in a standing position.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000001_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000001_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_012",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_013",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_014",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s2_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_015",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_016",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_017",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_018",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_019",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_020",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_021",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s1_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_022",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_023",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_024",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_025",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_026",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_027",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_028",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_029",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_030",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_031",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_032",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s2_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_033",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_034",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_035",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_036",
+      "group": "humanml",
+      "action": "005804",
+      "chinese": "站立挥手并轻微点头",
+      "text": "a standing figure waves and nods slightly.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_005804_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_005804_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_037",
+      "group": "humanml",
+      "action": "005804",
+      "chinese": "站立挥手并轻微点头",
+      "text": "a standing figure waves and nods slightly.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_005804_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_005804_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_038",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_039",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_040",
+      "group": "core",
+      "action": "stand_sit",
+      "chinese": "站到地坐",
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "frames": 120,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_stand_sit_n120_s2_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_stand_sit_n120_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_041",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_042",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_043",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_044",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_045",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_046",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s2_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_047",
+      "group": "humanml",
+      "action": "000009",
+      "chinese": "挥右手",
+      "text": "a man waves his right hand.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000009_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000009_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_048",
+      "group": "humanml",
+      "action": "000009",
+      "chinese": "挥右手",
+      "text": "a man waves his right hand.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000009_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000009_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_049",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_050",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_051",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s2_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_052",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_053",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s2_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_054",
+      "group": "core",
+      "action": "right_wave",
+      "chinese": "右手挥手",
+      "text": "A person stands upright, raises their right hand and waves.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_right_wave_n90_s2_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_right_wave_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_055",
+      "group": "humanml",
+      "action": "000122",
+      "chinese": "左手举过头顶挥动",
+      "text": "a person waves their left hand above their head",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000122_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000122_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_056",
+      "group": "humanml",
+      "action": "000122",
+      "chinese": "左手举过头顶挥动",
+      "text": "a person waves their left hand above their head",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000122_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000122_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_057",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_058",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_059",
+      "group": "core",
+      "action": "left_wave",
+      "chinese": "左手挥手",
+      "text": "A person stands upright, raises their left hand and waves.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_left_wave_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_left_wave_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_060",
+      "group": "humanml",
+      "action": "000012",
+      "chinese": "向左行走",
+      "text": "a person walks to the left.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000012_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000012_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_061",
+      "group": "humanml",
+      "action": "000012",
+      "chinese": "向左行走",
+      "text": "a person walks to the left.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000012_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000012_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_062",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s1_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_063",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s1_k16.npy"
+      }
+    },
+    {
+      "id": "case_064",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 1,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s1_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s1_k50.npy"
+      }
+    },
+    {
+      "id": "case_065",
+      "group": "humanml",
+      "action": "000022",
+      "chinese": "向前行走、转身再走回",
+      "text": "a person walks forward then turns around and walks back.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000022_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000022_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_066",
+      "group": "humanml",
+      "action": "000022",
+      "chinese": "向前行走、转身再走回",
+      "text": "a person walks forward then turns around and walks back.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000022_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000022_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_067",
+      "group": "humanml",
+      "action": "000051",
+      "chinese": "举起双臂拍手",
+      "text": "a person raised both their arms and started to clap.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000051_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000051_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_068",
+      "group": "humanml",
+      "action": "000051",
+      "chinese": "举起双臂拍手",
+      "text": "a person raised both their arms and started to clap.",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000051_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000051_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_069",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_070",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_071",
+      "group": "core",
+      "action": "floor_wave",
+      "chinese": "坐地右挥手",
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_floor_wave_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_floor_wave_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_072",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_073",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_074",
+      "group": "core",
+      "action": "sit_wave",
+      "chinese": "站坐挥手",
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "frames": 180,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_n180_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_n180_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_075",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_076",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_077",
+      "group": "core",
+      "action": "nod",
+      "chinese": "站立点头",
+      "text": "A person stands upright and nods their head up and down.",
+      "frames": 90,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_nod_n90_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_nod_n90_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_078",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_079",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_080",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s2_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_081",
+      "group": "humanml",
+      "action": "000096",
+      "chinese": "左右交替伸展手臂与身体",
+      "text": "a person stretched right arm up and over to the left, then left arm up and over to the right",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000096_n360_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000096_n360_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_082",
+      "group": "humanml",
+      "action": "000096",
+      "chinese": "左右交替伸展手臂与身体",
+      "text": "a person stretched right arm up and over to the left, then left arm up and over to the right",
+      "frames": 360,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/humanml_000096_n360_s0_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/humanml_000096_n360_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_083",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s0_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_084",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 0,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s0_k16.npy"
+      }
+    },
+    {
+      "id": "case_085",
+      "group": "core",
+      "action": "sit_wave_rise",
+      "chinese": "站坐挥手再起立",
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "frames": 240,
+      "seed": 0,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_sit_wave_rise_n240_s0_k50.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_sit_wave_rise_n240_s0_k50.npy"
+      }
+    },
+    {
+      "id": "case_086",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "16/16",
+      "A": {
+        "model": "Standard",
+        "steps": "16",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s2_k16.npy"
+      }
+    },
+    {
+      "id": "case_087",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "Lite16_vs_Standard50",
+      "steps_label": "16/50",
+      "A": {
+        "model": "Lite",
+        "steps": "16",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s2_k16.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s2_k50.npy"
+      }
+    },
+    {
+      "id": "case_088",
+      "group": "core",
+      "action": "shake",
+      "chinese": "站立摇头",
+      "text": "A person stands upright and shakes their head from side to side.",
+      "frames": 90,
+      "seed": 2,
+      "comparison": "same_parameters",
+      "steps_label": "50/50",
+      "A": {
+        "model": "Lite",
+        "steps": "50",
+        "label": "lite_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/lite_c1/core_shake_n90_s2_k50.npy"
+      },
+      "B": {
+        "model": "Standard",
+        "steps": "50",
+        "label": "standard_c1",
+        "path": "<EXPERIMENT>/outputs/hymotion_1b_issue9_20261207/standard_c1/core_shake_n90_s2_k50.npy"
+      }
+    }
+  ]
+}

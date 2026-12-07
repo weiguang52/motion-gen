@@ -1,0 +1,556 @@
+{
+  "encoder_startup_s": 5.771789744030684,
+  "text_encoder_cfg": {
+    "llm_type": "qwen3",
+    "max_length_llm": 128
+  },
+  "text_encoder_module": "hymotion/network/text_encoders/text_encoder.HYTextModel",
+  "features": [
+    {
+      "text": "A person stands upright and nods their head up and down.",
+      "encode_wall_s": 0.17446181131526828,
+      "encode_timings_s": [
+        0.40904409904032946,
+        0.05759597383439541,
+        0.05674536107107997
+      ],
+      "file": "01650ceee820cbcf2c30d6b46e9a7b30670ccd369fcc378a7d87a090bb4168ce.pt",
+      "sha256": "169f7823bb8888c0324557f6970e42edc99321f76317f184bcc1d291435a1163",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person stands upright and shakes their head from side to side.",
+      "encode_wall_s": 0.05576430936343968,
+      "encode_timings_s": [
+        0.05622662394307554,
+        0.05544851813465357,
+        0.05561778601258993
+      ],
+      "file": "1220c970bdef768b9cb7760a538f62fb18c0ae8cea17ed281f461662f2822a5c.pt",
+      "sha256": "eb66c7e67502b880e902426bec38809ff5fce114aeed2176e361685ae83626e4",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person stands upright, raises their left hand and waves.",
+      "encode_wall_s": 0.056270930372799434,
+      "encode_timings_s": [
+        0.056229038164019585,
+        0.056607651989907026,
+        0.0559761009644717
+      ],
+      "file": "da97573a71385597c9ef0641755c2d0b013f1d769425040aa33e8bc01319e4a0.pt",
+      "sha256": "2fbfc51522d4ec1cefb8f691052ca153660206acf0a6aa660f2fc97b1cf71974",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person stands upright, raises their right hand and waves.",
+      "encode_wall_s": 0.05563044990412891,
+      "encode_timings_s": [
+        0.055904417065903544,
+        0.05540141882374883,
+        0.055585513822734356
+      ],
+      "file": "9beb862539265cb39f87bc49f9f5ff02359220da7fb76db21d9db23f4b687c9a.pt",
+      "sha256": "50cf014bf8a0d15ddb8af7347ef8a22426ba080c237fc7300c304ce40684b8ce",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person remains seated on the floor and waves their right hand.",
+      "encode_wall_s": 0.055693135441591345,
+      "encode_timings_s": [
+        0.056050873128697276,
+        0.055603139102458954,
+        0.0554253940936178
+      ],
+      "file": "51218e9ed5a717b0cf4c20afaaf7c7307264844e2fbeef5adfdbe1c9c5f12bca.pt",
+      "sha256": "d7518a50bd0307d95affff3aff80186f50d5e946a5e3b8d80beba8c820b63bcf",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person starts standing, lowers to sit on the floor, and remains seated.",
+      "encode_wall_s": 0.0574864677619189,
+      "encode_timings_s": [
+        0.056554441107437015,
+        0.05790663999505341,
+        0.05799832218326628
+      ],
+      "file": "dd482c98f08d1b33b7218b32eca7848262f9f17c5e8d85bdd5f704fc470fb8ac.pt",
+      "sha256": "968fc73acb99eab5655431064ef770f18e88ac8ae066a7a94963562d68c6c1dc",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.",
+      "encode_wall_s": 0.058753749976555504,
+      "encode_timings_s": [
+        0.0593469541054219,
+        0.0587231598328799,
+        0.05819113599136472
+      ],
+      "file": "9fd3ade8351456d813f746dc80e21c976a039075034e906fafee2220c1b6aa5e.pt",
+      "sha256": "ca0732f773abc4628ff2fc83ea035314bd4052526282ce5c87d0e9084e66c758",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.",
+      "encode_wall_s": 0.05836296997343501,
+      "encode_timings_s": [
+        0.05835064686834812,
+        0.058271717047318816,
+        0.058466546004638076
+      ],
+      "file": "2c2e746697a82044211173062c3620a6e1e1086567d9608720b0027029a5e92f.pt",
+      "sha256": "5f0d003005741e36fe98a8ef69ac2b78c502ef944b9afee4202a11654ca96880",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a man waves his right hand.",
+      "encode_wall_s": 0.058027989231050014,
+      "encode_timings_s": [
+        0.05846394086256623,
+        0.057888445910066366,
+        0.057731580920517445
+      ],
+      "file": "e29f3583a4807d264a2cc2dfc0fdc820daa2cb20438552262811e6e6f85e7459.pt",
+      "sha256": "c61eedd696f1cafa1d0d853a2d16827c4e7871ddcf79ff86c5c57cc3d5e9e1f9",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a person waves their left hand above their head",
+      "encode_wall_s": 0.05742582740883032,
+      "encode_timings_s": [
+        0.05909242504276335,
+        0.0571434220764786,
+        0.05604163510724902
+      ],
+      "file": "acb497385cee89f4ca889282c67127f10135c786cdedd3f75b5dcb94a547495a.pt",
+      "sha256": "a433a1c8ca515778f5d41d0b7dd01c40755e3801b2163e69ded071ad75a708c9",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a person raised both their arms and started to clap.",
+      "encode_wall_s": 0.055564088358854256,
+      "encode_timings_s": [
+        0.05619916203431785,
+        0.05529623106122017,
+        0.05519687198102474
+      ],
+      "file": "09a8abc57e3d282fb6911b9cae674e1974a8dd0a444892e0262287c8fd029e53.pt",
+      "sha256": "db5cf41877029e4af4c3adeb7f312adbe60acb97f412e64d548be9f6df4913f2",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a person stretched right arm up and over to the left, then left arm up and over to the right",
+      "encode_wall_s": 0.05561346095055342,
+      "encode_timings_s": [
+        0.05588983907364309,
+        0.05556879285722971,
+        0.055381750920787454
+      ],
+      "file": "7ca903e9cc9ba79e95778a4c9bfec8d30187a6414226d5120c5cf9a5ca4608e8.pt",
+      "sha256": "d7028104c7b03d97d12d56a431c016989c658cb38a8f8fe378e3d4818ec182d4",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a standing figure waves and nods slightly.",
+      "encode_wall_s": 0.056924275355413556,
+      "encode_timings_s": [
+        0.057541281916201115,
+        0.0570892991963774,
+        0.05614224495366216
+      ],
+      "file": "74b0f2c0bb56b9921cacbbd985571ff3eb4f84e5e57046f0c8973fdf8931ba50.pt",
+      "sha256": "44f366c8a59fe67bb9f19a31bbb1d8740adf72a57165e835b749015a2e6296ad",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a person walks forward then turns around and walks back.",
+      "encode_wall_s": 0.055499196673432984,
+      "encode_timings_s": [
+        0.0559695300180465,
+        0.05535775702446699,
+        0.05517030297778547
+      ],
+      "file": "69d2a9cf02a0c5fddee83f85cfb0ef13c849447d06eba21abad9d1562d930621.pt",
+      "sha256": "8a37ec9c8b7b137776b81817cf1ffcf032dabfa574b52cc86297de1a0a16a194",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a person falls to the ground in a sitting motion and then pops back up in a standing position.",
+      "encode_wall_s": 0.056851033975059785,
+      "encode_timings_s": [
+        0.056153745856136084,
+        0.05588126298971474,
+        0.05851809307932854
+      ],
+      "file": "8ccd48b74967f32930efce281fd850159d45babd6cd27a61627a66eff9d152e2.pt",
+      "sha256": "a48850b7348e24b9c4eab2993025fc2c20986c8195f8939473662c9ee5eb2272",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "a person walks to the left.",
+      "encode_wall_s": 0.05681070173159242,
+      "encode_timings_s": [
+        0.05888757994398475,
+        0.05644040717743337,
+        0.05510411807335913
+      ],
+      "file": "95859e0c21f298f4b1e498a12d57bd9b68d275adecfdfbd655762be1ebbb85c7.pt",
+      "sha256": "8010478f23cde39ea8d5ecd53fafd4a565ed5a28fe94ff85e4c5507f11a3dc13",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    },
+    {
+      "text": "A person stands still.",
+      "encode_wall_s": 0.05526042993490895,
+      "encode_timings_s": [
+        0.05582397477701306,
+        0.05509599414654076,
+        0.054861320881173015
+      ],
+      "file": "03b9d219e4c7b1df4d3769c3cf56c7da3840c62c45d48a7bdd1f790669616374.pt",
+      "sha256": "b653a228270a0cc78170db63f40cfc742c5cb17f4e6d7ad3f561bc751b866296",
+      "shapes": {
+        "text_vec_raw": [
+          1,
+          1,
+          768
+        ],
+        "text_ctxt_raw": [
+          1,
+          128,
+          4096
+        ],
+        "text_ctxt_raw_length": [
+          1
+        ]
+      },
+      "dtypes": {
+        "text_vec_raw": "torch.float32",
+        "text_ctxt_raw": "torch.bfloat16",
+        "text_ctxt_raw_length": "torch.int64"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "path": "<DATA_ROOT>/HY-Motion-1.0/stats/Mean.npy",
+      "shape": [
+        201
+      ],
+      "sha256": "a4bbe5f68881fe793d509f262ad3dc698a91f79158a9bde9d6f24d46ef9652bd"
+    },
+    {
+      "path": "<DATA_ROOT>/HY-Motion-1.0/stats/Std.npy",
+      "shape": [
+        201
+      ],
+      "sha256": "6cc86d1ca4b47fbd0e84b677c4397e51b6615abcb34e38fdd9daabbe6a5685cc"
+    }
+  ],
+  "repeat_bitexact_checks": 34,
+  "peak_allocated": 17072650240,
+  "peak_reserved": 17221812224
+}

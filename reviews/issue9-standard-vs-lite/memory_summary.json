@@ -1,0 +1,38 @@
+[
+  {
+    "profile": "lite_c0",
+    "path": "preencoded generation",
+    "allocated_GiB": 2.2118263244628906,
+    "reserved_GiB": 2.50390625
+  },
+  {
+    "profile": "lite_c1",
+    "path": "preencoded generation",
+    "allocated_GiB": 2.210951805114746,
+    "reserved_GiB": 2.92578125
+  },
+  {
+    "profile": "standard_c0",
+    "path": "preencoded generation",
+    "allocated_GiB": 4.466153144836426,
+    "reserved_GiB": 4.78125
+  },
+  {
+    "profile": "standard_c1",
+    "path": "preencoded generation",
+    "allocated_GiB": 4.466154098510742,
+    "reserved_GiB": 5.412109375
+  },
+  {
+    "profile": "lite_c0",
+    "path": "full resident direct Runtime",
+    "allocated_GiB": 17.91755771636963,
+    "reserved_GiB": 18.47265625
+  },
+  {
+    "profile": "standard_c0",
+    "path": "full resident direct Runtime",
+    "allocated_GiB": 20.16111946105957,
+    "reserved_GiB": 20.78125
+  }
+]

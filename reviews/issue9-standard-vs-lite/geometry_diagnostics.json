@@ -1,0 +1,3874 @@
+[
+  {
+    "case": "case_001",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 22.0620527123008,
+    "chest_world_excursion_deg": 71.43240492574088,
+    "root_world_excursion_deg": 39.40587711992244,
+    "left_wrist_relative_travel_m": 1.7268606424331665,
+    "right_wrist_relative_travel_m": 2.997715950012207,
+    "pelvis_y_min_m": 0.16896338760852814,
+    "pelvis_y_max_m": 1.2953009605407715,
+    "pelvis_y_last_m": 0.17247344553470612,
+    "left_knee_angle_range_deg": [
+      36.815372467041016,
+      144.62123107910156
+    ],
+    "right_knee_angle_range_deg": [
+      20.552940368652344,
+      154.29776000976562
+    ],
+    "minimum_joint_y_m": 0.08545095473527908,
+    "max_joint_frame_step_m": 0.06434622406959534
+  },
+  {
+    "case": "case_001",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 29.21368040856623,
+    "chest_world_excursion_deg": 68.84985629636836,
+    "root_world_excursion_deg": 54.04398803410127,
+    "left_wrist_relative_travel_m": 2.5426533222198486,
+    "right_wrist_relative_travel_m": 2.8756508827209473,
+    "pelvis_y_min_m": 0.25576579570770264,
+    "pelvis_y_max_m": 1.2760717868804932,
+    "pelvis_y_last_m": 0.2799861431121826,
+    "left_knee_angle_range_deg": [
+      39.976200103759766,
+      149.18995666503906
+    ],
+    "right_knee_angle_range_deg": [
+      30.906570434570312,
+      144.9774932861328
+    ],
+    "minimum_joint_y_m": 0.1836359202861786,
+    "max_joint_frame_step_m": 0.08827689290046692
+  },
+  {
+    "case": "case_002",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 26.008491963134915,
+    "chest_world_excursion_deg": 61.219330992979074,
+    "root_world_excursion_deg": 51.70306107834762,
+    "left_wrist_relative_travel_m": 3.0873019695281982,
+    "right_wrist_relative_travel_m": 4.008229732513428,
+    "pelvis_y_min_m": 0.2528191804885864,
+    "pelvis_y_max_m": 1.155998945236206,
+    "pelvis_y_last_m": 0.2676146626472473,
+    "left_knee_angle_range_deg": [
+      45.012752532958984,
+      147.67625427246094
+    ],
+    "right_knee_angle_range_deg": [
+      34.78789138793945,
+      139.83621215820312
+    ],
+    "minimum_joint_y_m": 0.17074361443519592,
+    "max_joint_frame_step_m": 0.13731913268566132
+  },
+  {
+    "case": "case_002",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 22.0620527123008,
+    "chest_world_excursion_deg": 71.43240492574088,
+    "root_world_excursion_deg": 39.40587711992244,
+    "left_wrist_relative_travel_m": 1.7268606424331665,
+    "right_wrist_relative_travel_m": 2.997715950012207,
+    "pelvis_y_min_m": 0.16896338760852814,
+    "pelvis_y_max_m": 1.2953009605407715,
+    "pelvis_y_last_m": 0.17247344553470612,
+    "left_knee_angle_range_deg": [
+      36.815372467041016,
+      144.62123107910156
+    ],
+    "right_knee_angle_range_deg": [
+      20.552940368652344,
+      154.29776000976562
+    ],
+    "minimum_joint_y_m": 0.08545095473527908,
+    "max_joint_frame_step_m": 0.06434622406959534
+  },
+  {
+    "case": "case_003",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 27.8701244144225,
+    "chest_world_excursion_deg": 67.22469183053478,
+    "root_world_excursion_deg": 37.298465106381016,
+    "left_wrist_relative_travel_m": 1.9965637922286987,
+    "right_wrist_relative_travel_m": 4.183170318603516,
+    "pelvis_y_min_m": 0.21065185964107513,
+    "pelvis_y_max_m": 1.2540417909622192,
+    "pelvis_y_last_m": 0.21248887479305267,
+    "left_knee_angle_range_deg": [
+      29.878992080688477,
+      161.31605529785156
+    ],
+    "right_knee_angle_range_deg": [
+      29.920236587524414,
+      172.33045959472656
+    ],
+    "minimum_joint_y_m": 0.10292463004589081,
+    "max_joint_frame_step_m": 0.07236602157354355
+  },
+  {
+    "case": "case_003",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 26.008491963134915,
+    "chest_world_excursion_deg": 61.219330992979074,
+    "root_world_excursion_deg": 51.70306107834762,
+    "left_wrist_relative_travel_m": 3.0873019695281982,
+    "right_wrist_relative_travel_m": 4.008229732513428,
+    "pelvis_y_min_m": 0.2528191804885864,
+    "pelvis_y_max_m": 1.155998945236206,
+    "pelvis_y_last_m": 0.2676146626472473,
+    "left_knee_angle_range_deg": [
+      45.012752532958984,
+      147.67625427246094
+    ],
+    "right_knee_angle_range_deg": [
+      34.78789138793945,
+      139.83621215820312
+    ],
+    "minimum_joint_y_m": 0.17074361443519592,
+    "max_joint_frame_step_m": 0.13731913268566132
+  },
+  {
+    "case": "case_004",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 4.245000758805245,
+    "chest_world_excursion_deg": 2.462701541232744,
+    "root_world_excursion_deg": 2.219364583773772,
+    "left_wrist_relative_travel_m": 0.06700266897678375,
+    "right_wrist_relative_travel_m": 1.0209962129592896,
+    "pelvis_y_min_m": 0.9682145118713379,
+    "pelvis_y_max_m": 0.9692853689193726,
+    "pelvis_y_last_m": 0.9683164358139038,
+    "left_knee_angle_range_deg": [
+      169.8274383544922,
+      170.9335479736328
+    ],
+    "right_knee_angle_range_deg": [
+      170.88760375976562,
+      171.77284240722656
+    ],
+    "minimum_joint_y_m": 0.03432432562112808,
+    "max_joint_frame_step_m": 0.02647104300558567
+  },
+  {
+    "case": "case_004",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 30.853098987354958,
+    "chest_world_excursion_deg": 18.726836988408863,
+    "root_world_excursion_deg": 4.894381566210698,
+    "left_wrist_relative_travel_m": 0.4361421763896942,
+    "right_wrist_relative_travel_m": 2.47567081451416,
+    "pelvis_y_min_m": 0.9778285026550293,
+    "pelvis_y_max_m": 0.9853153228759766,
+    "pelvis_y_last_m": 0.980238676071167,
+    "left_knee_angle_range_deg": [
+      175.13783264160156,
+      178.0106964111328
+    ],
+    "right_knee_angle_range_deg": [
+      176.3116455078125,
+      178.6248321533203
+    ],
+    "minimum_joint_y_m": 0.03239421546459198,
+    "max_joint_frame_step_m": 0.11156966537237167
+  },
+  {
+    "case": "case_005",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 5.9293907205501135,
+    "chest_world_excursion_deg": 4.225018097325796,
+    "root_world_excursion_deg": 3.0379749721212472,
+    "left_wrist_relative_travel_m": 0.11966349929571152,
+    "right_wrist_relative_travel_m": 1.718778371810913,
+    "pelvis_y_min_m": 0.9676961898803711,
+    "pelvis_y_max_m": 0.9698691368103027,
+    "pelvis_y_last_m": 0.9697463512420654,
+    "left_knee_angle_range_deg": [
+      165.04774475097656,
+      167.74661254882812
+    ],
+    "right_knee_angle_range_deg": [
+      161.4869384765625,
+      164.90936279296875
+    ],
+    "minimum_joint_y_m": 0.03470388799905777,
+    "max_joint_frame_step_m": 0.03973560035228729
+  },
+  {
+    "case": "case_005",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 30.853098987354958,
+    "chest_world_excursion_deg": 18.726836988408863,
+    "root_world_excursion_deg": 4.894381566210698,
+    "left_wrist_relative_travel_m": 0.4361421763896942,
+    "right_wrist_relative_travel_m": 2.47567081451416,
+    "pelvis_y_min_m": 0.9778285026550293,
+    "pelvis_y_max_m": 0.9853153228759766,
+    "pelvis_y_last_m": 0.980238676071167,
+    "left_knee_angle_range_deg": [
+      175.13783264160156,
+      178.0106964111328
+    ],
+    "right_knee_angle_range_deg": [
+      176.3116455078125,
+      178.6248321533203
+    ],
+    "minimum_joint_y_m": 0.03239421546459198,
+    "max_joint_frame_step_m": 0.11156966537237167
+  },
+  {
+    "case": "case_006",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 25.851874349981937,
+    "chest_world_excursion_deg": 11.608442027533545,
+    "root_world_excursion_deg": 6.454880314418757,
+    "left_wrist_relative_travel_m": 0.391495943069458,
+    "right_wrist_relative_travel_m": 2.8453879356384277,
+    "pelvis_y_min_m": 0.982000470161438,
+    "pelvis_y_max_m": 0.9892846345901489,
+    "pelvis_y_last_m": 0.982000470161438,
+    "left_knee_angle_range_deg": [
+      170.94126892089844,
+      177.4346923828125
+    ],
+    "right_knee_angle_range_deg": [
+      174.38949584960938,
+      178.4340057373047
+    ],
+    "minimum_joint_y_m": 0.03163473308086395,
+    "max_joint_frame_step_m": 0.12446295469999313
+  },
+  {
+    "case": "case_006",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 5.9293907205501135,
+    "chest_world_excursion_deg": 4.225018097325796,
+    "root_world_excursion_deg": 3.0379749721212472,
+    "left_wrist_relative_travel_m": 0.11966349929571152,
+    "right_wrist_relative_travel_m": 1.718778371810913,
+    "pelvis_y_min_m": 0.9676961898803711,
+    "pelvis_y_max_m": 0.9698691368103027,
+    "pelvis_y_last_m": 0.9697463512420654,
+    "left_knee_angle_range_deg": [
+      165.04774475097656,
+      167.74661254882812
+    ],
+    "right_knee_angle_range_deg": [
+      161.4869384765625,
+      164.90936279296875
+    ],
+    "minimum_joint_y_m": 0.03470388799905777,
+    "max_joint_frame_step_m": 0.03973560035228729
+  },
+  {
+    "case": "case_007",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 34.50625308130219,
+    "chest_world_excursion_deg": 53.753330658603375,
+    "root_world_excursion_deg": 44.632225428302235,
+    "left_wrist_relative_travel_m": 0.6993165612220764,
+    "right_wrist_relative_travel_m": 1.2214317321777344,
+    "pelvis_y_min_m": 0.1511482149362564,
+    "pelvis_y_max_m": 1.1182845830917358,
+    "pelvis_y_last_m": 0.15117694437503815,
+    "left_knee_angle_range_deg": [
+      33.56201934814453,
+      161.2339324951172
+    ],
+    "right_knee_angle_range_deg": [
+      17.013769149780273,
+      163.8311004638672
+    ],
+    "minimum_joint_y_m": 0.07080847024917603,
+    "max_joint_frame_step_m": 0.03919593244791031
+  },
+  {
+    "case": "case_007",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 30.397655721391192,
+    "chest_world_excursion_deg": 42.28216075366641,
+    "root_world_excursion_deg": 62.85169855952353,
+    "left_wrist_relative_travel_m": 1.3264309167861938,
+    "right_wrist_relative_travel_m": 1.1863152980804443,
+    "pelvis_y_min_m": 0.17211885750293732,
+    "pelvis_y_max_m": 1.1440329551696777,
+    "pelvis_y_last_m": 0.20791925489902496,
+    "left_knee_angle_range_deg": [
+      13.715426445007324,
+      147.48622131347656
+    ],
+    "right_knee_angle_range_deg": [
+      11.183892250061035,
+      147.91981506347656
+    ],
+    "minimum_joint_y_m": 0.05364997684955597,
+    "max_joint_frame_step_m": 0.05017772316932678
+  },
+  {
+    "case": "case_008",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 30.397655721391192,
+    "chest_world_excursion_deg": 42.28216075366641,
+    "root_world_excursion_deg": 62.85169855952353,
+    "left_wrist_relative_travel_m": 1.3264309167861938,
+    "right_wrist_relative_travel_m": 1.1863152980804443,
+    "pelvis_y_min_m": 0.17211885750293732,
+    "pelvis_y_max_m": 1.1440329551696777,
+    "pelvis_y_last_m": 0.20791925489902496,
+    "left_knee_angle_range_deg": [
+      13.715426445007324,
+      147.48622131347656
+    ],
+    "right_knee_angle_range_deg": [
+      11.183892250061035,
+      147.91981506347656
+    ],
+    "minimum_joint_y_m": 0.05364997684955597,
+    "max_joint_frame_step_m": 0.05017772316932678
+  },
+  {
+    "case": "case_008",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 31.515977894680795,
+    "chest_world_excursion_deg": 54.70955170144772,
+    "root_world_excursion_deg": 27.69043609305564,
+    "left_wrist_relative_travel_m": 0.9158430099487305,
+    "right_wrist_relative_travel_m": 2.0356390476226807,
+    "pelvis_y_min_m": 0.20500312745571136,
+    "pelvis_y_max_m": 1.074217677116394,
+    "pelvis_y_last_m": 0.20659877359867096,
+    "left_knee_angle_range_deg": [
+      40.938682556152344,
+      161.5583953857422
+    ],
+    "right_knee_angle_range_deg": [
+      20.857378005981445,
+      164.6129608154297
+    ],
+    "minimum_joint_y_m": 0.04156322777271271,
+    "max_joint_frame_step_m": 0.06171536445617676
+  },
+  {
+    "case": "case_009",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 39.45978232491652,
+    "chest_world_excursion_deg": 53.50720960211557,
+    "root_world_excursion_deg": 61.52811343683708,
+    "left_wrist_relative_travel_m": 1.531071662902832,
+    "right_wrist_relative_travel_m": 1.699350357055664,
+    "pelvis_y_min_m": 0.26656574010849,
+    "pelvis_y_max_m": 1.2505842447280884,
+    "pelvis_y_last_m": 0.2897501587867737,
+    "left_knee_angle_range_deg": [
+      10.645345687866211,
+      150.94583129882812
+    ],
+    "right_knee_angle_range_deg": [
+      12.545894622802734,
+      151.0939178466797
+    ],
+    "minimum_joint_y_m": 0.10079358518123627,
+    "max_joint_frame_step_m": 0.05984346941113472
+  },
+  {
+    "case": "case_009",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 31.515977894680795,
+    "chest_world_excursion_deg": 54.70955170144772,
+    "root_world_excursion_deg": 27.69043609305564,
+    "left_wrist_relative_travel_m": 0.9158430099487305,
+    "right_wrist_relative_travel_m": 2.0356390476226807,
+    "pelvis_y_min_m": 0.20500312745571136,
+    "pelvis_y_max_m": 1.074217677116394,
+    "pelvis_y_last_m": 0.20659877359867096,
+    "left_knee_angle_range_deg": [
+      40.938682556152344,
+      161.5583953857422
+    ],
+    "right_knee_angle_range_deg": [
+      20.857378005981445,
+      164.6129608154297
+    ],
+    "minimum_joint_y_m": 0.04156322777271271,
+    "max_joint_frame_step_m": 0.06171536445617676
+  },
+  {
+    "case": "case_010",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 82.45390700255334,
+    "chest_world_excursion_deg": 83.99578613665808,
+    "root_world_excursion_deg": 77.05915661087009,
+    "left_wrist_relative_travel_m": 4.336657524108887,
+    "right_wrist_relative_travel_m": 3.9010212421417236,
+    "pelvis_y_min_m": 0.3032153844833374,
+    "pelvis_y_max_m": 1.2736817598342896,
+    "pelvis_y_last_m": 1.2736817598342896,
+    "left_knee_angle_range_deg": [
+      18.262104034423828,
+      160.69464111328125
+    ],
+    "right_knee_angle_range_deg": [
+      38.29377365112305,
+      152.5520477294922
+    ],
+    "minimum_joint_y_m": 0.06591887772083282,
+    "max_joint_frame_step_m": 0.11650452762842178
+  },
+  {
+    "case": "case_010",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 72.47036575159187,
+    "chest_world_excursion_deg": 179.9868821044653,
+    "root_world_excursion_deg": 179.98876742536086,
+    "left_wrist_relative_travel_m": 4.804935932159424,
+    "right_wrist_relative_travel_m": 5.728589057922363,
+    "pelvis_y_min_m": 0.1917182356119156,
+    "pelvis_y_max_m": 1.2099765539169312,
+    "pelvis_y_last_m": 1.197908639907837,
+    "left_knee_angle_range_deg": [
+      16.211803436279297,
+      127.38085174560547
+    ],
+    "right_knee_angle_range_deg": [
+      26.358720779418945,
+      131.0849609375
+    ],
+    "minimum_joint_y_m": 0.05727750062942505,
+    "max_joint_frame_step_m": 0.11510154604911804
+  },
+  {
+    "case": "case_011",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 68.94780321361898,
+    "chest_world_excursion_deg": 179.96440319637554,
+    "root_world_excursion_deg": 179.9847083923124,
+    "left_wrist_relative_travel_m": 6.064838409423828,
+    "right_wrist_relative_travel_m": 6.005301475524902,
+    "pelvis_y_min_m": 0.15049518644809723,
+    "pelvis_y_max_m": 1.1346229314804077,
+    "pelvis_y_last_m": 1.0472673177719116,
+    "left_knee_angle_range_deg": [
+      56.95618438720703,
+      145.80947875976562
+    ],
+    "right_knee_angle_range_deg": [
+      27.804744720458984,
+      159.93836975097656
+    ],
+    "minimum_joint_y_m": 0.07142342627048492,
+    "max_joint_frame_step_m": 0.1010449007153511
+  },
+  {
+    "case": "case_011",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 96.73896389558503,
+    "chest_world_excursion_deg": 105.17781947716838,
+    "root_world_excursion_deg": 81.9246784633222,
+    "left_wrist_relative_travel_m": 6.469040870666504,
+    "right_wrist_relative_travel_m": 5.318792343139648,
+    "pelvis_y_min_m": 0.32198959589004517,
+    "pelvis_y_max_m": 1.180634617805481,
+    "pelvis_y_last_m": 1.180634617805481,
+    "left_knee_angle_range_deg": [
+      26.86307716369629,
+      169.50291442871094
+    ],
+    "right_knee_angle_range_deg": [
+      67.47943878173828,
+      168.8196563720703
+    ],
+    "minimum_joint_y_m": 0.16333909332752228,
+    "max_joint_frame_step_m": 0.1028982549905777
+  },
+  {
+    "case": "case_012",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 4.1229312324721015,
+    "chest_world_excursion_deg": 5.3935189583467515,
+    "root_world_excursion_deg": 2.0052929643519546,
+    "left_wrist_relative_travel_m": 2.146705389022827,
+    "right_wrist_relative_travel_m": 0.12733298540115356,
+    "pelvis_y_min_m": 0.9715989828109741,
+    "pelvis_y_max_m": 0.9760614633560181,
+    "pelvis_y_last_m": 0.9720315933227539,
+    "left_knee_angle_range_deg": [
+      161.90513610839844,
+      164.0474853515625
+    ],
+    "right_knee_angle_range_deg": [
+      167.4166717529297,
+      168.98080444335938
+    ],
+    "minimum_joint_y_m": 0.03191643953323364,
+    "max_joint_frame_step_m": 0.10144379734992981
+  },
+  {
+    "case": "case_012",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.086929720973229,
+    "chest_world_excursion_deg": 1.6586288833104914,
+    "root_world_excursion_deg": 1.3151780363288952,
+    "left_wrist_relative_travel_m": 0.7910768985748291,
+    "right_wrist_relative_travel_m": 0.0451144240796566,
+    "pelvis_y_min_m": 0.96336829662323,
+    "pelvis_y_max_m": 0.9654083251953125,
+    "pelvis_y_last_m": 0.9649111032485962,
+    "left_knee_angle_range_deg": [
+      168.68898010253906,
+      169.02352905273438
+    ],
+    "right_knee_angle_range_deg": [
+      170.5609130859375,
+      170.7418975830078
+    ],
+    "minimum_joint_y_m": 0.03251761943101883,
+    "max_joint_frame_step_m": 0.01610363833606243
+  },
+  {
+    "case": "case_013",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 4.1229312324721015,
+    "chest_world_excursion_deg": 5.3935189583467515,
+    "root_world_excursion_deg": 2.0052929643519546,
+    "left_wrist_relative_travel_m": 2.146705389022827,
+    "right_wrist_relative_travel_m": 0.12733298540115356,
+    "pelvis_y_min_m": 0.9715989828109741,
+    "pelvis_y_max_m": 0.9760614633560181,
+    "pelvis_y_last_m": 0.9720315933227539,
+    "left_knee_angle_range_deg": [
+      161.90513610839844,
+      164.0474853515625
+    ],
+    "right_knee_angle_range_deg": [
+      167.4166717529297,
+      168.98080444335938
+    ],
+    "minimum_joint_y_m": 0.03191643953323364,
+    "max_joint_frame_step_m": 0.10144379734992981
+  },
+  {
+    "case": "case_013",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.5599754965197055,
+    "chest_world_excursion_deg": 1.252434662612946,
+    "root_world_excursion_deg": 1.0582178450722342,
+    "left_wrist_relative_travel_m": 0.8235235214233398,
+    "right_wrist_relative_travel_m": 0.045569583773612976,
+    "pelvis_y_min_m": 0.9661942720413208,
+    "pelvis_y_max_m": 0.9670678377151489,
+    "pelvis_y_last_m": 0.9669334888458252,
+    "left_knee_angle_range_deg": [
+      167.4103240966797,
+      167.77235412597656
+    ],
+    "right_knee_angle_range_deg": [
+      169.5095977783203,
+      169.63096618652344
+    ],
+    "minimum_joint_y_m": 0.03304067999124527,
+    "max_joint_frame_step_m": 0.018870465457439423
+  },
+  {
+    "case": "case_014",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 3.9636548983981457,
+    "chest_world_excursion_deg": 3.9823007749271095,
+    "root_world_excursion_deg": 2.031270475294488,
+    "left_wrist_relative_travel_m": 1.9448697566986084,
+    "right_wrist_relative_travel_m": 0.12116332352161407,
+    "pelvis_y_min_m": 0.9706798791885376,
+    "pelvis_y_max_m": 0.973686695098877,
+    "pelvis_y_last_m": 0.971584677696228,
+    "left_knee_angle_range_deg": [
+      160.9517059326172,
+      162.52210998535156
+    ],
+    "right_knee_angle_range_deg": [
+      167.08546447753906,
+      168.5961151123047
+    ],
+    "minimum_joint_y_m": 0.03202327340841293,
+    "max_joint_frame_step_m": 0.09291356056928635
+  },
+  {
+    "case": "case_014",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.5599754965197055,
+    "chest_world_excursion_deg": 1.252434662612946,
+    "root_world_excursion_deg": 1.0582178450722342,
+    "left_wrist_relative_travel_m": 0.8235235214233398,
+    "right_wrist_relative_travel_m": 0.045569583773612976,
+    "pelvis_y_min_m": 0.9661942720413208,
+    "pelvis_y_max_m": 0.9670678377151489,
+    "pelvis_y_last_m": 0.9669334888458252,
+    "left_knee_angle_range_deg": [
+      167.4103240966797,
+      167.77235412597656
+    ],
+    "right_knee_angle_range_deg": [
+      169.5095977783203,
+      169.63096618652344
+    ],
+    "minimum_joint_y_m": 0.03304067999124527,
+    "max_joint_frame_step_m": 0.018870465457439423
+  },
+  {
+    "case": "case_015",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 37.04257919470856,
+    "chest_world_excursion_deg": 18.56036814365994,
+    "root_world_excursion_deg": 6.333781290327749,
+    "left_wrist_relative_travel_m": 0.1905098259449005,
+    "right_wrist_relative_travel_m": 0.623497486114502,
+    "pelvis_y_min_m": 0.15518976747989655,
+    "pelvis_y_max_m": 0.18510891497135162,
+    "pelvis_y_last_m": 0.18390698730945587,
+    "left_knee_angle_range_deg": [
+      91.08514404296875,
+      94.7500228881836
+    ],
+    "right_knee_angle_range_deg": [
+      70.82044982910156,
+      74.73223114013672
+    ],
+    "minimum_joint_y_m": 0.07857479155063629,
+    "max_joint_frame_step_m": 0.018247008323669434
+  },
+  {
+    "case": "case_015",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 6.260984899231078,
+    "chest_world_excursion_deg": 6.050685977309304,
+    "root_world_excursion_deg": 1.5576082085666494,
+    "left_wrist_relative_travel_m": 0.20879530906677246,
+    "right_wrist_relative_travel_m": 0.7722066640853882,
+    "pelvis_y_min_m": 0.1615888625383377,
+    "pelvis_y_max_m": 0.20936132967472076,
+    "pelvis_y_last_m": 0.18872131407260895,
+    "left_knee_angle_range_deg": [
+      101.99524688720703,
+      103.55951690673828
+    ],
+    "right_knee_angle_range_deg": [
+      99.45494842529297,
+      100.37533569335938
+    ],
+    "minimum_joint_y_m": 0.07247521728277206,
+    "max_joint_frame_step_m": 0.03573200851678848
+  },
+  {
+    "case": "case_016",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 48.51197281077325,
+    "chest_world_excursion_deg": 15.726792752532068,
+    "root_world_excursion_deg": 7.939222596857235,
+    "left_wrist_relative_travel_m": 0.2474483698606491,
+    "right_wrist_relative_travel_m": 1.7926265001296997,
+    "pelvis_y_min_m": 0.1577640026807785,
+    "pelvis_y_max_m": 0.17253808677196503,
+    "pelvis_y_last_m": 0.17089031636714935,
+    "left_knee_angle_range_deg": [
+      90.77156066894531,
+      93.90941619873047
+    ],
+    "right_knee_angle_range_deg": [
+      55.2364616394043,
+      57.58592224121094
+    ],
+    "minimum_joint_y_m": 0.05589146912097931,
+    "max_joint_frame_step_m": 0.05342866852879524
+  },
+  {
+    "case": "case_016",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 6.260984899231078,
+    "chest_world_excursion_deg": 6.050685977309304,
+    "root_world_excursion_deg": 1.5576082085666494,
+    "left_wrist_relative_travel_m": 0.20879530906677246,
+    "right_wrist_relative_travel_m": 0.7722066640853882,
+    "pelvis_y_min_m": 0.1615888625383377,
+    "pelvis_y_max_m": 0.20936132967472076,
+    "pelvis_y_last_m": 0.18872131407260895,
+    "left_knee_angle_range_deg": [
+      101.99524688720703,
+      103.55951690673828
+    ],
+    "right_knee_angle_range_deg": [
+      99.45494842529297,
+      100.37533569335938
+    ],
+    "minimum_joint_y_m": 0.07247521728277206,
+    "max_joint_frame_step_m": 0.03573200851678848
+  },
+  {
+    "case": "case_017",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 48.51197281077325,
+    "chest_world_excursion_deg": 15.726792752532068,
+    "root_world_excursion_deg": 7.939222596857235,
+    "left_wrist_relative_travel_m": 0.2474483698606491,
+    "right_wrist_relative_travel_m": 1.7926265001296997,
+    "pelvis_y_min_m": 0.1577640026807785,
+    "pelvis_y_max_m": 0.17253808677196503,
+    "pelvis_y_last_m": 0.17089031636714935,
+    "left_knee_angle_range_deg": [
+      90.77156066894531,
+      93.90941619873047
+    ],
+    "right_knee_angle_range_deg": [
+      55.2364616394043,
+      57.58592224121094
+    ],
+    "minimum_joint_y_m": 0.05589146912097931,
+    "max_joint_frame_step_m": 0.05342866852879524
+  },
+  {
+    "case": "case_017",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 12.150462686041491,
+    "chest_world_excursion_deg": 3.3631485944363715,
+    "root_world_excursion_deg": 1.6105465291850183,
+    "left_wrist_relative_travel_m": 0.1726764589548111,
+    "right_wrist_relative_travel_m": 1.0310180187225342,
+    "pelvis_y_min_m": 0.1628473848104477,
+    "pelvis_y_max_m": 0.18376906216144562,
+    "pelvis_y_last_m": 0.1833583563566208,
+    "left_knee_angle_range_deg": [
+      102.773681640625,
+      104.93828582763672
+    ],
+    "right_knee_angle_range_deg": [
+      99.55430603027344,
+      100.39563751220703
+    ],
+    "minimum_joint_y_m": 0.03402054309844971,
+    "max_joint_frame_step_m": 0.04365057870745659
+  },
+  {
+    "case": "case_018",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 27.49540376453779,
+    "chest_world_excursion_deg": 1.9605573008800323,
+    "root_world_excursion_deg": 0.8355301362644673,
+    "left_wrist_relative_travel_m": 0.13313792645931244,
+    "right_wrist_relative_travel_m": 0.07840201258659363,
+    "pelvis_y_min_m": 1.011270523071289,
+    "pelvis_y_max_m": 1.01290762424469,
+    "pelvis_y_last_m": 1.0127872228622437,
+    "left_knee_angle_range_deg": [
+      173.13294982910156,
+      174.57855224609375
+    ],
+    "right_knee_angle_range_deg": [
+      172.24542236328125,
+      173.04864501953125
+    ],
+    "minimum_joint_y_m": 0.032295919954776764,
+    "max_joint_frame_step_m": 0.003937109839171171
+  },
+  {
+    "case": "case_018",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 11.079556508873305,
+    "chest_world_excursion_deg": 4.083508061494408,
+    "root_world_excursion_deg": 2.8895898054583125,
+    "left_wrist_relative_travel_m": 0.16851763427257538,
+    "right_wrist_relative_travel_m": 0.07321121543645859,
+    "pelvis_y_min_m": 0.9665876626968384,
+    "pelvis_y_max_m": 0.9687700271606445,
+    "pelvis_y_last_m": 0.9665876626968384,
+    "left_knee_angle_range_deg": [
+      169.27500915527344,
+      170.19552612304688
+    ],
+    "right_knee_angle_range_deg": [
+      170.27371215820312,
+      172.00880432128906
+    ],
+    "minimum_joint_y_m": 0.03450523316860199,
+    "max_joint_frame_step_m": 0.006781662814319134
+  },
+  {
+    "case": "case_019",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 11.079556508873305,
+    "chest_world_excursion_deg": 4.083508061494408,
+    "root_world_excursion_deg": 2.8895898054583125,
+    "left_wrist_relative_travel_m": 0.16851763427257538,
+    "right_wrist_relative_travel_m": 0.07321121543645859,
+    "pelvis_y_min_m": 0.9665876626968384,
+    "pelvis_y_max_m": 0.9687700271606445,
+    "pelvis_y_last_m": 0.9665876626968384,
+    "left_knee_angle_range_deg": [
+      169.27500915527344,
+      170.19552612304688
+    ],
+    "right_knee_angle_range_deg": [
+      170.27371215820312,
+      172.00880432128906
+    ],
+    "minimum_joint_y_m": 0.03450523316860199,
+    "max_joint_frame_step_m": 0.006781662814319134
+  },
+  {
+    "case": "case_019",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 40.459426188379574,
+    "chest_world_excursion_deg": 2.142733444255897,
+    "root_world_excursion_deg": 1.363748957302244,
+    "left_wrist_relative_travel_m": 0.19147995114326477,
+    "right_wrist_relative_travel_m": 0.14889557659626007,
+    "pelvis_y_min_m": 1.0105476379394531,
+    "pelvis_y_max_m": 1.0113637447357178,
+    "pelvis_y_last_m": 1.0109883546829224,
+    "left_knee_angle_range_deg": [
+      172.5579376220703,
+      174.5557861328125
+    ],
+    "right_knee_angle_range_deg": [
+      171.73666381835938,
+      172.75216674804688
+    ],
+    "minimum_joint_y_m": 0.03144720196723938,
+    "max_joint_frame_step_m": 0.007424865383654833
+  },
+  {
+    "case": "case_020",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 14.353348917555667,
+    "chest_world_excursion_deg": 4.539553031006154,
+    "root_world_excursion_deg": 3.8526727845375635,
+    "left_wrist_relative_travel_m": 0.30608078837394714,
+    "right_wrist_relative_travel_m": 0.2236911654472351,
+    "pelvis_y_min_m": 0.9658704996109009,
+    "pelvis_y_max_m": 0.969376802444458,
+    "pelvis_y_last_m": 0.9687846899032593,
+    "left_knee_angle_range_deg": [
+      164.07586669921875,
+      168.7059783935547
+    ],
+    "right_knee_angle_range_deg": [
+      166.27813720703125,
+      170.06002807617188
+    ],
+    "minimum_joint_y_m": 0.03413458168506622,
+    "max_joint_frame_step_m": 0.009566428139805794
+  },
+  {
+    "case": "case_020",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 40.459426188379574,
+    "chest_world_excursion_deg": 2.142733444255897,
+    "root_world_excursion_deg": 1.363748957302244,
+    "left_wrist_relative_travel_m": 0.19147995114326477,
+    "right_wrist_relative_travel_m": 0.14889557659626007,
+    "pelvis_y_min_m": 1.0105476379394531,
+    "pelvis_y_max_m": 1.0113637447357178,
+    "pelvis_y_last_m": 1.0109883546829224,
+    "left_knee_angle_range_deg": [
+      172.5579376220703,
+      174.5557861328125
+    ],
+    "right_knee_angle_range_deg": [
+      171.73666381835938,
+      172.75216674804688
+    ],
+    "minimum_joint_y_m": 0.03144720196723938,
+    "max_joint_frame_step_m": 0.007424865383654833
+  },
+  {
+    "case": "case_021",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 50.57598798383134,
+    "chest_world_excursion_deg": 101.27621196240388,
+    "root_world_excursion_deg": 46.027716661520934,
+    "left_wrist_relative_travel_m": 3.6182615756988525,
+    "right_wrist_relative_travel_m": 3.8617806434631348,
+    "pelvis_y_min_m": 0.2009422928094864,
+    "pelvis_y_max_m": 1.3492845296859741,
+    "pelvis_y_last_m": 1.3475812673568726,
+    "left_knee_angle_range_deg": [
+      28.432077407836914,
+      163.0625457763672
+    ],
+    "right_knee_angle_range_deg": [
+      24.5640869140625,
+      162.89349365234375
+    ],
+    "minimum_joint_y_m": 0.039796724915504456,
+    "max_joint_frame_step_m": 0.10175703465938568
+  },
+  {
+    "case": "case_021",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 48.158432407375685,
+    "chest_world_excursion_deg": 76.25190474818065,
+    "root_world_excursion_deg": 86.78674160832468,
+    "left_wrist_relative_travel_m": 2.4904556274414062,
+    "right_wrist_relative_travel_m": 5.056262016296387,
+    "pelvis_y_min_m": 0.18761418759822845,
+    "pelvis_y_max_m": 1.154356837272644,
+    "pelvis_y_last_m": 1.1247446537017822,
+    "left_knee_angle_range_deg": [
+      39.392494201660156,
+      170.01075744628906
+    ],
+    "right_knee_angle_range_deg": [
+      33.60945129394531,
+      173.0120086669922
+    ],
+    "minimum_joint_y_m": 0.028798311948776245,
+    "max_joint_frame_step_m": 0.06687266379594803
+  },
+  {
+    "case": "case_022",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 27.29758300891596,
+    "chest_world_excursion_deg": 77.63633071088853,
+    "root_world_excursion_deg": 74.23626517594785,
+    "left_wrist_relative_travel_m": 2.490107536315918,
+    "right_wrist_relative_travel_m": 5.225533485412598,
+    "pelvis_y_min_m": 0.24538017809391022,
+    "pelvis_y_max_m": 1.0740758180618286,
+    "pelvis_y_last_m": 1.0488489866256714,
+    "left_knee_angle_range_deg": [
+      36.48554611206055,
+      171.122802734375
+    ],
+    "right_knee_angle_range_deg": [
+      34.22145462036133,
+      173.564208984375
+    ],
+    "minimum_joint_y_m": 0.09037218242883682,
+    "max_joint_frame_step_m": 0.06736283004283905
+  },
+  {
+    "case": "case_022",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 50.57598798383134,
+    "chest_world_excursion_deg": 101.27621196240388,
+    "root_world_excursion_deg": 46.027716661520934,
+    "left_wrist_relative_travel_m": 3.6182615756988525,
+    "right_wrist_relative_travel_m": 3.8617806434631348,
+    "pelvis_y_min_m": 0.2009422928094864,
+    "pelvis_y_max_m": 1.3492845296859741,
+    "pelvis_y_last_m": 1.3475812673568726,
+    "left_knee_angle_range_deg": [
+      28.432077407836914,
+      163.0625457763672
+    ],
+    "right_knee_angle_range_deg": [
+      24.5640869140625,
+      162.89349365234375
+    ],
+    "minimum_joint_y_m": 0.039796724915504456,
+    "max_joint_frame_step_m": 0.10175703465938568
+  },
+  {
+    "case": "case_023",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 27.29758300891596,
+    "chest_world_excursion_deg": 77.63633071088853,
+    "root_world_excursion_deg": 74.23626517594785,
+    "left_wrist_relative_travel_m": 2.490107536315918,
+    "right_wrist_relative_travel_m": 5.225533485412598,
+    "pelvis_y_min_m": 0.24538017809391022,
+    "pelvis_y_max_m": 1.0740758180618286,
+    "pelvis_y_last_m": 1.0488489866256714,
+    "left_knee_angle_range_deg": [
+      36.48554611206055,
+      171.122802734375
+    ],
+    "right_knee_angle_range_deg": [
+      34.22145462036133,
+      173.564208984375
+    ],
+    "minimum_joint_y_m": 0.09037218242883682,
+    "max_joint_frame_step_m": 0.06736283004283905
+  },
+  {
+    "case": "case_023",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 54.62589458948267,
+    "chest_world_excursion_deg": 78.95669940025965,
+    "root_world_excursion_deg": 48.668467889063955,
+    "left_wrist_relative_travel_m": 4.689878463745117,
+    "right_wrist_relative_travel_m": 4.756581783294678,
+    "pelvis_y_min_m": 0.1910388022661209,
+    "pelvis_y_max_m": 1.3971165418624878,
+    "pelvis_y_last_m": 1.3335517644882202,
+    "left_knee_angle_range_deg": [
+      25.56158447265625,
+      157.59552001953125
+    ],
+    "right_knee_angle_range_deg": [
+      12.947184562683105,
+      164.7191619873047
+    ],
+    "minimum_joint_y_m": 0.06025749444961548,
+    "max_joint_frame_step_m": 0.16607114672660828
+  },
+  {
+    "case": "case_024",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 4.176287860239624,
+    "chest_world_excursion_deg": 3.4110891584516607,
+    "root_world_excursion_deg": 1.6212495417256396,
+    "left_wrist_relative_travel_m": 2.2301275730133057,
+    "right_wrist_relative_travel_m": 0.1369391679763794,
+    "pelvis_y_min_m": 0.9712315797805786,
+    "pelvis_y_max_m": 0.9760671854019165,
+    "pelvis_y_last_m": 0.9716845750808716,
+    "left_knee_angle_range_deg": [
+      160.56195068359375,
+      161.9929656982422
+    ],
+    "right_knee_angle_range_deg": [
+      165.6327362060547,
+      167.47210693359375
+    ],
+    "minimum_joint_y_m": 0.03169526904821396,
+    "max_joint_frame_step_m": 0.1022769957780838
+  },
+  {
+    "case": "case_024",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.8007110261619688,
+    "chest_world_excursion_deg": 1.5700592532417792,
+    "root_world_excursion_deg": 1.0618676697139164,
+    "left_wrist_relative_travel_m": 0.7450696229934692,
+    "right_wrist_relative_travel_m": 0.04375004768371582,
+    "pelvis_y_min_m": 0.9645299911499023,
+    "pelvis_y_max_m": 0.9656720161437988,
+    "pelvis_y_last_m": 0.9646779298782349,
+    "left_knee_angle_range_deg": [
+      169.681640625,
+      169.980224609375
+    ],
+    "right_knee_angle_range_deg": [
+      170.64801025390625,
+      170.77249145507812
+    ],
+    "minimum_joint_y_m": 0.03292357921600342,
+    "max_joint_frame_step_m": 0.019052619114518166
+  },
+  {
+    "case": "case_025",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 2.31154322556155,
+    "chest_world_excursion_deg": 1.3696538243128256,
+    "root_world_excursion_deg": 1.0877631720277996,
+    "left_wrist_relative_travel_m": 0.796941339969635,
+    "right_wrist_relative_travel_m": 0.04232747480273247,
+    "pelvis_y_min_m": 0.9610718488693237,
+    "pelvis_y_max_m": 0.9619288444519043,
+    "pelvis_y_last_m": 0.961076021194458,
+    "left_knee_angle_range_deg": [
+      166.97679138183594,
+      167.2524871826172
+    ],
+    "right_knee_angle_range_deg": [
+      168.88340759277344,
+      169.09298706054688
+    ],
+    "minimum_joint_y_m": 0.033385880291461945,
+    "max_joint_frame_step_m": 0.021633662283420563
+  },
+  {
+    "case": "case_025",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 4.176287860239624,
+    "chest_world_excursion_deg": 3.4110891584516607,
+    "root_world_excursion_deg": 1.6212495417256396,
+    "left_wrist_relative_travel_m": 2.2301275730133057,
+    "right_wrist_relative_travel_m": 0.1369391679763794,
+    "pelvis_y_min_m": 0.9712315797805786,
+    "pelvis_y_max_m": 0.9760671854019165,
+    "pelvis_y_last_m": 0.9716845750808716,
+    "left_knee_angle_range_deg": [
+      160.56195068359375,
+      161.9929656982422
+    ],
+    "right_knee_angle_range_deg": [
+      165.6327362060547,
+      167.47210693359375
+    ],
+    "minimum_joint_y_m": 0.03169526904821396,
+    "max_joint_frame_step_m": 0.1022769957780838
+  },
+  {
+    "case": "case_026",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 2.31154322556155,
+    "chest_world_excursion_deg": 1.3696538243128256,
+    "root_world_excursion_deg": 1.0877631720277996,
+    "left_wrist_relative_travel_m": 0.796941339969635,
+    "right_wrist_relative_travel_m": 0.04232747480273247,
+    "pelvis_y_min_m": 0.9610718488693237,
+    "pelvis_y_max_m": 0.9619288444519043,
+    "pelvis_y_last_m": 0.961076021194458,
+    "left_knee_angle_range_deg": [
+      166.97679138183594,
+      167.2524871826172
+    ],
+    "right_knee_angle_range_deg": [
+      168.88340759277344,
+      169.09298706054688
+    ],
+    "minimum_joint_y_m": 0.033385880291461945,
+    "max_joint_frame_step_m": 0.021633662283420563
+  },
+  {
+    "case": "case_026",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 5.104257171163556,
+    "chest_world_excursion_deg": 2.1718095717769663,
+    "root_world_excursion_deg": 1.9433920666888644,
+    "left_wrist_relative_travel_m": 2.5642223358154297,
+    "right_wrist_relative_travel_m": 0.15601220726966858,
+    "pelvis_y_min_m": 0.9686249494552612,
+    "pelvis_y_max_m": 0.9710655212402344,
+    "pelvis_y_last_m": 0.9696332216262817,
+    "left_knee_angle_range_deg": [
+      158.1338348388672,
+      159.1437530517578
+    ],
+    "right_knee_angle_range_deg": [
+      165.0318603515625,
+      166.76846313476562
+    ],
+    "minimum_joint_y_m": 0.03166747838258743,
+    "max_joint_frame_step_m": 0.08881870657205582
+  },
+  {
+    "case": "case_027",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 21.54740396373712,
+    "chest_world_excursion_deg": 25.512178895168788,
+    "root_world_excursion_deg": 68.12244660614795,
+    "left_wrist_relative_travel_m": 1.4371293783187866,
+    "right_wrist_relative_travel_m": 1.2858178615570068,
+    "pelvis_y_min_m": 0.1964840441942215,
+    "pelvis_y_max_m": 1.1149492263793945,
+    "pelvis_y_last_m": 0.2432151585817337,
+    "left_knee_angle_range_deg": [
+      12.473115921020508,
+      149.10386657714844
+    ],
+    "right_knee_angle_range_deg": [
+      17.477558135986328,
+      145.72032165527344
+    ],
+    "minimum_joint_y_m": 0.11354207992553711,
+    "max_joint_frame_step_m": 0.05722047761082649
+  },
+  {
+    "case": "case_027",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 14.562260542710932,
+    "chest_world_excursion_deg": 85.55356030206195,
+    "root_world_excursion_deg": 42.34394903674267,
+    "left_wrist_relative_travel_m": 0.741981565952301,
+    "right_wrist_relative_travel_m": 0.9146648049354553,
+    "pelvis_y_min_m": 0.16013886034488678,
+    "pelvis_y_max_m": 1.1071199178695679,
+    "pelvis_y_last_m": 0.18427683413028717,
+    "left_knee_angle_range_deg": [
+      40.11701965332031,
+      161.8712921142578
+    ],
+    "right_knee_angle_range_deg": [
+      24.79779052734375,
+      164.7659149169922
+    ],
+    "minimum_joint_y_m": 0.03754590451717377,
+    "max_joint_frame_step_m": 0.05602835863828659
+  },
+  {
+    "case": "case_028",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 27.519157723926252,
+    "chest_world_excursion_deg": 54.647676891291304,
+    "root_world_excursion_deg": 37.71341970589357,
+    "left_wrist_relative_travel_m": 0.9803524017333984,
+    "right_wrist_relative_travel_m": 1.3137552738189697,
+    "pelvis_y_min_m": 0.19747136533260345,
+    "pelvis_y_max_m": 1.09178626537323,
+    "pelvis_y_last_m": 0.26647454500198364,
+    "left_knee_angle_range_deg": [
+      48.34430694580078,
+      161.39878845214844
+    ],
+    "right_knee_angle_range_deg": [
+      24.364059448242188,
+      164.6427001953125
+    ],
+    "minimum_joint_y_m": 0.03541380167007446,
+    "max_joint_frame_step_m": 0.0483337938785553
+  },
+  {
+    "case": "case_028",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 21.54740396373712,
+    "chest_world_excursion_deg": 25.512178895168788,
+    "root_world_excursion_deg": 68.12244660614795,
+    "left_wrist_relative_travel_m": 1.4371293783187866,
+    "right_wrist_relative_travel_m": 1.2858178615570068,
+    "pelvis_y_min_m": 0.1964840441942215,
+    "pelvis_y_max_m": 1.1149492263793945,
+    "pelvis_y_last_m": 0.2432151585817337,
+    "left_knee_angle_range_deg": [
+      12.473115921020508,
+      149.10386657714844
+    ],
+    "right_knee_angle_range_deg": [
+      17.477558135986328,
+      145.72032165527344
+    ],
+    "minimum_joint_y_m": 0.11354207992553711,
+    "max_joint_frame_step_m": 0.05722047761082649
+  },
+  {
+    "case": "case_029",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 27.519157723926252,
+    "chest_world_excursion_deg": 54.647676891291304,
+    "root_world_excursion_deg": 37.71341970589357,
+    "left_wrist_relative_travel_m": 0.9803524017333984,
+    "right_wrist_relative_travel_m": 1.3137552738189697,
+    "pelvis_y_min_m": 0.19747136533260345,
+    "pelvis_y_max_m": 1.09178626537323,
+    "pelvis_y_last_m": 0.26647454500198364,
+    "left_knee_angle_range_deg": [
+      48.34430694580078,
+      161.39878845214844
+    ],
+    "right_knee_angle_range_deg": [
+      24.364059448242188,
+      164.6427001953125
+    ],
+    "minimum_joint_y_m": 0.03541380167007446,
+    "max_joint_frame_step_m": 0.0483337938785553
+  },
+  {
+    "case": "case_029",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 15.989849086687219,
+    "chest_world_excursion_deg": 36.58594904649462,
+    "root_world_excursion_deg": 62.07815701935656,
+    "left_wrist_relative_travel_m": 1.6936346292495728,
+    "right_wrist_relative_travel_m": 1.347208857536316,
+    "pelvis_y_min_m": 0.2006096988916397,
+    "pelvis_y_max_m": 1.073557734489441,
+    "pelvis_y_last_m": 0.22904635965824127,
+    "left_knee_angle_range_deg": [
+      26.216520309448242,
+      151.10743713378906
+    ],
+    "right_knee_angle_range_deg": [
+      31.19112205505371,
+      147.00531005859375
+    ],
+    "minimum_joint_y_m": 0.04041185975074768,
+    "max_joint_frame_step_m": 0.06033029034733772
+  },
+  {
+    "case": "case_030",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 52.0228975009192,
+    "chest_world_excursion_deg": 4.625825732091458,
+    "root_world_excursion_deg": 1.8346659208087501,
+    "left_wrist_relative_travel_m": 0.30714792013168335,
+    "right_wrist_relative_travel_m": 0.2854681611061096,
+    "pelvis_y_min_m": 1.0164352655410767,
+    "pelvis_y_max_m": 1.019702434539795,
+    "pelvis_y_last_m": 1.019702434539795,
+    "left_knee_angle_range_deg": [
+      172.73907470703125,
+      174.5250244140625
+    ],
+    "right_knee_angle_range_deg": [
+      172.3509979248047,
+      174.89450073242188
+    ],
+    "minimum_joint_y_m": 0.034209057688713074,
+    "max_joint_frame_step_m": 0.015686003491282463
+  },
+  {
+    "case": "case_030",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 10.618038967749136,
+    "chest_world_excursion_deg": 2.1792740869609672,
+    "root_world_excursion_deg": 1.3463707440470873,
+    "left_wrist_relative_travel_m": 0.09049477428197861,
+    "right_wrist_relative_travel_m": 0.11449026316404343,
+    "pelvis_y_min_m": 0.969045877456665,
+    "pelvis_y_max_m": 0.972130298614502,
+    "pelvis_y_last_m": 0.971420407295227,
+    "left_knee_angle_range_deg": [
+      176.0419921875,
+      176.8671112060547
+    ],
+    "right_knee_angle_range_deg": [
+      174.56497192382812,
+      176.0274200439453
+    ],
+    "minimum_joint_y_m": 0.03598081320524216,
+    "max_joint_frame_step_m": 0.0047306944616138935
+  },
+  {
+    "case": "case_031",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 10.618038967749136,
+    "chest_world_excursion_deg": 2.1792740869609672,
+    "root_world_excursion_deg": 1.3463707440470873,
+    "left_wrist_relative_travel_m": 0.09049477428197861,
+    "right_wrist_relative_travel_m": 0.11449026316404343,
+    "pelvis_y_min_m": 0.969045877456665,
+    "pelvis_y_max_m": 0.972130298614502,
+    "pelvis_y_last_m": 0.971420407295227,
+    "left_knee_angle_range_deg": [
+      176.0419921875,
+      176.8671112060547
+    ],
+    "right_knee_angle_range_deg": [
+      174.56497192382812,
+      176.0274200439453
+    ],
+    "minimum_joint_y_m": 0.03598081320524216,
+    "max_joint_frame_step_m": 0.0047306944616138935
+  },
+  {
+    "case": "case_031",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 59.80749996646653,
+    "chest_world_excursion_deg": 5.503461479774065,
+    "root_world_excursion_deg": 1.370587618061321,
+    "left_wrist_relative_travel_m": 0.3095521926879883,
+    "right_wrist_relative_travel_m": 0.2745572626590729,
+    "pelvis_y_min_m": 1.0162503719329834,
+    "pelvis_y_max_m": 1.019513726234436,
+    "pelvis_y_last_m": 1.0189945697784424,
+    "left_knee_angle_range_deg": [
+      172.1855010986328,
+      173.07620239257812
+    ],
+    "right_knee_angle_range_deg": [
+      171.43113708496094,
+      172.66928100585938
+    ],
+    "minimum_joint_y_m": 0.0350264310836792,
+    "max_joint_frame_step_m": 0.014270912855863571
+  },
+  {
+    "case": "case_032",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 59.80749996646653,
+    "chest_world_excursion_deg": 5.503461479774065,
+    "root_world_excursion_deg": 1.370587618061321,
+    "left_wrist_relative_travel_m": 0.3095521926879883,
+    "right_wrist_relative_travel_m": 0.2745572626590729,
+    "pelvis_y_min_m": 1.0162503719329834,
+    "pelvis_y_max_m": 1.019513726234436,
+    "pelvis_y_last_m": 1.0189945697784424,
+    "left_knee_angle_range_deg": [
+      172.1855010986328,
+      173.07620239257812
+    ],
+    "right_knee_angle_range_deg": [
+      171.43113708496094,
+      172.66928100585938
+    ],
+    "minimum_joint_y_m": 0.0350264310836792,
+    "max_joint_frame_step_m": 0.014270912855863571
+  },
+  {
+    "case": "case_032",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 16.623345359764702,
+    "chest_world_excursion_deg": 6.111144289034053,
+    "root_world_excursion_deg": 1.791811229431251,
+    "left_wrist_relative_travel_m": 0.21167528629302979,
+    "right_wrist_relative_travel_m": 0.24610832333564758,
+    "pelvis_y_min_m": 0.9698696136474609,
+    "pelvis_y_max_m": 0.972571611404419,
+    "pelvis_y_last_m": 0.9710186719894409,
+    "left_knee_angle_range_deg": [
+      172.48202514648438,
+      176.1012725830078
+    ],
+    "right_knee_angle_range_deg": [
+      170.98451232910156,
+      175.86334228515625
+    ],
+    "minimum_joint_y_m": 0.03295820951461792,
+    "max_joint_frame_step_m": 0.010354718193411827
+  },
+  {
+    "case": "case_033",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 3.957056691642403,
+    "chest_world_excursion_deg": 3.533172961870756,
+    "root_world_excursion_deg": 2.89251790836152,
+    "left_wrist_relative_travel_m": 0.10643956810235977,
+    "right_wrist_relative_travel_m": 2.0197432041168213,
+    "pelvis_y_min_m": 0.9704399108886719,
+    "pelvis_y_max_m": 0.9727212190628052,
+    "pelvis_y_last_m": 0.9713548421859741,
+    "left_knee_angle_range_deg": [
+      159.7285614013672,
+      160.31802368164062
+    ],
+    "right_knee_angle_range_deg": [
+      165.14859008789062,
+      166.7085418701172
+    ],
+    "minimum_joint_y_m": 0.03167153149843216,
+    "max_joint_frame_step_m": 0.0926281213760376
+  },
+  {
+    "case": "case_033",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 3.819833392378578,
+    "chest_world_excursion_deg": 1.4625907177290103,
+    "root_world_excursion_deg": 1.348222587357356,
+    "left_wrist_relative_travel_m": 0.0689706802368164,
+    "right_wrist_relative_travel_m": 0.657375156879425,
+    "pelvis_y_min_m": 0.9686465263366699,
+    "pelvis_y_max_m": 0.9703595638275146,
+    "pelvis_y_last_m": 0.9690651893615723,
+    "left_knee_angle_range_deg": [
+      169.99783325195312,
+      170.3163604736328
+    ],
+    "right_knee_angle_range_deg": [
+      171.51055908203125,
+      171.79849243164062
+    ],
+    "minimum_joint_y_m": 0.03474216163158417,
+    "max_joint_frame_step_m": 0.01566958799958229
+  },
+  {
+    "case": "case_034",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 2.6130953790804776,
+    "chest_world_excursion_deg": 1.0604487229901798,
+    "root_world_excursion_deg": 1.0237558050134465,
+    "left_wrist_relative_travel_m": 0.09322725981473923,
+    "right_wrist_relative_travel_m": 0.8725613355636597,
+    "pelvis_y_min_m": 0.965821385383606,
+    "pelvis_y_max_m": 0.9669902324676514,
+    "pelvis_y_last_m": 0.9663556814193726,
+    "left_knee_angle_range_deg": [
+      169.84942626953125,
+      170.29417419433594
+    ],
+    "right_knee_angle_range_deg": [
+      170.15347290039062,
+      170.3857421875
+    ],
+    "minimum_joint_y_m": 0.034514397382736206,
+    "max_joint_frame_step_m": 0.01842612586915493
+  },
+  {
+    "case": "case_034",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 3.957056691642403,
+    "chest_world_excursion_deg": 3.533172961870756,
+    "root_world_excursion_deg": 2.89251790836152,
+    "left_wrist_relative_travel_m": 0.10643956810235977,
+    "right_wrist_relative_travel_m": 2.0197432041168213,
+    "pelvis_y_min_m": 0.9704399108886719,
+    "pelvis_y_max_m": 0.9727212190628052,
+    "pelvis_y_last_m": 0.9713548421859741,
+    "left_knee_angle_range_deg": [
+      159.7285614013672,
+      160.31802368164062
+    ],
+    "right_knee_angle_range_deg": [
+      165.14859008789062,
+      166.7085418701172
+    ],
+    "minimum_joint_y_m": 0.03167153149843216,
+    "max_joint_frame_step_m": 0.0926281213760376
+  },
+  {
+    "case": "case_035",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 4.6514009221650765,
+    "chest_world_excursion_deg": 3.5007803656498173,
+    "root_world_excursion_deg": 2.165544298693241,
+    "left_wrist_relative_travel_m": 0.12589098513126373,
+    "right_wrist_relative_travel_m": 1.9384948015213013,
+    "pelvis_y_min_m": 0.9691544771194458,
+    "pelvis_y_max_m": 0.9718128442764282,
+    "pelvis_y_last_m": 0.9706926345825195,
+    "left_knee_angle_range_deg": [
+      158.76318359375,
+      159.25628662109375
+    ],
+    "right_knee_angle_range_deg": [
+      164.86398315429688,
+      166.7817840576172
+    ],
+    "minimum_joint_y_m": 0.031621769070625305,
+    "max_joint_frame_step_m": 0.08948337286710739
+  },
+  {
+    "case": "case_035",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.6130953790804776,
+    "chest_world_excursion_deg": 1.0604487229901798,
+    "root_world_excursion_deg": 1.0237558050134465,
+    "left_wrist_relative_travel_m": 0.09322725981473923,
+    "right_wrist_relative_travel_m": 0.8725613355636597,
+    "pelvis_y_min_m": 0.965821385383606,
+    "pelvis_y_max_m": 0.9669902324676514,
+    "pelvis_y_last_m": 0.9663556814193726,
+    "left_knee_angle_range_deg": [
+      169.84942626953125,
+      170.29417419433594
+    ],
+    "right_knee_angle_range_deg": [
+      170.15347290039062,
+      170.3857421875
+    ],
+    "minimum_joint_y_m": 0.034514397382736206,
+    "max_joint_frame_step_m": 0.01842612586915493
+  },
+  {
+    "case": "case_036",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 23.85901079535269,
+    "chest_world_excursion_deg": 15.105177398311367,
+    "root_world_excursion_deg": 14.489056431581135,
+    "left_wrist_relative_travel_m": 7.781866073608398,
+    "right_wrist_relative_travel_m": 0.7236267328262329,
+    "pelvis_y_min_m": 0.9635562896728516,
+    "pelvis_y_max_m": 0.9699301719665527,
+    "pelvis_y_last_m": 0.9660576581954956,
+    "left_knee_angle_range_deg": [
+      170.9091033935547,
+      173.9180908203125
+    ],
+    "right_knee_angle_range_deg": [
+      166.1215057373047,
+      170.4985809326172
+    ],
+    "minimum_joint_y_m": 0.05132749676704407,
+    "max_joint_frame_step_m": 0.11558179557323456
+  },
+  {
+    "case": "case_036",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 28.680589961099876,
+    "chest_world_excursion_deg": 4.3935606055598875,
+    "root_world_excursion_deg": 2.8343183299368544,
+    "left_wrist_relative_travel_m": 0.17787668108940125,
+    "right_wrist_relative_travel_m": 0.20635758340358734,
+    "pelvis_y_min_m": 0.9584063291549683,
+    "pelvis_y_max_m": 0.9629342555999756,
+    "pelvis_y_last_m": 0.9627529382705688,
+    "left_knee_angle_range_deg": [
+      167.86952209472656,
+      170.08702087402344
+    ],
+    "right_knee_angle_range_deg": [
+      174.1188201904297,
+      175.50743103027344
+    ],
+    "minimum_joint_y_m": 0.05200544744729996,
+    "max_joint_frame_step_m": 0.0040608118288218975
+  },
+  {
+    "case": "case_037",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 34.65544649037702,
+    "chest_world_excursion_deg": 5.4857318680358915,
+    "root_world_excursion_deg": 4.643390315648514,
+    "left_wrist_relative_travel_m": 1.0479106903076172,
+    "right_wrist_relative_travel_m": 0.3780810236930847,
+    "pelvis_y_min_m": 0.9594752788543701,
+    "pelvis_y_max_m": 0.9657187461853027,
+    "pelvis_y_last_m": 0.9635734558105469,
+    "left_knee_angle_range_deg": [
+      172.5914306640625,
+      174.3588104248047
+    ],
+    "right_knee_angle_range_deg": [
+      170.66905212402344,
+      174.0457305908203
+    ],
+    "minimum_joint_y_m": 0.053836166858673096,
+    "max_joint_frame_step_m": 0.019547149538993835
+  },
+  {
+    "case": "case_037",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 51.10966629453777,
+    "chest_world_excursion_deg": 20.842547262976357,
+    "root_world_excursion_deg": 20.492082639688494,
+    "left_wrist_relative_travel_m": 7.517270565032959,
+    "right_wrist_relative_travel_m": 1.3669075965881348,
+    "pelvis_y_min_m": 0.9675662517547607,
+    "pelvis_y_max_m": 0.9912837743759155,
+    "pelvis_y_last_m": 0.97147536277771,
+    "left_knee_angle_range_deg": [
+      146.03790283203125,
+      177.54806518554688
+    ],
+    "right_knee_angle_range_deg": [
+      170.12413024902344,
+      178.19537353515625
+    ],
+    "minimum_joint_y_m": 0.046159595251083374,
+    "max_joint_frame_step_m": 0.09155476838350296
+  },
+  {
+    "case": "case_038",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 18.887188357975695,
+    "chest_world_excursion_deg": 35.80121865434627,
+    "root_world_excursion_deg": 65.6077041913584,
+    "left_wrist_relative_travel_m": 1.5288432836532593,
+    "right_wrist_relative_travel_m": 1.4229347705841064,
+    "pelvis_y_min_m": 0.14618583023548126,
+    "pelvis_y_max_m": 1.130462408065796,
+    "pelvis_y_last_m": 0.16273058950901031,
+    "left_knee_angle_range_deg": [
+      21.543272018432617,
+      147.8866424560547
+    ],
+    "right_knee_angle_range_deg": [
+      23.08401107788086,
+      147.14898681640625
+    ],
+    "minimum_joint_y_m": 0.08135485649108887,
+    "max_joint_frame_step_m": 0.04601051285862923
+  },
+  {
+    "case": "case_038",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 19.61080517488207,
+    "chest_world_excursion_deg": 45.814761576548,
+    "root_world_excursion_deg": 35.3861040462694,
+    "left_wrist_relative_travel_m": 0.597784161567688,
+    "right_wrist_relative_travel_m": 0.6822481155395508,
+    "pelvis_y_min_m": 0.21159152686595917,
+    "pelvis_y_max_m": 1.144851803779602,
+    "pelvis_y_last_m": 0.21470613777637482,
+    "left_knee_angle_range_deg": [
+      33.708614349365234,
+      160.9402313232422
+    ],
+    "right_knee_angle_range_deg": [
+      30.59728240966797,
+      164.638671875
+    ],
+    "minimum_joint_y_m": 0.031184107065200806,
+    "max_joint_frame_step_m": 0.049806252121925354
+  },
+  {
+    "case": "case_039",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 18.887188357975695,
+    "chest_world_excursion_deg": 35.80121865434627,
+    "root_world_excursion_deg": 65.6077041913584,
+    "left_wrist_relative_travel_m": 1.5288432836532593,
+    "right_wrist_relative_travel_m": 1.4229347705841064,
+    "pelvis_y_min_m": 0.14618583023548126,
+    "pelvis_y_max_m": 1.130462408065796,
+    "pelvis_y_last_m": 0.16273058950901031,
+    "left_knee_angle_range_deg": [
+      21.543272018432617,
+      147.8866424560547
+    ],
+    "right_knee_angle_range_deg": [
+      23.08401107788086,
+      147.14898681640625
+    ],
+    "minimum_joint_y_m": 0.08135485649108887,
+    "max_joint_frame_step_m": 0.04601051285862923
+  },
+  {
+    "case": "case_039",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 26.771823520613516,
+    "chest_world_excursion_deg": 32.039690557275996,
+    "root_world_excursion_deg": 28.560577544057754,
+    "left_wrist_relative_travel_m": 0.5516366362571716,
+    "right_wrist_relative_travel_m": 0.756159245967865,
+    "pelvis_y_min_m": 0.24290789663791656,
+    "pelvis_y_max_m": 1.0681072473526,
+    "pelvis_y_last_m": 0.24331630766391754,
+    "left_knee_angle_range_deg": [
+      36.31973648071289,
+      160.33743286132812
+    ],
+    "right_knee_angle_range_deg": [
+      33.91359329223633,
+      164.5230712890625
+    ],
+    "minimum_joint_y_m": 0.07234825193881989,
+    "max_joint_frame_step_m": 0.04809858277440071
+  },
+  {
+    "case": "case_040",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 22.366061732217453,
+    "chest_world_excursion_deg": 40.4253715832063,
+    "root_world_excursion_deg": 63.190671440435246,
+    "left_wrist_relative_travel_m": 1.3888038396835327,
+    "right_wrist_relative_travel_m": 1.643966794013977,
+    "pelvis_y_min_m": 0.1487540751695633,
+    "pelvis_y_max_m": 1.2256425619125366,
+    "pelvis_y_last_m": 0.1600906401872635,
+    "left_knee_angle_range_deg": [
+      19.82945442199707,
+      149.59092712402344
+    ],
+    "right_knee_angle_range_deg": [
+      26.712656021118164,
+      149.59896850585938
+    ],
+    "minimum_joint_y_m": 0.0739426240324974,
+    "max_joint_frame_step_m": 0.050815120339393616
+  },
+  {
+    "case": "case_040",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 26.771823520613516,
+    "chest_world_excursion_deg": 32.039690557275996,
+    "root_world_excursion_deg": 28.560577544057754,
+    "left_wrist_relative_travel_m": 0.5516366362571716,
+    "right_wrist_relative_travel_m": 0.756159245967865,
+    "pelvis_y_min_m": 0.24290789663791656,
+    "pelvis_y_max_m": 1.0681072473526,
+    "pelvis_y_last_m": 0.24331630766391754,
+    "left_knee_angle_range_deg": [
+      36.31973648071289,
+      160.33743286132812
+    ],
+    "right_knee_angle_range_deg": [
+      33.91359329223633,
+      164.5230712890625
+    ],
+    "minimum_joint_y_m": 0.07234825193881989,
+    "max_joint_frame_step_m": 0.04809858277440071
+  },
+  {
+    "case": "case_041",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 44.12730163928182,
+    "chest_world_excursion_deg": 7.854022844239775,
+    "root_world_excursion_deg": 2.115528053084672,
+    "left_wrist_relative_travel_m": 0.17716340720653534,
+    "right_wrist_relative_travel_m": 0.21848049759864807,
+    "pelvis_y_min_m": 0.9691488742828369,
+    "pelvis_y_max_m": 0.9723786115646362,
+    "pelvis_y_last_m": 0.9718008041381836,
+    "left_knee_angle_range_deg": [
+      172.45359802246094,
+      174.13206481933594
+    ],
+    "right_knee_angle_range_deg": [
+      172.57481384277344,
+      174.64920043945312
+    ],
+    "minimum_joint_y_m": 0.034363776445388794,
+    "max_joint_frame_step_m": 0.010488398373126984
+  },
+  {
+    "case": "case_041",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 15.475302699762098,
+    "chest_world_excursion_deg": 3.5329724844210224,
+    "root_world_excursion_deg": 1.7687151980638791,
+    "left_wrist_relative_travel_m": 0.10919850319623947,
+    "right_wrist_relative_travel_m": 0.15111055970191956,
+    "pelvis_y_min_m": 0.9680205583572388,
+    "pelvis_y_max_m": 0.970401406288147,
+    "pelvis_y_last_m": 0.9680205583572388,
+    "left_knee_angle_range_deg": [
+      174.0375518798828,
+      175.69677734375
+    ],
+    "right_knee_angle_range_deg": [
+      172.95431518554688,
+      174.1173858642578
+    ],
+    "minimum_joint_y_m": 0.03418731689453125,
+    "max_joint_frame_step_m": 0.0041681318543851376
+  },
+  {
+    "case": "case_042",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 15.475302699762098,
+    "chest_world_excursion_deg": 3.5329724844210224,
+    "root_world_excursion_deg": 1.7687151980638791,
+    "left_wrist_relative_travel_m": 0.10919850319623947,
+    "right_wrist_relative_travel_m": 0.15111055970191956,
+    "pelvis_y_min_m": 0.9680205583572388,
+    "pelvis_y_max_m": 0.970401406288147,
+    "pelvis_y_last_m": 0.9680205583572388,
+    "left_knee_angle_range_deg": [
+      174.0375518798828,
+      175.69677734375
+    ],
+    "right_knee_angle_range_deg": [
+      172.95431518554688,
+      174.1173858642578
+    ],
+    "minimum_joint_y_m": 0.03418731689453125,
+    "max_joint_frame_step_m": 0.0041681318543851376
+  },
+  {
+    "case": "case_042",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 37.51518294190163,
+    "chest_world_excursion_deg": 5.313318256217455,
+    "root_world_excursion_deg": 1.538595184413696,
+    "left_wrist_relative_travel_m": 0.16451475024223328,
+    "right_wrist_relative_travel_m": 0.19404998421669006,
+    "pelvis_y_min_m": 0.9686868190765381,
+    "pelvis_y_max_m": 0.9707822799682617,
+    "pelvis_y_last_m": 0.9703899621963501,
+    "left_knee_angle_range_deg": [
+      170.54925537109375,
+      173.44313049316406
+    ],
+    "right_knee_angle_range_deg": [
+      171.35931396484375,
+      174.54014587402344
+    ],
+    "minimum_joint_y_m": 0.034288033843040466,
+    "max_joint_frame_step_m": 0.006687941960990429
+  },
+  {
+    "case": "case_043",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 18.12581757063357,
+    "chest_world_excursion_deg": 5.114492059898821,
+    "root_world_excursion_deg": 4.722365228734646,
+    "left_wrist_relative_travel_m": 0.3436962962150574,
+    "right_wrist_relative_travel_m": 0.25470367074012756,
+    "pelvis_y_min_m": 0.9686415195465088,
+    "pelvis_y_max_m": 0.9715678691864014,
+    "pelvis_y_last_m": 0.9686415195465088,
+    "left_knee_angle_range_deg": [
+      167.75840759277344,
+      172.15045166015625
+    ],
+    "right_knee_angle_range_deg": [
+      169.06341552734375,
+      171.48056030273438
+    ],
+    "minimum_joint_y_m": 0.03411668539047241,
+    "max_joint_frame_step_m": 0.013086646795272827
+  },
+  {
+    "case": "case_043",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 37.51518294190163,
+    "chest_world_excursion_deg": 5.313318256217455,
+    "root_world_excursion_deg": 1.538595184413696,
+    "left_wrist_relative_travel_m": 0.16451475024223328,
+    "right_wrist_relative_travel_m": 0.19404998421669006,
+    "pelvis_y_min_m": 0.9686868190765381,
+    "pelvis_y_max_m": 0.9707822799682617,
+    "pelvis_y_last_m": 0.9703899621963501,
+    "left_knee_angle_range_deg": [
+      170.54925537109375,
+      173.44313049316406
+    ],
+    "right_knee_angle_range_deg": [
+      171.35931396484375,
+      174.54014587402344
+    ],
+    "minimum_joint_y_m": 0.034288033843040466,
+    "max_joint_frame_step_m": 0.006687941960990429
+  },
+  {
+    "case": "case_044",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 17.963637301927513,
+    "chest_world_excursion_deg": 5.35559287195063,
+    "root_world_excursion_deg": 2.9019144995531367,
+    "left_wrist_relative_travel_m": 0.17237763106822968,
+    "right_wrist_relative_travel_m": 0.9404014945030212,
+    "pelvis_y_min_m": 0.17589502036571503,
+    "pelvis_y_max_m": 0.1892286092042923,
+    "pelvis_y_last_m": 0.18191196024417877,
+    "left_knee_angle_range_deg": [
+      89.33807373046875,
+      91.25936889648438
+    ],
+    "right_knee_angle_range_deg": [
+      77.55013275146484,
+      80.17442321777344
+    ],
+    "minimum_joint_y_m": 0.09025870263576508,
+    "max_joint_frame_step_m": 0.03639678284525871
+  },
+  {
+    "case": "case_044",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 12.85065931595981,
+    "chest_world_excursion_deg": 5.728952336812877,
+    "root_world_excursion_deg": 3.4472883726302044,
+    "left_wrist_relative_travel_m": 0.1583118885755539,
+    "right_wrist_relative_travel_m": 0.5726158618927002,
+    "pelvis_y_min_m": 0.16155441105365753,
+    "pelvis_y_max_m": 0.19192083179950714,
+    "pelvis_y_last_m": 0.19192083179950714,
+    "left_knee_angle_range_deg": [
+      94.04493713378906,
+      94.74341583251953
+    ],
+    "right_knee_angle_range_deg": [
+      97.15926361083984,
+      100.20065307617188
+    ],
+    "minimum_joint_y_m": 0.07527676969766617,
+    "max_joint_frame_step_m": 0.023505616933107376
+  },
+  {
+    "case": "case_045",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 12.85065931595981,
+    "chest_world_excursion_deg": 5.728952336812877,
+    "root_world_excursion_deg": 3.4472883726302044,
+    "left_wrist_relative_travel_m": 0.1583118885755539,
+    "right_wrist_relative_travel_m": 0.5726158618927002,
+    "pelvis_y_min_m": 0.16155441105365753,
+    "pelvis_y_max_m": 0.19192083179950714,
+    "pelvis_y_last_m": 0.19192083179950714,
+    "left_knee_angle_range_deg": [
+      94.04493713378906,
+      94.74341583251953
+    ],
+    "right_knee_angle_range_deg": [
+      97.15926361083984,
+      100.20065307617188
+    ],
+    "minimum_joint_y_m": 0.07527676969766617,
+    "max_joint_frame_step_m": 0.023505616933107376
+  },
+  {
+    "case": "case_045",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 23.935746639209484,
+    "chest_world_excursion_deg": 4.6063654518352966,
+    "root_world_excursion_deg": 3.8124138359083246,
+    "left_wrist_relative_travel_m": 0.1269811987876892,
+    "right_wrist_relative_travel_m": 1.3430017232894897,
+    "pelvis_y_min_m": 0.1779889613389969,
+    "pelvis_y_max_m": 0.18371175229549408,
+    "pelvis_y_last_m": 0.1779889613389969,
+    "left_knee_angle_range_deg": [
+      90.01073455810547,
+      92.18814086914062
+    ],
+    "right_knee_angle_range_deg": [
+      58.61371612548828,
+      60.88742446899414
+    ],
+    "minimum_joint_y_m": 0.04601661115884781,
+    "max_joint_frame_step_m": 0.05924909934401512
+  },
+  {
+    "case": "case_046",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 23.044885055953685,
+    "chest_world_excursion_deg": 5.180258399309413,
+    "root_world_excursion_deg": 2.7009779757410657,
+    "left_wrist_relative_travel_m": 0.20666833221912384,
+    "right_wrist_relative_travel_m": 0.9247274994850159,
+    "pelvis_y_min_m": 0.16647987067699432,
+    "pelvis_y_max_m": 0.18126283586025238,
+    "pelvis_y_last_m": 0.17778818309307098,
+    "left_knee_angle_range_deg": [
+      93.05899047851562,
+      94.07966613769531
+    ],
+    "right_knee_angle_range_deg": [
+      96.97532653808594,
+      98.58348846435547
+    ],
+    "minimum_joint_y_m": 0.03209012746810913,
+    "max_joint_frame_step_m": 0.03807280212640762
+  },
+  {
+    "case": "case_046",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 23.935746639209484,
+    "chest_world_excursion_deg": 4.6063654518352966,
+    "root_world_excursion_deg": 3.8124138359083246,
+    "left_wrist_relative_travel_m": 0.1269811987876892,
+    "right_wrist_relative_travel_m": 1.3430017232894897,
+    "pelvis_y_min_m": 0.1779889613389969,
+    "pelvis_y_max_m": 0.18371175229549408,
+    "pelvis_y_last_m": 0.1779889613389969,
+    "left_knee_angle_range_deg": [
+      90.01073455810547,
+      92.18814086914062
+    ],
+    "right_knee_angle_range_deg": [
+      58.61371612548828,
+      60.88742446899414
+    ],
+    "minimum_joint_y_m": 0.04601661115884781,
+    "max_joint_frame_step_m": 0.05924909934401512
+  },
+  {
+    "case": "case_047",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 13.335278973661314,
+    "chest_world_excursion_deg": 8.401717781008637,
+    "root_world_excursion_deg": 6.013815841226921,
+    "left_wrist_relative_travel_m": 0.939659833908081,
+    "right_wrist_relative_travel_m": 4.995391845703125,
+    "pelvis_y_min_m": 0.9680252075195312,
+    "pelvis_y_max_m": 0.9718953371047974,
+    "pelvis_y_last_m": 0.9695342779159546,
+    "left_knee_angle_range_deg": [
+      170.74844360351562,
+      172.9446258544922
+    ],
+    "right_knee_angle_range_deg": [
+      174.09437561035156,
+      175.7910614013672
+    ],
+    "minimum_joint_y_m": 0.04149828106164932,
+    "max_joint_frame_step_m": 0.061328332871198654
+  },
+  {
+    "case": "case_047",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 25.914531811828315,
+    "chest_world_excursion_deg": 11.487701653141565,
+    "root_world_excursion_deg": 4.285552805017687,
+    "left_wrist_relative_travel_m": 1.2113854885101318,
+    "right_wrist_relative_travel_m": 9.124650955200195,
+    "pelvis_y_min_m": 0.9618247747421265,
+    "pelvis_y_max_m": 0.9763193130493164,
+    "pelvis_y_last_m": 0.9719960689544678,
+    "left_knee_angle_range_deg": [
+      171.2447052001953,
+      172.39918518066406
+    ],
+    "right_knee_angle_range_deg": [
+      168.77767944335938,
+      170.71429443359375
+    ],
+    "minimum_joint_y_m": 0.0679585188627243,
+    "max_joint_frame_step_m": 0.10097011178731918
+  },
+  {
+    "case": "case_048",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 23.12603635179107,
+    "chest_world_excursion_deg": 12.123252549544079,
+    "root_world_excursion_deg": 4.190542489882675,
+    "left_wrist_relative_travel_m": 1.333124041557312,
+    "right_wrist_relative_travel_m": 9.494714736938477,
+    "pelvis_y_min_m": 0.9612382650375366,
+    "pelvis_y_max_m": 0.9756355285644531,
+    "pelvis_y_last_m": 0.9717705249786377,
+    "left_knee_angle_range_deg": [
+      169.72341918945312,
+      171.77877807617188
+    ],
+    "right_knee_angle_range_deg": [
+      168.54127502441406,
+      171.38275146484375
+    ],
+    "minimum_joint_y_m": 0.06471292674541473,
+    "max_joint_frame_step_m": 0.10578467696905136
+  },
+  {
+    "case": "case_048",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 12.132103224781194,
+    "chest_world_excursion_deg": 10.774142493490743,
+    "root_world_excursion_deg": 9.774011073605653,
+    "left_wrist_relative_travel_m": 0.7643682360649109,
+    "right_wrist_relative_travel_m": 4.730926513671875,
+    "pelvis_y_min_m": 0.9672611951828003,
+    "pelvis_y_max_m": 0.9711029529571533,
+    "pelvis_y_last_m": 0.9702659845352173,
+    "left_knee_angle_range_deg": [
+      173.47254943847656,
+      175.57020568847656
+    ],
+    "right_knee_angle_range_deg": [
+      171.46578979492188,
+      173.74322509765625
+    ],
+    "minimum_joint_y_m": 0.03728127479553223,
+    "max_joint_frame_step_m": 0.08275197446346283
+  },
+  {
+    "case": "case_049",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 32.60575914704424,
+    "chest_world_excursion_deg": 100.08272241440768,
+    "root_world_excursion_deg": 49.71615791365029,
+    "left_wrist_relative_travel_m": 2.0269951820373535,
+    "right_wrist_relative_travel_m": 2.9183483123779297,
+    "pelvis_y_min_m": 0.16082771122455597,
+    "pelvis_y_max_m": 1.2521418333053589,
+    "pelvis_y_last_m": 0.1893058866262436,
+    "left_knee_angle_range_deg": [
+      35.14523696899414,
+      167.26177978515625
+    ],
+    "right_knee_angle_range_deg": [
+      24.770662307739258,
+      159.23171997070312
+    ],
+    "minimum_joint_y_m": 0.08279775828123093,
+    "max_joint_frame_step_m": 0.06885191053152084
+  },
+  {
+    "case": "case_049",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 17.189984991846416,
+    "chest_world_excursion_deg": 61.5927681548693,
+    "root_world_excursion_deg": 52.26503810858052,
+    "left_wrist_relative_travel_m": 2.5117812156677246,
+    "right_wrist_relative_travel_m": 2.705392599105835,
+    "pelvis_y_min_m": 0.27058398723602295,
+    "pelvis_y_max_m": 1.281328797340393,
+    "pelvis_y_last_m": 0.2785269618034363,
+    "left_knee_angle_range_deg": [
+      39.906455993652344,
+      144.91854858398438
+    ],
+    "right_knee_angle_range_deg": [
+      29.651287078857422,
+      149.28846740722656
+    ],
+    "minimum_joint_y_m": 0.1788260042667389,
+    "max_joint_frame_step_m": 0.10723347961902618
+  },
+  {
+    "case": "case_050",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 32.60575914704424,
+    "chest_world_excursion_deg": 100.08272241440768,
+    "root_world_excursion_deg": 49.71615791365029,
+    "left_wrist_relative_travel_m": 2.0269951820373535,
+    "right_wrist_relative_travel_m": 2.9183483123779297,
+    "pelvis_y_min_m": 0.16082771122455597,
+    "pelvis_y_max_m": 1.2521418333053589,
+    "pelvis_y_last_m": 0.1893058866262436,
+    "left_knee_angle_range_deg": [
+      35.14523696899414,
+      167.26177978515625
+    ],
+    "right_knee_angle_range_deg": [
+      24.770662307739258,
+      159.23171997070312
+    ],
+    "minimum_joint_y_m": 0.08279775828123093,
+    "max_joint_frame_step_m": 0.06885191053152084
+  },
+  {
+    "case": "case_050",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 13.07882512827413,
+    "chest_world_excursion_deg": 76.34844539376991,
+    "root_world_excursion_deg": 53.1330014677598,
+    "left_wrist_relative_travel_m": 2.3080661296844482,
+    "right_wrist_relative_travel_m": 2.5565621852874756,
+    "pelvis_y_min_m": 0.28256523609161377,
+    "pelvis_y_max_m": 1.2016524076461792,
+    "pelvis_y_last_m": 0.297000527381897,
+    "left_knee_angle_range_deg": [
+      43.49910354614258,
+      145.2895965576172
+    ],
+    "right_knee_angle_range_deg": [
+      22.789995193481445,
+      148.9599151611328
+    ],
+    "minimum_joint_y_m": 0.18710264563560486,
+    "max_joint_frame_step_m": 0.059783052653074265
+  },
+  {
+    "case": "case_051",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 31.377626042360365,
+    "chest_world_excursion_deg": 76.08517574972103,
+    "root_world_excursion_deg": 58.82137770853516,
+    "left_wrist_relative_travel_m": 1.897552490234375,
+    "right_wrist_relative_travel_m": 3.4406089782714844,
+    "pelvis_y_min_m": 0.20985697209835052,
+    "pelvis_y_max_m": 1.2011878490447998,
+    "pelvis_y_last_m": 0.2215377539396286,
+    "left_knee_angle_range_deg": [
+      20.0192928314209,
+      175.98745727539062
+    ],
+    "right_knee_angle_range_deg": [
+      37.26801300048828,
+      160.85499572753906
+    ],
+    "minimum_joint_y_m": 0.1281459927558899,
+    "max_joint_frame_step_m": 0.06503920257091522
+  },
+  {
+    "case": "case_051",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 13.07882512827413,
+    "chest_world_excursion_deg": 76.34844539376991,
+    "root_world_excursion_deg": 53.1330014677598,
+    "left_wrist_relative_travel_m": 2.3080661296844482,
+    "right_wrist_relative_travel_m": 2.5565621852874756,
+    "pelvis_y_min_m": 0.28256523609161377,
+    "pelvis_y_max_m": 1.2016524076461792,
+    "pelvis_y_last_m": 0.297000527381897,
+    "left_knee_angle_range_deg": [
+      43.49910354614258,
+      145.2895965576172
+    ],
+    "right_knee_angle_range_deg": [
+      22.789995193481445,
+      148.9599151611328
+    ],
+    "minimum_joint_y_m": 0.18710264563560486,
+    "max_joint_frame_step_m": 0.059783052653074265
+  },
+  {
+    "case": "case_052",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 2.8917501129588064,
+    "chest_world_excursion_deg": 2.1228593183246587,
+    "root_world_excursion_deg": 0.8280615278152545,
+    "left_wrist_relative_travel_m": 0.05401526018977165,
+    "right_wrist_relative_travel_m": 0.9804378151893616,
+    "pelvis_y_min_m": 0.9694639444351196,
+    "pelvis_y_max_m": 0.9711403846740723,
+    "pelvis_y_last_m": 0.9694639444351196,
+    "left_knee_angle_range_deg": [
+      169.61195373535156,
+      169.964111328125
+    ],
+    "right_knee_angle_range_deg": [
+      171.18826293945312,
+      171.59544372558594
+    ],
+    "minimum_joint_y_m": 0.033349476754665375,
+    "max_joint_frame_step_m": 0.022965241223573685
+  },
+  {
+    "case": "case_052",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 6.042593965412634,
+    "chest_world_excursion_deg": 4.36519455844589,
+    "root_world_excursion_deg": 3.6746546043284547,
+    "left_wrist_relative_travel_m": 0.17768123745918274,
+    "right_wrist_relative_travel_m": 3.4784021377563477,
+    "pelvis_y_min_m": 0.9746887683868408,
+    "pelvis_y_max_m": 0.9777843952178955,
+    "pelvis_y_last_m": 0.9754825830459595,
+    "left_knee_angle_range_deg": [
+      163.212158203125,
+      164.9076690673828
+    ],
+    "right_knee_angle_range_deg": [
+      169.01632690429688,
+      170.55264282226562
+    ],
+    "minimum_joint_y_m": 0.03159040957689285,
+    "max_joint_frame_step_m": 0.11049116402864456
+  },
+  {
+    "case": "case_053",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 3.356840712653506,
+    "chest_world_excursion_deg": 2.9095664079032333,
+    "root_world_excursion_deg": 0.9139887367940018,
+    "left_wrist_relative_travel_m": 0.05700615048408508,
+    "right_wrist_relative_travel_m": 1.2768757343292236,
+    "pelvis_y_min_m": 0.9688026905059814,
+    "pelvis_y_max_m": 0.9701681137084961,
+    "pelvis_y_last_m": 0.9692460298538208,
+    "left_knee_angle_range_deg": [
+      166.92935180664062,
+      167.51324462890625
+    ],
+    "right_knee_angle_range_deg": [
+      165.35984802246094,
+      165.84832763671875
+    ],
+    "minimum_joint_y_m": 0.03340761363506317,
+    "max_joint_frame_step_m": 0.028627656400203705
+  },
+  {
+    "case": "case_053",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 6.042593965412634,
+    "chest_world_excursion_deg": 4.36519455844589,
+    "root_world_excursion_deg": 3.6746546043284547,
+    "left_wrist_relative_travel_m": 0.17768123745918274,
+    "right_wrist_relative_travel_m": 3.4784021377563477,
+    "pelvis_y_min_m": 0.9746887683868408,
+    "pelvis_y_max_m": 0.9777843952178955,
+    "pelvis_y_last_m": 0.9754825830459595,
+    "left_knee_angle_range_deg": [
+      163.212158203125,
+      164.9076690673828
+    ],
+    "right_knee_angle_range_deg": [
+      169.01632690429688,
+      170.55264282226562
+    ],
+    "minimum_joint_y_m": 0.03159040957689285,
+    "max_joint_frame_step_m": 0.11049116402864456
+  },
+  {
+    "case": "case_054",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 3.356840712653506,
+    "chest_world_excursion_deg": 2.9095664079032333,
+    "root_world_excursion_deg": 0.9139887367940018,
+    "left_wrist_relative_travel_m": 0.05700615048408508,
+    "right_wrist_relative_travel_m": 1.2768757343292236,
+    "pelvis_y_min_m": 0.9688026905059814,
+    "pelvis_y_max_m": 0.9701681137084961,
+    "pelvis_y_last_m": 0.9692460298538208,
+    "left_knee_angle_range_deg": [
+      166.92935180664062,
+      167.51324462890625
+    ],
+    "right_knee_angle_range_deg": [
+      165.35984802246094,
+      165.84832763671875
+    ],
+    "minimum_joint_y_m": 0.03340761363506317,
+    "max_joint_frame_step_m": 0.028627656400203705
+  },
+  {
+    "case": "case_054",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 20.13104491783599,
+    "chest_world_excursion_deg": 8.812226854361665,
+    "root_world_excursion_deg": 5.928358911001769,
+    "left_wrist_relative_travel_m": 0.3497740626335144,
+    "right_wrist_relative_travel_m": 3.306875705718994,
+    "pelvis_y_min_m": 0.9663704633712769,
+    "pelvis_y_max_m": 0.9777472019195557,
+    "pelvis_y_last_m": 0.9663704633712769,
+    "left_knee_angle_range_deg": [
+      174.38894653320312,
+      177.24330139160156
+    ],
+    "right_knee_angle_range_deg": [
+      164.64010620117188,
+      176.19459533691406
+    ],
+    "minimum_joint_y_m": 0.03224501758813858,
+    "max_joint_frame_step_m": 0.13461676239967346
+  },
+  {
+    "case": "case_055",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 23.89668748719054,
+    "chest_world_excursion_deg": 15.363348427492426,
+    "root_world_excursion_deg": 6.264675809327534,
+    "left_wrist_relative_travel_m": 14.623422622680664,
+    "right_wrist_relative_travel_m": 2.0195865631103516,
+    "pelvis_y_min_m": 0.9608526229858398,
+    "pelvis_y_max_m": 0.9886375665664673,
+    "pelvis_y_last_m": 0.9757630825042725,
+    "left_knee_angle_range_deg": [
+      162.68980407714844,
+      172.48812866210938
+    ],
+    "right_knee_angle_range_deg": [
+      155.5702667236328,
+      173.34567260742188
+    ],
+    "minimum_joint_y_m": 0.05780867487192154,
+    "max_joint_frame_step_m": 0.10009463131427765
+  },
+  {
+    "case": "case_055",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 30.515175257184232,
+    "chest_world_excursion_deg": 14.146193838529495,
+    "root_world_excursion_deg": 5.190360951482706,
+    "left_wrist_relative_travel_m": 9.277271270751953,
+    "right_wrist_relative_travel_m": 1.4720858335494995,
+    "pelvis_y_min_m": 0.9604132175445557,
+    "pelvis_y_max_m": 0.9676742553710938,
+    "pelvis_y_last_m": 0.9628981351852417,
+    "left_knee_angle_range_deg": [
+      171.3464813232422,
+      174.87644958496094
+    ],
+    "right_knee_angle_range_deg": [
+      169.06582641601562,
+      171.7444305419922
+    ],
+    "minimum_joint_y_m": 0.06380074471235275,
+    "max_joint_frame_step_m": 0.07845571637153625
+  },
+  {
+    "case": "case_056",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 28.35782236185228,
+    "chest_world_excursion_deg": 12.093424618361995,
+    "root_world_excursion_deg": 5.860439916335048,
+    "left_wrist_relative_travel_m": 10.108736038208008,
+    "right_wrist_relative_travel_m": 1.667872428894043,
+    "pelvis_y_min_m": 0.9618344306945801,
+    "pelvis_y_max_m": 0.9710524082183838,
+    "pelvis_y_last_m": 0.9690333604812622,
+    "left_knee_angle_range_deg": [
+      171.1483612060547,
+      174.4266815185547
+    ],
+    "right_knee_angle_range_deg": [
+      168.31019592285156,
+      170.66380310058594
+    ],
+    "minimum_joint_y_m": 0.066399484872818,
+    "max_joint_frame_step_m": 0.07429154217243195
+  },
+  {
+    "case": "case_056",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 30.29722223823459,
+    "chest_world_excursion_deg": 18.49489503992087,
+    "root_world_excursion_deg": 15.63420555529962,
+    "left_wrist_relative_travel_m": 16.917198181152344,
+    "right_wrist_relative_travel_m": 2.3240790367126465,
+    "pelvis_y_min_m": 0.9658324718475342,
+    "pelvis_y_max_m": 0.9911279678344727,
+    "pelvis_y_last_m": 0.9669212102890015,
+    "left_knee_angle_range_deg": [
+      151.72021484375,
+      172.24778747558594
+    ],
+    "right_knee_angle_range_deg": [
+      143.91122436523438,
+      170.15692138671875
+    ],
+    "minimum_joint_y_m": 0.06459320336580276,
+    "max_joint_frame_step_m": 0.10819689184427261
+  },
+  {
+    "case": "case_057",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 2.5544397701212325,
+    "chest_world_excursion_deg": 1.2165231141135298,
+    "root_world_excursion_deg": 0.6661436736391619,
+    "left_wrist_relative_travel_m": 0.23535795509815216,
+    "right_wrist_relative_travel_m": 0.04850935563445091,
+    "pelvis_y_min_m": 0.9633688926696777,
+    "pelvis_y_max_m": 0.9656997919082642,
+    "pelvis_y_last_m": 0.9651564359664917,
+    "left_knee_angle_range_deg": [
+      163.71766662597656,
+      165.06895446777344
+    ],
+    "right_knee_angle_range_deg": [
+      171.0332794189453,
+      171.40260314941406
+    ],
+    "minimum_joint_y_m": 0.03347556293010712,
+    "max_joint_frame_step_m": 0.008877892978489399
+  },
+  {
+    "case": "case_057",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 3.669550975889504,
+    "chest_world_excursion_deg": 4.886488866841997,
+    "root_world_excursion_deg": 2.018576406986375,
+    "left_wrist_relative_travel_m": 2.1895198822021484,
+    "right_wrist_relative_travel_m": 0.12118110805749893,
+    "pelvis_y_min_m": 0.9727715253829956,
+    "pelvis_y_max_m": 0.9789330959320068,
+    "pelvis_y_last_m": 0.9743788242340088,
+    "left_knee_angle_range_deg": [
+      161.1630401611328,
+      164.1932830810547
+    ],
+    "right_knee_angle_range_deg": [
+      168.199462890625,
+      169.20791625976562
+    ],
+    "minimum_joint_y_m": 0.03213398903608322,
+    "max_joint_frame_step_m": 0.10019819438457489
+  },
+  {
+    "case": "case_058",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 3.669550975889504,
+    "chest_world_excursion_deg": 4.886488866841997,
+    "root_world_excursion_deg": 2.018576406986375,
+    "left_wrist_relative_travel_m": 2.1895198822021484,
+    "right_wrist_relative_travel_m": 0.12118110805749893,
+    "pelvis_y_min_m": 0.9727715253829956,
+    "pelvis_y_max_m": 0.9789330959320068,
+    "pelvis_y_last_m": 0.9743788242340088,
+    "left_knee_angle_range_deg": [
+      161.1630401611328,
+      164.1932830810547
+    ],
+    "right_knee_angle_range_deg": [
+      168.199462890625,
+      169.20791625976562
+    ],
+    "minimum_joint_y_m": 0.03213398903608322,
+    "max_joint_frame_step_m": 0.10019819438457489
+  },
+  {
+    "case": "case_058",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.3348211999433737,
+    "chest_world_excursion_deg": 2.110600628006627,
+    "root_world_excursion_deg": 1.217892760082531,
+    "left_wrist_relative_travel_m": 0.771126925945282,
+    "right_wrist_relative_travel_m": 0.09192980080842972,
+    "pelvis_y_min_m": 0.9579386711120605,
+    "pelvis_y_max_m": 0.9603897333145142,
+    "pelvis_y_last_m": 0.9597139358520508,
+    "left_knee_angle_range_deg": [
+      157.8509979248047,
+      159.90013122558594
+    ],
+    "right_knee_angle_range_deg": [
+      169.3671112060547,
+      170.12124633789062
+    ],
+    "minimum_joint_y_m": 0.032983630895614624,
+    "max_joint_frame_step_m": 0.018704647198319435
+  },
+  {
+    "case": "case_059",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 4.520474850240551,
+    "chest_world_excursion_deg": 5.084501326704068,
+    "root_world_excursion_deg": 2.9834439899712315,
+    "left_wrist_relative_travel_m": 2.571503162384033,
+    "right_wrist_relative_travel_m": 0.18115542829036713,
+    "pelvis_y_min_m": 0.9698402881622314,
+    "pelvis_y_max_m": 0.9742413759231567,
+    "pelvis_y_last_m": 0.97283935546875,
+    "left_knee_angle_range_deg": [
+      158.0692901611328,
+      160.9212188720703
+    ],
+    "right_knee_angle_range_deg": [
+      166.8438720703125,
+      168.1888885498047
+    ],
+    "minimum_joint_y_m": 0.03198367357254028,
+    "max_joint_frame_step_m": 0.09070564061403275
+  },
+  {
+    "case": "case_059",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 2.3348211999433737,
+    "chest_world_excursion_deg": 2.110600628006627,
+    "root_world_excursion_deg": 1.217892760082531,
+    "left_wrist_relative_travel_m": 0.771126925945282,
+    "right_wrist_relative_travel_m": 0.09192980080842972,
+    "pelvis_y_min_m": 0.9579386711120605,
+    "pelvis_y_max_m": 0.9603897333145142,
+    "pelvis_y_last_m": 0.9597139358520508,
+    "left_knee_angle_range_deg": [
+      157.8509979248047,
+      159.90013122558594
+    ],
+    "right_knee_angle_range_deg": [
+      169.3671112060547,
+      170.12124633789062
+    ],
+    "minimum_joint_y_m": 0.032983630895614624,
+    "max_joint_frame_step_m": 0.018704647198319435
+  },
+  {
+    "case": "case_060",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 33.688530359115965,
+    "chest_world_excursion_deg": 179.99936667412848,
+    "root_world_excursion_deg": 179.99768647252964,
+    "left_wrist_relative_travel_m": 1.6013178825378418,
+    "right_wrist_relative_travel_m": 1.3796130418777466,
+    "pelvis_y_min_m": 0.9555414915084839,
+    "pelvis_y_max_m": 0.9825421571731567,
+    "pelvis_y_last_m": 0.9795147180557251,
+    "left_knee_angle_range_deg": [
+      130.61651611328125,
+      169.73992919921875
+    ],
+    "right_knee_angle_range_deg": [
+      158.60186767578125,
+      175.9451141357422
+    ],
+    "minimum_joint_y_m": 0.04230966418981552,
+    "max_joint_frame_step_m": 0.060481563210487366
+  },
+  {
+    "case": "case_060",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 58.287731735349574,
+    "chest_world_excursion_deg": 179.9955753472477,
+    "root_world_excursion_deg": 177.42810118338548,
+    "left_wrist_relative_travel_m": 2.3054277896881104,
+    "right_wrist_relative_travel_m": 2.0769805908203125,
+    "pelvis_y_min_m": 0.96659255027771,
+    "pelvis_y_max_m": 0.9949613809585571,
+    "pelvis_y_last_m": 0.9817690849304199,
+    "left_knee_angle_range_deg": [
+      115.19359588623047,
+      178.0542755126953
+    ],
+    "right_knee_angle_range_deg": [
+      116.14300537109375,
+      177.38369750976562
+    ],
+    "minimum_joint_y_m": 0.0667818933725357,
+    "max_joint_frame_step_m": 0.11358404904603958
+  },
+  {
+    "case": "case_061",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 47.58426164977809,
+    "chest_world_excursion_deg": 179.9457981436592,
+    "root_world_excursion_deg": 179.97961748064685,
+    "left_wrist_relative_travel_m": 4.127867698669434,
+    "right_wrist_relative_travel_m": 5.406986713409424,
+    "pelvis_y_min_m": 0.9511640071868896,
+    "pelvis_y_max_m": 0.9891290664672852,
+    "pelvis_y_last_m": 0.9875214099884033,
+    "left_knee_angle_range_deg": [
+      105.71454620361328,
+      170.4552001953125
+    ],
+    "right_knee_angle_range_deg": [
+      109.43000793457031,
+      176.15415954589844
+    ],
+    "minimum_joint_y_m": 0.044976621866226196,
+    "max_joint_frame_step_m": 0.08289239555597305
+  },
+  {
+    "case": "case_061",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 106.57398400430999,
+    "chest_world_excursion_deg": 179.72823304885665,
+    "root_world_excursion_deg": 179.88112671237542,
+    "left_wrist_relative_travel_m": 3.3848118782043457,
+    "right_wrist_relative_travel_m": 2.12286376953125,
+    "pelvis_y_min_m": 0.9486559629440308,
+    "pelvis_y_max_m": 0.9890127182006836,
+    "pelvis_y_last_m": 0.979438304901123,
+    "left_knee_angle_range_deg": [
+      115.88286590576172,
+      177.5997772216797
+    ],
+    "right_knee_angle_range_deg": [
+      111.05791473388672,
+      175.28744506835938
+    ],
+    "minimum_joint_y_m": 0.05483889579772949,
+    "max_joint_frame_step_m": 0.08531372994184494
+  },
+  {
+    "case": "case_062",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 7.200785384345954,
+    "chest_world_excursion_deg": 2.337747273355796,
+    "root_world_excursion_deg": 2.0854429197597795,
+    "left_wrist_relative_travel_m": 0.057492151856422424,
+    "right_wrist_relative_travel_m": 0.05447610467672348,
+    "pelvis_y_min_m": 0.9691171646118164,
+    "pelvis_y_max_m": 0.9710359573364258,
+    "pelvis_y_last_m": 0.9701858758926392,
+    "left_knee_angle_range_deg": [
+      173.2908172607422,
+      176.39862060546875
+    ],
+    "right_knee_angle_range_deg": [
+      173.86306762695312,
+      176.0855255126953
+    ],
+    "minimum_joint_y_m": 0.03524307161569595,
+    "max_joint_frame_step_m": 0.003478066762909293
+  },
+  {
+    "case": "case_062",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 56.80408052557178,
+    "chest_world_excursion_deg": 12.367657794412933,
+    "root_world_excursion_deg": 2.3935172403315716,
+    "left_wrist_relative_travel_m": 0.13848620653152466,
+    "right_wrist_relative_travel_m": 0.1745947152376175,
+    "pelvis_y_min_m": 0.9721843004226685,
+    "pelvis_y_max_m": 0.9749072790145874,
+    "pelvis_y_last_m": 0.9743621349334717,
+    "left_knee_angle_range_deg": [
+      171.68614196777344,
+      174.22537231445312
+    ],
+    "right_knee_angle_range_deg": [
+      172.7729949951172,
+      175.25094604492188
+    ],
+    "minimum_joint_y_m": 0.034713953733444214,
+    "max_joint_frame_step_m": 0.0098625672981143
+  },
+  {
+    "case": "case_063",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 51.51843289408092,
+    "chest_world_excursion_deg": 19.31673669008423,
+    "root_world_excursion_deg": 4.098238853134141,
+    "left_wrist_relative_travel_m": 0.1930474489927292,
+    "right_wrist_relative_travel_m": 0.21847312152385712,
+    "pelvis_y_min_m": 0.9726690053939819,
+    "pelvis_y_max_m": 0.9757026433944702,
+    "pelvis_y_last_m": 0.9754451513290405,
+    "left_knee_angle_range_deg": [
+      170.2368621826172,
+      173.06654357910156
+    ],
+    "right_knee_angle_range_deg": [
+      173.1107940673828,
+      175.25515747070312
+    ],
+    "minimum_joint_y_m": 0.03414294868707657,
+    "max_joint_frame_step_m": 0.021880673244595528
+  },
+  {
+    "case": "case_063",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 7.200785384345954,
+    "chest_world_excursion_deg": 2.337747273355796,
+    "root_world_excursion_deg": 2.0854429197597795,
+    "left_wrist_relative_travel_m": 0.057492151856422424,
+    "right_wrist_relative_travel_m": 0.05447610467672348,
+    "pelvis_y_min_m": 0.9691171646118164,
+    "pelvis_y_max_m": 0.9710359573364258,
+    "pelvis_y_last_m": 0.9701858758926392,
+    "left_knee_angle_range_deg": [
+      173.2908172607422,
+      176.39862060546875
+    ],
+    "right_knee_angle_range_deg": [
+      173.86306762695312,
+      176.0855255126953
+    ],
+    "minimum_joint_y_m": 0.03524307161569595,
+    "max_joint_frame_step_m": 0.003478066762909293
+  },
+  {
+    "case": "case_064",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 6.214317512329934,
+    "chest_world_excursion_deg": 2.7034112959698415,
+    "root_world_excursion_deg": 1.1878993807563811,
+    "left_wrist_relative_travel_m": 0.1551923155784607,
+    "right_wrist_relative_travel_m": 0.13235358893871307,
+    "pelvis_y_min_m": 0.9711775779724121,
+    "pelvis_y_max_m": 0.9735857248306274,
+    "pelvis_y_last_m": 0.9714715480804443,
+    "left_knee_angle_range_deg": [
+      171.63861083984375,
+      175.75064086914062
+    ],
+    "right_knee_angle_range_deg": [
+      173.01589965820312,
+      174.28224182128906
+    ],
+    "minimum_joint_y_m": 0.03292084485292435,
+    "max_joint_frame_step_m": 0.005760276690125465
+  },
+  {
+    "case": "case_064",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 51.51843289408092,
+    "chest_world_excursion_deg": 19.31673669008423,
+    "root_world_excursion_deg": 4.098238853134141,
+    "left_wrist_relative_travel_m": 0.1930474489927292,
+    "right_wrist_relative_travel_m": 0.21847312152385712,
+    "pelvis_y_min_m": 0.9726690053939819,
+    "pelvis_y_max_m": 0.9757026433944702,
+    "pelvis_y_last_m": 0.9754451513290405,
+    "left_knee_angle_range_deg": [
+      170.2368621826172,
+      173.06654357910156
+    ],
+    "right_knee_angle_range_deg": [
+      173.1107940673828,
+      175.25515747070312
+    ],
+    "minimum_joint_y_m": 0.03414294868707657,
+    "max_joint_frame_step_m": 0.021880673244595528
+  },
+  {
+    "case": "case_065",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 20.74506715025457,
+    "chest_world_excursion_deg": 179.8895054627958,
+    "root_world_excursion_deg": 179.41991953451975,
+    "left_wrist_relative_travel_m": 1.5926040410995483,
+    "right_wrist_relative_travel_m": 1.9037590026855469,
+    "pelvis_y_min_m": 0.9586985111236572,
+    "pelvis_y_max_m": 0.9982961416244507,
+    "pelvis_y_last_m": 0.9665695428848267,
+    "left_knee_angle_range_deg": [
+      127.16120147705078,
+      173.88922119140625
+    ],
+    "right_knee_angle_range_deg": [
+      130.20420837402344,
+      172.56275939941406
+    ],
+    "minimum_joint_y_m": 0.05551949888467789,
+    "max_joint_frame_step_m": 0.09642404317855835
+  },
+  {
+    "case": "case_065",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 53.87993502447441,
+    "chest_world_excursion_deg": 179.9771888707928,
+    "root_world_excursion_deg": 179.9924754516441,
+    "left_wrist_relative_travel_m": 2.5502371788024902,
+    "right_wrist_relative_travel_m": 1.9816436767578125,
+    "pelvis_y_min_m": 0.94175124168396,
+    "pelvis_y_max_m": 1.015411138534546,
+    "pelvis_y_last_m": 0.9917045831680298,
+    "left_knee_angle_range_deg": [
+      125.02701568603516,
+      168.4284210205078
+    ],
+    "right_knee_angle_range_deg": [
+      107.50045013427734,
+      161.32144165039062
+    ],
+    "minimum_joint_y_m": 0.051437608897686005,
+    "max_joint_frame_step_m": 0.09871620684862137
+  },
+  {
+    "case": "case_066",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 35.31864163748778,
+    "chest_world_excursion_deg": 179.9732454142,
+    "root_world_excursion_deg": 179.9964590565928,
+    "left_wrist_relative_travel_m": 4.648700714111328,
+    "right_wrist_relative_travel_m": 4.436349391937256,
+    "pelvis_y_min_m": 0.9326157569885254,
+    "pelvis_y_max_m": 0.9911551475524902,
+    "pelvis_y_last_m": 0.9789520502090454,
+    "left_knee_angle_range_deg": [
+      110.11848449707031,
+      174.1275634765625
+    ],
+    "right_knee_angle_range_deg": [
+      111.02001190185547,
+      175.6093292236328
+    ],
+    "minimum_joint_y_m": 0.0509786456823349,
+    "max_joint_frame_step_m": 0.1474350243806839
+  },
+  {
+    "case": "case_066",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 56.229842699926714,
+    "chest_world_excursion_deg": 179.81681296978215,
+    "root_world_excursion_deg": 179.98725336441376,
+    "left_wrist_relative_travel_m": 4.814413070678711,
+    "right_wrist_relative_travel_m": 2.6748454570770264,
+    "pelvis_y_min_m": 0.9364151954650879,
+    "pelvis_y_max_m": 1.0088993310928345,
+    "pelvis_y_last_m": 0.9825814962387085,
+    "left_knee_angle_range_deg": [
+      115.4596939086914,
+      174.49314880371094
+    ],
+    "right_knee_angle_range_deg": [
+      111.29009246826172,
+      169.8899383544922
+    ],
+    "minimum_joint_y_m": 0.04684491455554962,
+    "max_joint_frame_step_m": 0.10402999818325043
+  },
+  {
+    "case": "case_067",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 35.56001901396381,
+    "chest_world_excursion_deg": 15.104098829733166,
+    "root_world_excursion_deg": 15.388289940570322,
+    "left_wrist_relative_travel_m": 5.226508140563965,
+    "right_wrist_relative_travel_m": 5.014746189117432,
+    "pelvis_y_min_m": 0.9649982452392578,
+    "pelvis_y_max_m": 0.9764387607574463,
+    "pelvis_y_last_m": 0.9698576927185059,
+    "left_knee_angle_range_deg": [
+      149.27442932128906,
+      165.4499969482422
+    ],
+    "right_knee_angle_range_deg": [
+      157.83995056152344,
+      166.4264373779297
+    ],
+    "minimum_joint_y_m": 0.03442848473787308,
+    "max_joint_frame_step_m": 0.09646426886320114
+  },
+  {
+    "case": "case_067",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 17.03983819470035,
+    "chest_world_excursion_deg": 8.939442410499026,
+    "root_world_excursion_deg": 2.4665530546625964,
+    "left_wrist_relative_travel_m": 5.840267658233643,
+    "right_wrist_relative_travel_m": 6.730827331542969,
+    "pelvis_y_min_m": 0.9683088064193726,
+    "pelvis_y_max_m": 1.000508189201355,
+    "pelvis_y_last_m": 0.9695841073989868,
+    "left_knee_angle_range_deg": [
+      174.09275817871094,
+      176.95938110351562
+    ],
+    "right_knee_angle_range_deg": [
+      172.13148498535156,
+      174.24400329589844
+    ],
+    "minimum_joint_y_m": 0.04438101127743721,
+    "max_joint_frame_step_m": 0.10024882853031158
+  },
+  {
+    "case": "case_068",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 13.626909336680388,
+    "chest_world_excursion_deg": 10.669361781926447,
+    "root_world_excursion_deg": 3.7001236519799092,
+    "left_wrist_relative_travel_m": 9.272318840026855,
+    "right_wrist_relative_travel_m": 9.427167892456055,
+    "pelvis_y_min_m": 0.969186544418335,
+    "pelvis_y_max_m": 0.9804657697677612,
+    "pelvis_y_last_m": 0.9753842353820801,
+    "left_knee_angle_range_deg": [
+      174.8087921142578,
+      177.14569091796875
+    ],
+    "right_knee_angle_range_deg": [
+      176.69577026367188,
+      179.3262176513672
+    ],
+    "minimum_joint_y_m": 0.04465153068304062,
+    "max_joint_frame_step_m": 0.10974931716918945
+  },
+  {
+    "case": "case_068",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 35.299633906710035,
+    "chest_world_excursion_deg": 14.542483809053545,
+    "root_world_excursion_deg": 15.430201842799393,
+    "left_wrist_relative_travel_m": 5.386303424835205,
+    "right_wrist_relative_travel_m": 4.934410095214844,
+    "pelvis_y_min_m": 0.9601895809173584,
+    "pelvis_y_max_m": 0.974421501159668,
+    "pelvis_y_last_m": 0.9715008735656738,
+    "left_knee_angle_range_deg": [
+      139.38031005859375,
+      164.8470001220703
+    ],
+    "right_knee_angle_range_deg": [
+      150.44937133789062,
+      163.67213439941406
+    ],
+    "minimum_joint_y_m": 0.03647813946008682,
+    "max_joint_frame_step_m": 0.12350273877382278
+  },
+  {
+    "case": "case_069",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 21.725849408636687,
+    "chest_world_excursion_deg": 9.861054222790246,
+    "root_world_excursion_deg": 4.704537280828676,
+    "left_wrist_relative_travel_m": 0.16873955726623535,
+    "right_wrist_relative_travel_m": 0.487030565738678,
+    "pelvis_y_min_m": 0.15773417055606842,
+    "pelvis_y_max_m": 0.17661406099796295,
+    "pelvis_y_last_m": 0.17208422720432281,
+    "left_knee_angle_range_deg": [
+      91.02694702148438,
+      95.51866912841797
+    ],
+    "right_knee_angle_range_deg": [
+      70.16094970703125,
+      74.82638549804688
+    ],
+    "minimum_joint_y_m": 0.07177671790122986,
+    "max_joint_frame_step_m": 0.020297272130846977
+  },
+  {
+    "case": "case_069",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 5.102282434292894,
+    "chest_world_excursion_deg": 3.9278825751179443,
+    "root_world_excursion_deg": 2.63135778889777,
+    "left_wrist_relative_travel_m": 0.1104937195777893,
+    "right_wrist_relative_travel_m": 0.3105088472366333,
+    "pelvis_y_min_m": 0.16066743433475494,
+    "pelvis_y_max_m": 0.17167522013187408,
+    "pelvis_y_last_m": 0.17167522013187408,
+    "left_knee_angle_range_deg": [
+      93.02519226074219,
+      94.28260040283203
+    ],
+    "right_knee_angle_range_deg": [
+      96.18244934082031,
+      96.9742660522461
+    ],
+    "minimum_joint_y_m": 0.07444018125534058,
+    "max_joint_frame_step_m": 0.010705536231398582
+  },
+  {
+    "case": "case_070",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 5.102282434292894,
+    "chest_world_excursion_deg": 3.9278825751179443,
+    "root_world_excursion_deg": 2.63135778889777,
+    "left_wrist_relative_travel_m": 0.1104937195777893,
+    "right_wrist_relative_travel_m": 0.3105088472366333,
+    "pelvis_y_min_m": 0.16066743433475494,
+    "pelvis_y_max_m": 0.17167522013187408,
+    "pelvis_y_last_m": 0.17167522013187408,
+    "left_knee_angle_range_deg": [
+      93.02519226074219,
+      94.28260040283203
+    ],
+    "right_knee_angle_range_deg": [
+      96.18244934082031,
+      96.9742660522461
+    ],
+    "minimum_joint_y_m": 0.07444018125534058,
+    "max_joint_frame_step_m": 0.010705536231398582
+  },
+  {
+    "case": "case_070",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 23.920208374415154,
+    "chest_world_excursion_deg": 8.304077024539774,
+    "root_world_excursion_deg": 4.3963957644523095,
+    "left_wrist_relative_travel_m": 0.13311809301376343,
+    "right_wrist_relative_travel_m": 0.7729533910751343,
+    "pelvis_y_min_m": 0.1807115525007248,
+    "pelvis_y_max_m": 0.1864723414182663,
+    "pelvis_y_last_m": 0.18111653625965118,
+    "left_knee_angle_range_deg": [
+      91.31194305419922,
+      94.4616928100586
+    ],
+    "right_knee_angle_range_deg": [
+      48.41460037231445,
+      50.66861343383789
+    ],
+    "minimum_joint_y_m": 0.043827906250953674,
+    "max_joint_frame_step_m": 0.028010014444589615
+  },
+  {
+    "case": "case_071",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 7.342291161074305,
+    "chest_world_excursion_deg": 5.2034537473608165,
+    "root_world_excursion_deg": 3.083305303054751,
+    "left_wrist_relative_travel_m": 0.21343909204006195,
+    "right_wrist_relative_travel_m": 0.8865353465080261,
+    "pelvis_y_min_m": 0.16149725019931793,
+    "pelvis_y_max_m": 0.17511795461177826,
+    "pelvis_y_last_m": 0.1739175170660019,
+    "left_knee_angle_range_deg": [
+      92.89298248291016,
+      94.73834228515625
+    ],
+    "right_knee_angle_range_deg": [
+      97.553955078125,
+      98.74378204345703
+    ],
+    "minimum_joint_y_m": 0.052973516285419464,
+    "max_joint_frame_step_m": 0.03512775897979736
+  },
+  {
+    "case": "case_071",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 23.920208374415154,
+    "chest_world_excursion_deg": 8.304077024539774,
+    "root_world_excursion_deg": 4.3963957644523095,
+    "left_wrist_relative_travel_m": 0.13311809301376343,
+    "right_wrist_relative_travel_m": 0.7729533910751343,
+    "pelvis_y_min_m": 0.1807115525007248,
+    "pelvis_y_max_m": 0.1864723414182663,
+    "pelvis_y_last_m": 0.18111653625965118,
+    "left_knee_angle_range_deg": [
+      91.31194305419922,
+      94.4616928100586
+    ],
+    "right_knee_angle_range_deg": [
+      48.41460037231445,
+      50.66861343383789
+    ],
+    "minimum_joint_y_m": 0.043827906250953674,
+    "max_joint_frame_step_m": 0.028010014444589615
+  },
+  {
+    "case": "case_072",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 20.832674836645687,
+    "chest_world_excursion_deg": 74.3605301645193,
+    "root_world_excursion_deg": 52.80561958677281,
+    "left_wrist_relative_travel_m": 3.445021867752075,
+    "right_wrist_relative_travel_m": 3.0309431552886963,
+    "pelvis_y_min_m": 0.3377613425254822,
+    "pelvis_y_max_m": 1.3095433712005615,
+    "pelvis_y_last_m": 0.39327138662338257,
+    "left_knee_angle_range_deg": [
+      45.15552520751953,
+      138.4348602294922
+    ],
+    "right_knee_angle_range_deg": [
+      31.191539764404297,
+      141.227294921875
+    ],
+    "minimum_joint_y_m": 0.17588625848293304,
+    "max_joint_frame_step_m": 0.12429367750883102
+  },
+  {
+    "case": "case_072",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 18.386484269068557,
+    "chest_world_excursion_deg": 102.42457674589244,
+    "root_world_excursion_deg": 44.35231709538618,
+    "left_wrist_relative_travel_m": 1.3610930442810059,
+    "right_wrist_relative_travel_m": 2.4775943756103516,
+    "pelvis_y_min_m": 0.1578788012266159,
+    "pelvis_y_max_m": 1.1698516607284546,
+    "pelvis_y_last_m": 0.18041376769542694,
+    "left_knee_angle_range_deg": [
+      35.25904846191406,
+      158.1801300048828
+    ],
+    "right_knee_angle_range_deg": [
+      26.462364196777344,
+      153.04013061523438
+    ],
+    "minimum_joint_y_m": 0.0770704448223114,
+    "max_joint_frame_step_m": 0.06465509533882141
+  },
+  {
+    "case": "case_073",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 13.19127306699644,
+    "chest_world_excursion_deg": 85.24274687951684,
+    "root_world_excursion_deg": 54.38137811762715,
+    "left_wrist_relative_travel_m": 3.2738723754882812,
+    "right_wrist_relative_travel_m": 3.223581314086914,
+    "pelvis_y_min_m": 0.32886743545532227,
+    "pelvis_y_max_m": 1.2383606433868408,
+    "pelvis_y_last_m": 0.36112499237060547,
+    "left_knee_angle_range_deg": [
+      50.1849365234375,
+      145.41522216796875
+    ],
+    "right_knee_angle_range_deg": [
+      25.709760665893555,
+      144.20901489257812
+    ],
+    "minimum_joint_y_m": 0.17467692494392395,
+    "max_joint_frame_step_m": 0.15868006646633148
+  },
+  {
+    "case": "case_073",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 18.386484269068557,
+    "chest_world_excursion_deg": 102.42457674589244,
+    "root_world_excursion_deg": 44.35231709538618,
+    "left_wrist_relative_travel_m": 1.3610930442810059,
+    "right_wrist_relative_travel_m": 2.4775943756103516,
+    "pelvis_y_min_m": 0.1578788012266159,
+    "pelvis_y_max_m": 1.1698516607284546,
+    "pelvis_y_last_m": 0.18041376769542694,
+    "left_knee_angle_range_deg": [
+      35.25904846191406,
+      158.1801300048828
+    ],
+    "right_knee_angle_range_deg": [
+      26.462364196777344,
+      153.04013061523438
+    ],
+    "minimum_joint_y_m": 0.0770704448223114,
+    "max_joint_frame_step_m": 0.06465509533882141
+  },
+  {
+    "case": "case_074",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 13.19127306699644,
+    "chest_world_excursion_deg": 85.24274687951684,
+    "root_world_excursion_deg": 54.38137811762715,
+    "left_wrist_relative_travel_m": 3.2738723754882812,
+    "right_wrist_relative_travel_m": 3.223581314086914,
+    "pelvis_y_min_m": 0.32886743545532227,
+    "pelvis_y_max_m": 1.2383606433868408,
+    "pelvis_y_last_m": 0.36112499237060547,
+    "left_knee_angle_range_deg": [
+      50.1849365234375,
+      145.41522216796875
+    ],
+    "right_knee_angle_range_deg": [
+      25.709760665893555,
+      144.20901489257812
+    ],
+    "minimum_joint_y_m": 0.17467692494392395,
+    "max_joint_frame_step_m": 0.15868006646633148
+  },
+  {
+    "case": "case_074",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 17.513139093850654,
+    "chest_world_excursion_deg": 88.22234433065148,
+    "root_world_excursion_deg": 50.41934284537263,
+    "left_wrist_relative_travel_m": 1.4920798540115356,
+    "right_wrist_relative_travel_m": 3.7221319675445557,
+    "pelvis_y_min_m": 0.2208539992570877,
+    "pelvis_y_max_m": 1.1276617050170898,
+    "pelvis_y_last_m": 0.24026255309581757,
+    "left_knee_angle_range_deg": [
+      34.11360168457031,
+      162.5660400390625
+    ],
+    "right_knee_angle_range_deg": [
+      41.13371276855469,
+      156.23858642578125
+    ],
+    "minimum_joint_y_m": 0.12088792026042938,
+    "max_joint_frame_step_m": 0.09168410301208496
+  },
+  {
+    "case": "case_075",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 12.650166801930581,
+    "chest_world_excursion_deg": 1.3138677975357544,
+    "root_world_excursion_deg": 0.62089464507047,
+    "left_wrist_relative_travel_m": 0.07401198148727417,
+    "right_wrist_relative_travel_m": 0.0473322831094265,
+    "pelvis_y_min_m": 1.0124763250350952,
+    "pelvis_y_max_m": 1.013883113861084,
+    "pelvis_y_last_m": 1.013883113861084,
+    "left_knee_angle_range_deg": [
+      172.95921325683594,
+      174.20364379882812
+    ],
+    "right_knee_angle_range_deg": [
+      172.6952362060547,
+      173.46762084960938
+    ],
+    "minimum_joint_y_m": 0.03167407214641571,
+    "max_joint_frame_step_m": 0.0028764717280864716
+  },
+  {
+    "case": "case_075",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 10.588033174397296,
+    "chest_world_excursion_deg": 1.773002729231532,
+    "root_world_excursion_deg": 1.0980714602267685,
+    "left_wrist_relative_travel_m": 0.11860344558954239,
+    "right_wrist_relative_travel_m": 0.06938230246305466,
+    "pelvis_y_min_m": 0.9708507061004639,
+    "pelvis_y_max_m": 0.972848653793335,
+    "pelvis_y_last_m": 0.9718993902206421,
+    "left_knee_angle_range_deg": [
+      175.11082458496094,
+      175.70562744140625
+    ],
+    "right_knee_angle_range_deg": [
+      173.32225036621094,
+      174.3243408203125
+    ],
+    "minimum_joint_y_m": 0.03354957699775696,
+    "max_joint_frame_step_m": 0.006111687049269676
+  },
+  {
+    "case": "case_076",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 28.53450647915656,
+    "chest_world_excursion_deg": 2.476202599208889,
+    "root_world_excursion_deg": 0.8819892841098622,
+    "left_wrist_relative_travel_m": 0.11328499019145966,
+    "right_wrist_relative_travel_m": 0.07243937999010086,
+    "pelvis_y_min_m": 1.0139628648757935,
+    "pelvis_y_max_m": 1.0146887302398682,
+    "pelvis_y_last_m": 1.014062523841858,
+    "left_knee_angle_range_deg": [
+      172.46595764160156,
+      173.79022216796875
+    ],
+    "right_knee_angle_range_deg": [
+      172.07327270507812,
+      172.87904357910156
+    ],
+    "minimum_joint_y_m": 0.03288167715072632,
+    "max_joint_frame_step_m": 0.004754447843879461
+  },
+  {
+    "case": "case_076",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 10.588033174397296,
+    "chest_world_excursion_deg": 1.773002729231532,
+    "root_world_excursion_deg": 1.0980714602267685,
+    "left_wrist_relative_travel_m": 0.11860344558954239,
+    "right_wrist_relative_travel_m": 0.06938230246305466,
+    "pelvis_y_min_m": 0.9708507061004639,
+    "pelvis_y_max_m": 0.972848653793335,
+    "pelvis_y_last_m": 0.9718993902206421,
+    "left_knee_angle_range_deg": [
+      175.11082458496094,
+      175.70562744140625
+    ],
+    "right_knee_angle_range_deg": [
+      173.32225036621094,
+      174.3243408203125
+    ],
+    "minimum_joint_y_m": 0.03354957699775696,
+    "max_joint_frame_step_m": 0.006111687049269676
+  },
+  {
+    "case": "case_077",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 28.53450647915656,
+    "chest_world_excursion_deg": 2.476202599208889,
+    "root_world_excursion_deg": 0.8819892841098622,
+    "left_wrist_relative_travel_m": 0.11328499019145966,
+    "right_wrist_relative_travel_m": 0.07243937999010086,
+    "pelvis_y_min_m": 1.0139628648757935,
+    "pelvis_y_max_m": 1.0146887302398682,
+    "pelvis_y_last_m": 1.014062523841858,
+    "left_knee_angle_range_deg": [
+      172.46595764160156,
+      173.79022216796875
+    ],
+    "right_knee_angle_range_deg": [
+      172.07327270507812,
+      172.87904357910156
+    ],
+    "minimum_joint_y_m": 0.03288167715072632,
+    "max_joint_frame_step_m": 0.004754447843879461
+  },
+  {
+    "case": "case_077",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 16.87113496397738,
+    "chest_world_excursion_deg": 3.225217129966169,
+    "root_world_excursion_deg": 1.2981535532228137,
+    "left_wrist_relative_travel_m": 0.20372727513313293,
+    "right_wrist_relative_travel_m": 0.12544141709804535,
+    "pelvis_y_min_m": 0.9709464311599731,
+    "pelvis_y_max_m": 0.9727474451065063,
+    "pelvis_y_last_m": 0.9721366167068481,
+    "left_knee_angle_range_deg": [
+      174.1273956298828,
+      175.2681427001953
+    ],
+    "right_knee_angle_range_deg": [
+      173.21475219726562,
+      174.78652954101562
+    ],
+    "minimum_joint_y_m": 0.03243473172187805,
+    "max_joint_frame_step_m": 0.012922920286655426
+  },
+  {
+    "case": "case_078",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 56.9239225827435,
+    "chest_world_excursion_deg": 99.29653519157922,
+    "root_world_excursion_deg": 53.05856892321127,
+    "left_wrist_relative_travel_m": 3.457430839538574,
+    "right_wrist_relative_travel_m": 4.42399787902832,
+    "pelvis_y_min_m": 0.17923583090305328,
+    "pelvis_y_max_m": 1.187472939491272,
+    "pelvis_y_last_m": 1.1830905675888062,
+    "left_knee_angle_range_deg": [
+      29.666091918945312,
+      162.84568786621094
+    ],
+    "right_knee_angle_range_deg": [
+      27.97488021850586,
+      156.89881896972656
+    ],
+    "minimum_joint_y_m": 0.06157812476158142,
+    "max_joint_frame_step_m": 0.09551705420017242
+  },
+  {
+    "case": "case_078",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 63.79532049553787,
+    "chest_world_excursion_deg": 90.60833653067782,
+    "root_world_excursion_deg": 88.92336642862226,
+    "left_wrist_relative_travel_m": 3.7742578983306885,
+    "right_wrist_relative_travel_m": 5.825261116027832,
+    "pelvis_y_min_m": 0.2433447390794754,
+    "pelvis_y_max_m": 1.1598505973815918,
+    "pelvis_y_last_m": 1.1453638076782227,
+    "left_knee_angle_range_deg": [
+      34.22134780883789,
+      171.6812744140625
+    ],
+    "right_knee_angle_range_deg": [
+      29.39539337158203,
+      174.05892944335938
+    ],
+    "minimum_joint_y_m": 0.03394779562950134,
+    "max_joint_frame_step_m": 0.08169198036193848
+  },
+  {
+    "case": "case_079",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 56.9239225827435,
+    "chest_world_excursion_deg": 99.29653519157922,
+    "root_world_excursion_deg": 53.05856892321127,
+    "left_wrist_relative_travel_m": 3.457430839538574,
+    "right_wrist_relative_travel_m": 4.42399787902832,
+    "pelvis_y_min_m": 0.17923583090305328,
+    "pelvis_y_max_m": 1.187472939491272,
+    "pelvis_y_last_m": 1.1830905675888062,
+    "left_knee_angle_range_deg": [
+      29.666091918945312,
+      162.84568786621094
+    ],
+    "right_knee_angle_range_deg": [
+      27.97488021850586,
+      156.89881896972656
+    ],
+    "minimum_joint_y_m": 0.06157812476158142,
+    "max_joint_frame_step_m": 0.09551705420017242
+  },
+  {
+    "case": "case_079",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 43.54126668362653,
+    "chest_world_excursion_deg": 93.05069346226117,
+    "root_world_excursion_deg": 72.80653655347372,
+    "left_wrist_relative_travel_m": 2.585477352142334,
+    "right_wrist_relative_travel_m": 5.419089317321777,
+    "pelvis_y_min_m": 0.2679179906845093,
+    "pelvis_y_max_m": 1.046809434890747,
+    "pelvis_y_last_m": 1.0371555089950562,
+    "left_knee_angle_range_deg": [
+      39.391910552978516,
+      170.80099487304688
+    ],
+    "right_knee_angle_range_deg": [
+      34.2379264831543,
+      173.68365478515625
+    ],
+    "minimum_joint_y_m": 0.08986598253250122,
+    "max_joint_frame_step_m": 0.06452028453350067
+  },
+  {
+    "case": "case_080",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 43.54126668362653,
+    "chest_world_excursion_deg": 93.05069346226117,
+    "root_world_excursion_deg": 72.80653655347372,
+    "left_wrist_relative_travel_m": 2.585477352142334,
+    "right_wrist_relative_travel_m": 5.419089317321777,
+    "pelvis_y_min_m": 0.2679179906845093,
+    "pelvis_y_max_m": 1.046809434890747,
+    "pelvis_y_last_m": 1.0371555089950562,
+    "left_knee_angle_range_deg": [
+      39.391910552978516,
+      170.80099487304688
+    ],
+    "right_knee_angle_range_deg": [
+      34.2379264831543,
+      173.68365478515625
+    ],
+    "minimum_joint_y_m": 0.08986598253250122,
+    "max_joint_frame_step_m": 0.06452028453350067
+  },
+  {
+    "case": "case_080",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 56.118248255733484,
+    "chest_world_excursion_deg": 97.68588851319514,
+    "root_world_excursion_deg": 57.88003513713764,
+    "left_wrist_relative_travel_m": 4.952989101409912,
+    "right_wrist_relative_travel_m": 4.877312183380127,
+    "pelvis_y_min_m": 0.19009755551815033,
+    "pelvis_y_max_m": 1.2727195024490356,
+    "pelvis_y_last_m": 1.2591534852981567,
+    "left_knee_angle_range_deg": [
+      26.447444915771484,
+      167.21446228027344
+    ],
+    "right_knee_angle_range_deg": [
+      31.450191497802734,
+      162.55694580078125
+    ],
+    "minimum_joint_y_m": 0.05629522353410721,
+    "max_joint_frame_step_m": 0.09906602650880814
+  },
+  {
+    "case": "case_081",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 49.59248600203931,
+    "chest_world_excursion_deg": 109.39386719882813,
+    "root_world_excursion_deg": 65.50509185531014,
+    "left_wrist_relative_travel_m": 10.69482421875,
+    "right_wrist_relative_travel_m": 8.925189971923828,
+    "pelvis_y_min_m": 0.9462231397628784,
+    "pelvis_y_max_m": 0.9746516942977905,
+    "pelvis_y_last_m": 0.9598783254623413,
+    "left_knee_angle_range_deg": [
+      171.29803466796875,
+      179.67015075683594
+    ],
+    "right_knee_angle_range_deg": [
+      167.8657684326172,
+      178.2758026123047
+    ],
+    "minimum_joint_y_m": 0.042457617819309235,
+    "max_joint_frame_step_m": 0.08624476194381714
+  },
+  {
+    "case": "case_081",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 46.590122401892906,
+    "chest_world_excursion_deg": 96.77224013638043,
+    "root_world_excursion_deg": 28.979972879217126,
+    "left_wrist_relative_travel_m": 5.590808868408203,
+    "right_wrist_relative_travel_m": 5.524020195007324,
+    "pelvis_y_min_m": 0.922006368637085,
+    "pelvis_y_max_m": 0.9527637958526611,
+    "pelvis_y_last_m": 0.923713207244873,
+    "left_knee_angle_range_deg": [
+      167.53359985351562,
+      179.61386108398438
+    ],
+    "right_knee_angle_range_deg": [
+      171.11734008789062,
+      177.10360717773438
+    ],
+    "minimum_joint_y_m": 0.045880675315856934,
+    "max_joint_frame_step_m": 0.08578053116798401
+  },
+  {
+    "case": "case_082",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 30.535316315504122,
+    "chest_world_excursion_deg": 93.04845061665446,
+    "root_world_excursion_deg": 40.40327658924791,
+    "left_wrist_relative_travel_m": 6.870682716369629,
+    "right_wrist_relative_travel_m": 6.320269584655762,
+    "pelvis_y_min_m": 0.9560796022415161,
+    "pelvis_y_max_m": 0.9847725629806519,
+    "pelvis_y_last_m": 0.9657526016235352,
+    "left_knee_angle_range_deg": [
+      171.6894073486328,
+      179.73458862304688
+    ],
+    "right_knee_angle_range_deg": [
+      173.06723022460938,
+      179.6158905029297
+    ],
+    "minimum_joint_y_m": 0.05092870444059372,
+    "max_joint_frame_step_m": 0.08280106633901596
+  },
+  {
+    "case": "case_082",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 72.23968375922827,
+    "chest_world_excursion_deg": 121.49360771482218,
+    "root_world_excursion_deg": 60.85317590066776,
+    "left_wrist_relative_travel_m": 10.93768310546875,
+    "right_wrist_relative_travel_m": 13.96055793762207,
+    "pelvis_y_min_m": 0.953281044960022,
+    "pelvis_y_max_m": 0.983391284942627,
+    "pelvis_y_last_m": 0.9666363000869751,
+    "left_knee_angle_range_deg": [
+      170.3463592529297,
+      179.93145751953125
+    ],
+    "right_knee_angle_range_deg": [
+      169.69200134277344,
+      179.17835998535156
+    ],
+    "minimum_joint_y_m": 0.04075139760971069,
+    "max_joint_frame_step_m": 0.12388764321804047
+  },
+  {
+    "case": "case_083",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 33.91023591990772,
+    "chest_world_excursion_deg": 80.17440837498039,
+    "root_world_excursion_deg": 76.61497071661682,
+    "left_wrist_relative_travel_m": 2.2634363174438477,
+    "right_wrist_relative_travel_m": 4.657829761505127,
+    "pelvis_y_min_m": 0.1497378796339035,
+    "pelvis_y_max_m": 1.052747130393982,
+    "pelvis_y_last_m": 1.0434348583221436,
+    "left_knee_angle_range_deg": [
+      34.48356246948242,
+      172.0425262451172
+    ],
+    "right_knee_angle_range_deg": [
+      34.184730529785156,
+      174.74330139160156
+    ],
+    "minimum_joint_y_m": 0.028243601322174072,
+    "max_joint_frame_step_m": 0.06423240900039673
+  },
+  {
+    "case": "case_083",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 47.63676991765666,
+    "chest_world_excursion_deg": 112.65733329896953,
+    "root_world_excursion_deg": 59.9771364756263,
+    "left_wrist_relative_travel_m": 3.3006906509399414,
+    "right_wrist_relative_travel_m": 3.7270054817199707,
+    "pelvis_y_min_m": 0.1806059628725052,
+    "pelvis_y_max_m": 1.238869309425354,
+    "pelvis_y_last_m": 1.2361832857131958,
+    "left_knee_angle_range_deg": [
+      28.968923568725586,
+      160.43983459472656
+    ],
+    "right_knee_angle_range_deg": [
+      18.0781307220459,
+      163.8816680908203
+    ],
+    "minimum_joint_y_m": 0.06113562732934952,
+    "max_joint_frame_step_m": 0.08326803892850876
+  },
+  {
+    "case": "case_084",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 36.96129445003458,
+    "chest_world_excursion_deg": 79.58683226288439,
+    "root_world_excursion_deg": 72.27363680359096,
+    "left_wrist_relative_travel_m": 2.2435617446899414,
+    "right_wrist_relative_travel_m": 4.855690002441406,
+    "pelvis_y_min_m": 0.2365776151418686,
+    "pelvis_y_max_m": 1.064102053642273,
+    "pelvis_y_last_m": 1.0594916343688965,
+    "left_knee_angle_range_deg": [
+      29.35672950744629,
+      175.0107879638672
+    ],
+    "right_knee_angle_range_deg": [
+      29.999746322631836,
+      174.78131103515625
+    ],
+    "minimum_joint_y_m": 0.07460978627204895,
+    "max_joint_frame_step_m": 0.05584161356091499
+  },
+  {
+    "case": "case_084",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 47.63676991765666,
+    "chest_world_excursion_deg": 112.65733329896953,
+    "root_world_excursion_deg": 59.9771364756263,
+    "left_wrist_relative_travel_m": 3.3006906509399414,
+    "right_wrist_relative_travel_m": 3.7270054817199707,
+    "pelvis_y_min_m": 0.1806059628725052,
+    "pelvis_y_max_m": 1.238869309425354,
+    "pelvis_y_last_m": 1.2361832857131958,
+    "left_knee_angle_range_deg": [
+      28.968923568725586,
+      160.43983459472656
+    ],
+    "right_knee_angle_range_deg": [
+      18.0781307220459,
+      163.8816680908203
+    ],
+    "minimum_joint_y_m": 0.06113562732934952,
+    "max_joint_frame_step_m": 0.08326803892850876
+  },
+  {
+    "case": "case_085",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 36.96129445003458,
+    "chest_world_excursion_deg": 79.58683226288439,
+    "root_world_excursion_deg": 72.27363680359096,
+    "left_wrist_relative_travel_m": 2.2435617446899414,
+    "right_wrist_relative_travel_m": 4.855690002441406,
+    "pelvis_y_min_m": 0.2365776151418686,
+    "pelvis_y_max_m": 1.064102053642273,
+    "pelvis_y_last_m": 1.0594916343688965,
+    "left_knee_angle_range_deg": [
+      29.35672950744629,
+      175.0107879638672
+    ],
+    "right_knee_angle_range_deg": [
+      29.999746322631836,
+      174.78131103515625
+    ],
+    "minimum_joint_y_m": 0.07460978627204895,
+    "max_joint_frame_step_m": 0.05584161356091499
+  },
+  {
+    "case": "case_085",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 38.400042946898644,
+    "chest_world_excursion_deg": 88.84736594258256,
+    "root_world_excursion_deg": 52.89974703780927,
+    "left_wrist_relative_travel_m": 4.122072219848633,
+    "right_wrist_relative_travel_m": 4.280277252197266,
+    "pelvis_y_min_m": 0.3167693018913269,
+    "pelvis_y_max_m": 1.2904633283615112,
+    "pelvis_y_last_m": 1.2899998426437378,
+    "left_knee_angle_range_deg": [
+      32.877296447753906,
+      165.24819946289062
+    ],
+    "right_knee_angle_range_deg": [
+      24.694211959838867,
+      163.89059448242188
+    ],
+    "minimum_joint_y_m": 0.15081818401813507,
+    "max_joint_frame_step_m": 0.09140576422214508
+  },
+  {
+    "case": "case_086",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 43.11442733826758,
+    "chest_world_excursion_deg": 5.211383416019765,
+    "root_world_excursion_deg": 1.793341713303546,
+    "left_wrist_relative_travel_m": 0.2343129962682724,
+    "right_wrist_relative_travel_m": 0.20543862879276276,
+    "pelvis_y_min_m": 1.0129588842391968,
+    "pelvis_y_max_m": 1.0163862705230713,
+    "pelvis_y_last_m": 1.0161930322647095,
+    "left_knee_angle_range_deg": [
+      172.66567993164062,
+      173.2971954345703
+    ],
+    "right_knee_angle_range_deg": [
+      171.88491821289062,
+      172.73170471191406
+    ],
+    "minimum_joint_y_m": 0.03451089560985565,
+    "max_joint_frame_step_m": 0.01866077445447445
+  },
+  {
+    "case": "case_086",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 22.461759054568653,
+    "chest_world_excursion_deg": 7.607932731268231,
+    "root_world_excursion_deg": 2.922313647220288,
+    "left_wrist_relative_travel_m": 0.2476329505443573,
+    "right_wrist_relative_travel_m": 0.314108282327652,
+    "pelvis_y_min_m": 0.9677027463912964,
+    "pelvis_y_max_m": 0.9708455801010132,
+    "pelvis_y_last_m": 0.9681168794631958,
+    "left_knee_angle_range_deg": [
+      171.7376251220703,
+      174.44256591796875
+    ],
+    "right_knee_angle_range_deg": [
+      169.19664001464844,
+      173.2249298095703
+    ],
+    "minimum_joint_y_m": 0.0347602441906929,
+    "max_joint_frame_step_m": 0.014266091398894787
+  },
+  {
+    "case": "case_087",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 22.461759054568653,
+    "chest_world_excursion_deg": 7.607932731268231,
+    "root_world_excursion_deg": 2.922313647220288,
+    "left_wrist_relative_travel_m": 0.2476329505443573,
+    "right_wrist_relative_travel_m": 0.314108282327652,
+    "pelvis_y_min_m": 0.9677027463912964,
+    "pelvis_y_max_m": 0.9708455801010132,
+    "pelvis_y_last_m": 0.9681168794631958,
+    "left_knee_angle_range_deg": [
+      171.7376251220703,
+      174.44256591796875
+    ],
+    "right_knee_angle_range_deg": [
+      169.19664001464844,
+      173.2249298095703
+    ],
+    "minimum_joint_y_m": 0.0347602441906929,
+    "max_joint_frame_step_m": 0.014266091398894787
+  },
+  {
+    "case": "case_087",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 40.28590421056056,
+    "chest_world_excursion_deg": 4.239413082333797,
+    "root_world_excursion_deg": 2.4472522575309315,
+    "left_wrist_relative_travel_m": 0.2133752554655075,
+    "right_wrist_relative_travel_m": 0.16551326215267181,
+    "pelvis_y_min_m": 1.0137734413146973,
+    "pelvis_y_max_m": 1.015842318534851,
+    "pelvis_y_last_m": 1.0157008171081543,
+    "left_knee_angle_range_deg": [
+      171.12498474121094,
+      172.05276489257812
+    ],
+    "right_knee_angle_range_deg": [
+      170.45361328125,
+      171.114013671875
+    ],
+    "minimum_joint_y_m": 0.03439182788133621,
+    "max_joint_frame_step_m": 0.017615143209695816
+  },
+  {
+    "case": "case_088",
+    "side": "A",
+    "head_relative_chest_excursion_deg": 31.763089274431277,
+    "chest_world_excursion_deg": 8.093547416811045,
+    "root_world_excursion_deg": 4.583372347607656,
+    "left_wrist_relative_travel_m": 0.3455601632595062,
+    "right_wrist_relative_travel_m": 0.5400586724281311,
+    "pelvis_y_min_m": 0.9689815044403076,
+    "pelvis_y_max_m": 0.9715113639831543,
+    "pelvis_y_last_m": 0.969412088394165,
+    "left_knee_angle_range_deg": [
+      169.3726806640625,
+      172.38047790527344
+    ],
+    "right_knee_angle_range_deg": [
+      168.23944091796875,
+      171.1870574951172
+    ],
+    "minimum_joint_y_m": 0.0352180153131485,
+    "max_joint_frame_step_m": 0.019080203026533127
+  },
+  {
+    "case": "case_088",
+    "side": "B",
+    "head_relative_chest_excursion_deg": 40.28590421056056,
+    "chest_world_excursion_deg": 4.239413082333797,
+    "root_world_excursion_deg": 2.4472522575309315,
+    "left_wrist_relative_travel_m": 0.2133752554655075,
+    "right_wrist_relative_travel_m": 0.16551326215267181,
+    "pelvis_y_min_m": 1.0137734413146973,
+    "pelvis_y_max_m": 1.015842318534851,
+    "pelvis_y_last_m": 1.0157008171081543,
+    "left_knee_angle_range_deg": [
+      171.12498474121094,
+      172.05276489257812
+    ],
+    "right_knee_angle_range_deg": [
+      170.45361328125,
+      171.114013671875
+    ],
+    "minimum_joint_y_m": 0.03439182788133621,
+    "max_joint_frame_step_m": 0.017615143209695816
+  }
+]

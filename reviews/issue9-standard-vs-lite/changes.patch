@@ -1,0 +1,626 @@
+diff --git a/README.md b/README.md
+index 9136432..06d9ad2 100644
+--- a/README.md
++++ b/README.md
+@@ -389,3 +389,7 @@ HY-Lite服务端动作缓存与TACD接入状态：[说明](docs/TACD_AND_RESPONS
+ HY16严格一致FP32工程提速、可选编译和字典预热：[性能说明](docs/HYMOTION_PERFORMANCE.md)。生产脚本固定FP32，BF16不启用。
+ 
+ HY16第二轮深度提速探针（分档RoPE、局部精度、GPU后处理、AB2与CFG末段消融）：[实验说明](docs/HYMOTION_DEEP_PROBES.md)。负责人已批准GPU后处理默认开启、生产脚本默认推荐编译；其余探针保持关闭。新的生产命令与回退见该说明。
++
++## HY-Motion Standard 1B experiment
++
++See [isolated Standard/Lite comparison](docs/HYMOTION_STANDARD_1B.md) for protocol, timing definitions and pending anonymous quality review.
+diff --git a/serve/generate_server.py b/serve/generate_server.py
+index 5c42626..c6e1010 100644
+--- a/serve/generate_server.py
++++ b/serve/generate_server.py
+@@ -720,6 +720,8 @@ def health():
+             raise HTTPException(503,"HY worker exited; restart the service")
+         return {"status":"ok", "backend":"hymotion_lite", "fps":30, "startup_s":app.state.hymotion.startup_s, "streaming_mode":"whole_sequence", "continuation_supported":False,
+                 "default_sampling_steps":int(os.getenv("HYMOTION_DEFAULT_STEPS", "16")),
++                "model_identity":getattr(app.state.hymotion,"model_identity",{}),
++                "startup_memory":getattr(app.state.hymotion,"startup_memory",{}),
+                 "response_cache_default":os.getenv("MOTION_CACHE", "0")=="1",
+                 "worker_handshake_wall_s":getattr(app.state.hymotion,"startup_wall_s",None),
+                 "text_cache_default":os.getenv("HYMOTION_TEXT_CACHE", "1")=="1",
+@@ -744,7 +746,7 @@ def generate(req: GenerateRequest):
+         request = _hymotion_request(req)
+         enabled = req.use_cache if req.use_cache is not None else os.getenv("MOTION_CACHE", "0") == "1"
+         payload, cache_status = app.state.motion_cache.sample(
+-            "hymotion_lite", request, app.state.hymotion.sample, enabled=enabled)
++            getattr(app.state.hymotion,"cache_namespace","hymotion_lite"), request, app.state.hymotion.sample, enabled=enabled)
+         return Response(content=payload, media_type="application/octet-stream", headers={
+             "Content-Disposition":"attachment; filename=results.npy",
+             "X-Motion-Cache": cache_status})
+diff --git a/serve/hymotion_backend.py b/serve/hymotion_backend.py
+index fae7695..04f89d9 100644
+--- a/serve/hymotion_backend.py
++++ b/serve/hymotion_backend.py
+@@ -30,6 +30,9 @@ class HYMotionBackend(DartBackend):
+             hello=self._read(int(os.getenv('HYMOTION_STARTUP_TIMEOUT','300')))
+             if not hello.get('ready'):raise RuntimeError(str(hello))
+             self.fps=hello['fps'];self.startup_s=hello['startup_s']
++            self.model_identity=hello.get('model_identity',{})
++            self.startup_memory=hello.get('startup_memory',{})
++            self.cache_namespace='hymotion:'+self.model_identity.get('checkpoint_sha256','legacy-lite')
+             self.startup_geometry=hello.get('startup_geometry',{})
+             self.startup_wall_s=time.perf_counter()-start
+         except Exception:
+diff --git a/serve/hymotion_worker.py b/serve/hymotion_worker.py
+index 96a51b0..71c7c41 100644
+--- a/serve/hymotion_worker.py
++++ b/serve/hymotion_worker.py
+@@ -31,6 +31,9 @@ class Runtime:
+         model=Path(os.environ['HYMOTION_MODEL_DIR'])
+         config=yaml.safe_load((model/'config.yml').read_text())
+         self.pipeline=load_object(config['train_pipeline'],config['train_pipeline_args'],network_module=config['network_module'],network_module_args=config['network_module_args'])
++        from hymotion_identity import fingerprint
++        self.identity=fingerprint(model,config)
++        self.feature_dir=os.getenv("HYMOTION_FEATURE_DIR")
+         # Do not permit the upstream missing-checkpoint/random-weight fallback.
+         checkpoint=model/'latest.ckpt'
+         if not checkpoint.is_file():raise FileNotFoundError(checkpoint)
+@@ -40,8 +43,12 @@ class Runtime:
+         self.external_rig_buffers=incompatible.missing_keys
+         del weights
+         self.pipeline.eval().requires_grad_(False).to(self.device)
+-        self.pipeline.text_encoder=load_object(self.pipeline._text_encoder_module,self.pipeline._text_encoder_cfg)
+-        self.pipeline.text_encoder.eval().requires_grad_(False).to(self.device)
++        if not self.feature_dir:
++            self.pipeline.text_encoder=load_object(self.pipeline._text_encoder_module,self.pipeline._text_encoder_cfg)
++            self.pipeline.text_encoder.eval().requires_grad_(False).to(self.device)
++        else:
++            from hymotion_identity import load_feature
++            self.pipeline.encode_text=lambda request:load_feature(self.feature_dir,request['text'][0],self.device)[0]
+         self.mesh_batch_frames=int(os.getenv('HYMOTION_MESH_BATCH_FRAMES','120'))
+         install_mesh_batching(self.pipeline.body_model,self.mesh_batch_frames)
+         self.rest=self.pipeline.body_model.j_template.detach().cpu().numpy()
+@@ -69,6 +76,7 @@ class Runtime:
+         self.cache_capacity=int(os.getenv('HYMOTION_TEXT_CACHE_ENTRIES','64'))
+         if self.cache_capacity<1:raise ValueError('Text cache capacity must be positive')
+         self.cache=OrderedDict()
++        self.feature_encode_times={}
+         self.dtype=os.getenv('HYMOTION_DTYPE','fp32')
+         if self.dtype not in ('fp32','bf16'):raise ValueError('HYMOTION_DTYPE must be fp32 or bf16')
+         self.compiled=os.getenv('HYMOTION_TORCH_COMPILE','0')=='1'
+@@ -125,6 +133,7 @@ class Runtime:
+             import torch._inductor.metrics as metrics
+             self.compile_metrics=dict(unique_graphs=int(counters['stats']['unique_graphs']),generated_kernels=int(metrics.generated_kernel_count),profiled_cuda_graph_launches=self.profiled_cuda_graph_launches)
+         self.startup_s=time.perf_counter()-started
++        self.startup_memory=dict(peak_allocated_bytes=torch.cuda.max_memory_allocated(self.device),peak_reserved_bytes=torch.cuda.max_memory_reserved(self.device),allocated_bytes=torch.cuda.memory_allocated(self.device),reserved_bytes=torch.cuda.memory_reserved(self.device))
+ 
+     def generate(self,request):
+         t=self.torch
+@@ -132,7 +141,18 @@ class Runtime:
+         if not 20<=n<=360 or not 1<=steps<=100:raise ValueError('HY duration/steps outside supported bounds')
+         t.cuda.synchronize(self.device);start=time.perf_counter()
+         hit=self.cache_enabled and text in self.cache
+-        if hit:
++        preencoded_wall=None
++        if self.feature_dir:
++            from hymotion_identity import load_feature
++            if hit:
++                hidden=self.cache.pop(text);self.cache[text]=hidden;preencoded_wall=self.feature_encode_times[text]
++            else:
++                hidden,preencoded_wall=load_feature(self.feature_dir,text,self.device)
++                if self.cache_enabled:
++                    self.cache[text]=hidden;self.feature_encode_times[text]=preencoded_wall
++                    if len(self.cache)>self.cache_capacity:
++                        old,_=self.cache.popitem(last=False);self.feature_encode_times.pop(old,None)
++        elif hit:
+             hidden=self.cache.pop(text);self.cache[text]=hidden
+         else:
+             hidden=self.pipeline.encode_text({'text':[text]})
+@@ -140,6 +160,7 @@ class Runtime:
+                 self.cache[text]=hidden
+                 if len(self.cache)>self.cache_capacity:self.cache.popitem(last=False)
+         t.cuda.synchronize(self.device);encoded=time.perf_counter()
++        self.torch.cuda.reset_peak_memory_stats(self.device)
+         self.pipeline.validation_steps=steps
+         self.forward_calls=0
+         self.experiments.prepare(n,steps)
+@@ -151,6 +172,8 @@ class Runtime:
+         rot6d=output['rot6d'][0].numpy();translation=output['transl'][0].numpy()
+         if len(rot6d)!=n:raise RuntimeError('HY returned unexpected frame count')
+         meta=dict(sampling_steps=steps,model_forward_calls=self.forward_calls,seed=seed,guidance_scale=cfg,num_seeds=1,mesh_batch_frames=self.mesh_batch_frames,disable_rewrite=True,disable_duration_est=True,text_cache_hit=hit,text_cache_enabled=self.cache_enabled,text_encode_s=encoded-start,generate_decode_s=generated-encoded,aits_model_s=generated-start,native_rotation_joints=int(rot6d.shape[1]),predicted_finger_motion=False,postprocessing='upstream SLERP sigma1 + Savitzky-Golay11/poly5; one clip-global mesh-floor offset')
++        meta.update(self.identity)
++        meta.update(preencoded=bool(self.feature_dir),source_text_encode_wall_s=preencoded_wall,peak_allocated_bytes=t.cuda.max_memory_allocated(self.device),peak_reserved_bytes=t.cuda.max_memory_reserved(self.device))
+         meta.update(self.stage_times)
+         meta.update(self.experiments.metadata())
+         meta["experimental_gpu_post"]=self.gpu_post
+@@ -162,7 +185,11 @@ class Runtime:
+             from hymotion_gpu_post import export_geometry
+             geometry=export_geometry(rot6d,translation,self.rest,self.parents,self.device)
+         chunk=export_chunk(rot6d,translation,self.rest,self.parents,text,meta,as_arrays=self.ipc=='npz',precomputed_geometry=geometry)
++        chunk['variant']=self.identity['variant']
++        chunk['backend']='hymotion_standard' if self.identity['variant']=='HY-Motion-1.0' else 'hymotion_lite'
+         meta['export_s']=time.perf_counter()-generated
++        meta['peak_allocated_bytes']=t.cuda.max_memory_allocated(self.device)
++        meta['peak_reserved_bytes']=t.cuda.max_memory_reserved(self.device)
+         meta['worker_total_s']=time.perf_counter()-start
+         chunk['native_rot6d']=rot6d if self.ipc=='npz' else rot6d.tolist()
+         chunk['source_metadata']=dict(skeleton='official HY fixed 52-joint SMPL-H-order rig; first22 exported',parents=self.parents[:22].tolist(),rest_joints=self.rest[:22].tolist(),rotation_6d_convention='first two columns interleaved',no_rewrite=True,continuation_supported=False)
+@@ -172,7 +199,7 @@ class Runtime:
+ def main():
+     try:
+         with contextlib.redirect_stdout(sys.stderr):runtime=Runtime()
+-        emit(dict(ready=True,fps=30,streaming_mode='whole_sequence',startup_s=runtime.startup_s,ipc=runtime.ipc,startup_geometry=runtime.startup_geometry))
++        emit(dict(ready=True,fps=30,streaming_mode='whole_sequence',startup_s=runtime.startup_s,ipc=runtime.ipc,startup_geometry=runtime.startup_geometry,model_identity=runtime.identity,startup_memory=runtime.startup_memory))
+     except Exception:
+         traceback.print_exc(file=sys.stderr);emit(dict(error='HY-Motion initialization failed; see worker log'));return
+     for line in sys.stdin:
+diff --git a/configs/hymotion/pretrained_1b_manifest.json b/configs/hymotion/pretrained_1b_manifest.json
+new file mode 100644
+index 0000000..43d2e85
+--- /dev/null
++++ b/configs/hymotion/pretrained_1b_manifest.json
+@@ -0,0 +1 @@
++{"repository":"tencent/HY-Motion-1.0","revision":"620dd559f8d964aac2f82f1204fe6a35ad8ad14d","variant":"HY-Motion-1.0","files":{"config.yml":{"bytes":956},"latest.ckpt":{"bytes":4171703514,"sha256":"4fa91c6085f30c49bccda150b28d6c8d0887dc07e6d5d4ec0055482732635f10"}}}
+diff --git a/docs/HYMOTION_STANDARD_1B.md b/docs/HYMOTION_STANDARD_1B.md
+new file mode 100644
+index 0000000..3c2ecc1
+--- /dev/null
++++ b/docs/HYMOTION_STANDARD_1B.md
+@@ -0,0 +1,15 @@
++# HY-Motion Standard 1B isolated comparison
++
++2026-12-07; issue #9. Baseline f993bfa32dbf453e10275c10c3e024748cb0f335.
++
++Four profiles compare Lite/Standard with compile disabled/enabled. All use strict FP32 motion backbone, CFG 5, Euler 16/50 and the existing GPU geometry export. Identity and response-cache namespaces include checkpoint SHA256. Production remains unchanged; experimental changes are uncommitted.
++
++960 outputs cover eight core prompts and eight original HumanML3D captions, three seeds, with HumanML durations 2/4/8/12 seconds. 88 preselected paired videos provide an anonymous review and separate reveal key. All NPY outputs are retained. No V7 comparison or continuation claim.
++
++Full-resident Standard compile-off probes succeeded at 2/12 seconds with peak Torch reserved memory 20.627 GiB. Compiled matrix uses GPU-preencoded original text features to leave memory headroom. HTTP timing therefore excludes online text encoding. Separately measured GPU text encoding plus HTTP is a serial estimate, not measured complete end-to-end service latency. Startup follow-up measurements use warm filesystem/compiler caches.
++
++Compiled Lite HTTP means: 2s/12s requests take 0.3425/0.3503 seconds at 16 steps and 1.0072/1.0124 seconds at 50 steps. Standard takes 0.6920/0.7043 and 2.1051/2.1212 seconds respectively. Each cell contains 24 requests; see report for P95, memory, diagnostics and raw timing. These observations do not establish a quality winner.
++
++Official Standard uses CPU initial-noise RNG while Lite uses GPU RNG. Equal integer seeds do not mean equal initial noise. Compile comparisons stay within each variant; both pass the predeclared geometry tolerances. Quality requires human review; low pelvis height and wrist movement are only diagnostics.
++
++Report: outputs/hymotion_1b_issue9_20261207/index.html; anonymous review: blind.html; verification: verification.json. Run tools.benchmark_hymotion_1b, tools.report_hymotion_1b and tools.verify_hymotion_1b for the recorded protocol. Model/text encoders remain separate environments; use the same explicit Python paths recorded in the benchmark runner.
+diff --git a/serve/hymotion_identity.py b/serve/hymotion_identity.py
+new file mode 100644
+index 0000000..9a690a6
+--- /dev/null
++++ b/serve/hymotion_identity.py
+@@ -0,0 +1,26 @@
++"""Model fingerprint and validated, opt-in preencoded text features."""
++import hashlib,json
++from pathlib import Path
++import torch
++
++def fingerprint(model,config):
++    model=Path(model);weight=model/'latest.ckpt';h=hashlib.sha256()
++    with weight.open('rb') as f:
++        for data in iter(lambda:f.read(8*1024*1024),b''):h.update(data)
++    sha=h.hexdigest();dim=config['network_module_args']['feat_dim']
++    names={1024:'HY-Motion-1.0-Lite',1280:'HY-Motion-1.0'}
++    if dim not in names:raise ValueError('Unrecognized model architecture')
++    if dim==1280 and ((model/'config.yml').stat().st_size!=956 or weight.stat().st_size!=4171703514 or sha!='4fa91c6085f30c49bccda150b28d6c8d0887dc07e6d5d4ec0055482732635f10'):raise ValueError('Standard checkpoint identity mismatch')
++    return dict(variant=names[dim],checkpoint_sha256=sha,checkpoint_bytes=weight.stat().st_size,config_sha256=hashlib.sha256((model/'config.yml').read_bytes()).hexdigest(),random_generator_on_gpu=bool(config['train_pipeline_args'].get('random_generator_on_gpu',True)))
++
++def feature_key(text):return hashlib.sha256(text.encode()).hexdigest()
++
++def load_feature(directory,text,device):
++    value=torch.load(Path(directory)/(feature_key(text)+'.pt'),map_location='cpu',weights_only=True)
++    if value['text']!=text:raise ValueError('Feature caption mismatch')
++    hidden=value['hidden']
++    if set(hidden)!={'text_vec_raw','text_ctxt_raw','text_ctxt_raw_length'}:raise ValueError('Unexpected feature keys')
++    for key in ('text_vec_raw','text_ctxt_raw'):
++        if hidden[key].ndim!=3 or hidden[key].shape[0]!=1 or not torch.isfinite(hidden[key]).all():raise ValueError('Invalid feature shape/value')
++    if hidden['text_vec_raw'].shape[-1]!=768 or hidden['text_ctxt_raw'].shape[-1]!=4096:raise ValueError('Feature channels mismatch')
++    return {k:v.to(device) for k,v in hidden.items()},value['encode_wall_s']
+diff --git a/tests/test_hymotion_identity.py b/tests/test_hymotion_identity.py
+new file mode 100644
+index 0000000..0aa7363
+--- /dev/null
++++ b/tests/test_hymotion_identity.py
+@@ -0,0 +1,34 @@
++import tempfile,unittest
++from pathlib import Path
++import torch
++from serve.hymotion_identity import feature_key,load_feature
++from serve.motion_cache import MotionResponseCache
++class Tests(unittest.TestCase):
++ def test_feature_identity_and_device(self):
++  with tempfile.TemporaryDirectory() as folder:
++   text='A person waves.';path=Path(folder)/(feature_key(text)+'.pt')
++   hidden=dict(text_vec_raw=torch.ones(1,1,768),text_ctxt_raw=torch.ones(1,128,4096),text_ctxt_raw_length=torch.tensor([12]))
++   torch.save(dict(text=text,hidden=hidden,encode_wall_s=.1),path)
++   got,seconds=load_feature(folder,text,'cpu');self.assertEqual(seconds,.1);self.assertTrue(torch.equal(got['text_ctxt_raw'],hidden['text_ctxt_raw']))
++   torch.save(dict(text='wrong',hidden=hidden,encode_wall_s=.1),path)
++   with self.assertRaises(ValueError):load_feature(folder,text,'cpu')
++ def test_invalid_channels_rejected(self):
++  with tempfile.TemporaryDirectory() as folder:
++   torch.save(dict(text='x',hidden=dict(text_vec_raw=torch.ones(1,1,7),text_ctxt_raw=torch.ones(1,128,4096),text_ctxt_raw_length=torch.tensor([5])),encode_wall_s=0),Path(folder)/(feature_key('x')+'.pt'))
++   with self.assertRaises(ValueError):load_feature(folder,'x','cpu')
++ def test_model_hash_namespaces_do_not_mix(self):
++  cache=MotionResponseCache();calls=[]
++  def sample(req):calls.append(1);return str(len(calls)).encode()
++  a,_=cache.sample('hymotion:hash-lite',{'text':'x'},sample,enabled=True)
++  b,_=cache.sample('hymotion:hash-standard',{'text':'x'},sample,enabled=True)
++  self.assertNotEqual(a,b);self.assertEqual(len(calls),2)
++ def test_standard_checkpoint_mismatch_fails_closed(self):
++  from serve.hymotion_identity import fingerprint
++  with tempfile.TemporaryDirectory() as folder:
++   p=Path(folder);(p/'latest.ckpt').write_bytes(b'not a checkpoint');(p/'config.yml').write_text('fake')
++   with self.assertRaises(ValueError):fingerprint(p,{'network_module_args':{'feat_dim':1280},'train_pipeline_args':{}})
++ def test_unknown_architecture_is_not_labeled_lite(self):
++  from serve.hymotion_identity import fingerprint
++  with tempfile.TemporaryDirectory() as folder:
++   p=Path(folder);(p/'latest.ckpt').write_bytes(b'x');(p/'config.yml').write_text('fake')
++   with self.assertRaises(ValueError):fingerprint(p,{'network_module_args':{'feat_dim':512},'train_pipeline_args':{}})
+diff --git a/tools/benchmark_hymotion_1b.py b/tools/benchmark_hymotion_1b.py
+new file mode 100644
+index 0000000..97f82a6
+--- /dev/null
++++ b/tools/benchmark_hymotion_1b.py
+@@ -0,0 +1,65 @@
++"""Issue9 isolated HTTP matrix. Preencoded features are not full online E2E."""
++import io,json,os,socket,signal,subprocess,time
++from pathlib import Path
++import requests,numpy as np
++from tools.hymotion_1b_protocol import jobs
++from serve.hymotion_export import rot6d_to_matrix,forward_kinematics
++ROOT=Path('<DATA_ROOT>/motion-gen');WORK=Path(__file__).resolve().parents[1];OUT=WORK/'outputs/hymotion_1b_issue9_20261207'
++def main():
++ os.chdir(WORK);s=requests.Session();s.trust_env=False
++ for _ in range(600):
++  if not Path('/proc/3237312').exists():break
++  time.sleep(1)
++ manifest=json.loads((OUT/'text_features.json').read_text());assert manifest['repeat_bitexact_checks']==34
++ for feature in manifest['features']:
++  import hashlib
++  assert hashlib.sha256((OUT/'features'/feature['file']).read_bytes()).hexdigest()==feature['sha256']
++ task=jobs();(OUT/'protocol.json').write_text(json.dumps(dict(jobs=task,steps=[16,50],guidance=5,variants=['lite','standard'],compile=[False,True],response_cache=False,text_path='shared bitexact GPU-preencoded; encoded3times/caption, HTTP generation reported separately from serial estimate',seeds=[0,1,2],noise='official Lite GPU RNG vs Standard CPU RNG; same integer seeds do NOT mean identical initial noise'),ensure_ascii=False,indent=2))
++ statuses=[]
++ for variant in ('lite','standard'):
++  for compile_flag in ('0','1'):
++   label=variant+'_c'+compile_flag;out=OUT/label;out.mkdir();assert not (out/'results.jsonl').exists()
++   sock=socket.socket();assert sock.connect_ex(('127.0.0.1',8020))!=0;sock.close()
++   env=os.environ.copy()
++   for k in list(env):
++    if k.startswith('HYMOTION_'):del env[k]
++   model=ROOT/'vendor/hymotion_assets/HY-Motion-1.0-Lite' if variant=='lite' else Path('<DATA_ROOT>/HY-Motion-1.0/ckpts/tencent/HY-Motion-1.0')
++   env.update(MOTION_BACKEND='hymotion_lite',HYMOTION_MODEL_DIR=str(model),HYMOTION_DEVICE='cuda:0',HYMOTION_DTYPE='fp32',HYMOTION_GPU_POST='1',HYMOTION_FAST_FLOOR='1',HYMOTION_ROPE_DEVICE_CACHE='1',HYMOTION_TORCH_COMPILE=compile_flag,HYMOTION_FEATURE_DIR=str(OUT/'features'),HYMOTION_PROFILE='1',HYMOTION_WORKER_LOG=str(out/'worker.log'),HYMOTION_STARTUP_TIMEOUT='900',MOTION_CACHE='0',TORCHINDUCTOR_CACHE_DIR=str(OUT/'compile_cache'),TRITON_CACHE_DIR=str(OUT/'compile_cache/triton'))
++   log=(out/'server.log').open('w');tick=time.perf_counter();p=subprocess.Popen([str(ROOT/'.dart-env/bin/python'),'-m','uvicorn','serve.generate_server:app','--host','127.0.0.1','--port','8020'],cwd=WORK,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True);status=dict(label=label,pid=p.pid)
++   try:
++    for _ in range(900):
++     if p.poll() is not None:raise RuntimeError('Candidate startup exited')
++     try:
++      health=s.get('http://127.0.0.1:8020/health',timeout=1)
++      if health.status_code==200:break
++     except requests.RequestException:pass
++     time.sleep(1)
++    else:raise RuntimeError('Startup timeout')
++    status.update(startup_wall_s=time.perf_counter()-tick,health=health.json())
++    with (out/'results.jsonl').open('w') as records:
++     # Fixed shuffle, paired settings within each job; no response-cache hits.
++     for i in np.random.default_rng(20261207).permutation(len(task)):
++      job=task[i]
++      for steps in (16,50):
++       stem=f"{job['group']}_{job['action']}_n{job['frames']}_s{job['seed']}_k{steps}"
++       req=dict(text=job['text'],num_frames=job['frames'],seed=job['seed'],sampling_steps=steps,guidance_scale=5,continue_from_previous=False,use_cache=False)
++       begin=time.perf_counter();r=s.post('http://127.0.0.1:8020/generate',json=req,timeout=180);elapsed=time.perf_counter()-begin;r.raise_for_status();assert r.headers['X-Motion-Cache']=='BYPASS'
++       value=np.load(io.BytesIO(r.content),allow_pickle=True).item();assert value['motion'].shape==(1,22,3,job['frames']);meta=value['segment_meta'][0];assert meta['sampling_steps']==meta['model_forward_calls']==steps and meta['preencoded']
++       expected='HY-Motion-1.0-Lite' if variant=='lite' else 'HY-Motion-1.0';assert value['variant']==meta['variant']==expected
++       assert meta['random_generator_on_gpu']==(variant=='lite')
++       for key in ('motion','local_rot_mats','global_orient','transl','native_rot6d'):assert np.isfinite(value[key]).all()
++       src=value['source_metadata'];xyz,_=forward_kinematics(rot6d_to_matrix(value['native_rot6d'][0]),src['rest_joints'],src['parents'],value['transl'][0]);error=float(np.abs(xyz-value['motion'][0].transpose(2,0,1)).max());assert error<1e-4
++       np.save(out/(stem+'.npy'),value)
++       row=dict(job,stem=stem,label=label,variant=variant,compile=compile_flag=='1',steps=steps,http_preencoded_s=elapsed,source_text_encode_mean_s=meta['source_text_encode_wall_s'],serial_e2e_estimate_s=elapsed+meta['source_text_encode_wall_s'],meta=meta,fk_error_m=error)
++       records.write(json.dumps(row,ensure_ascii=False)+'\n');records.flush();print(label,stem,round(elapsed,3),flush=True)
++    status['complete']=True
++   except Exception as e:status.update(complete=False,error=repr(e));print('FAILED',label,repr(e),flush=True)
++   finally:
++    if p.poll() is None:
++     os.killpg(p.pid,signal.SIGTERM)
++     try:p.wait(timeout=30)
++     except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
++    log.close();(out/'status.json').write_text(json.dumps(status,indent=2));statuses.append(status)
++   if not status.get('complete'):raise RuntimeError('Stop after failed configuration: '+label)
++ (OUT/'statuses.json').write_text(json.dumps(statuses,indent=2));print('MATRIX_COMPLETE',flush=True)
++if __name__=='__main__':main()
+diff --git a/tools/hymotion_1b_diagnostics.py b/tools/hymotion_1b_diagnostics.py
+new file mode 100644
+index 0000000..228625c
+--- /dev/null
++++ b/tools/hymotion_1b_diagnostics.py
+@@ -0,0 +1,14 @@
++"""Geometry diagnostics; proxy values are NOT semantic success scores."""
++import numpy as np
++from scipy.spatial.transform import Rotation
++from serve.hymotion_export import PARENTS
++
++def characterize(value):
++ xyz=value['motion'][0].transpose(2,0,1);local=value['local_rot_mats'][0].copy();local[:,0]=value['global_orient'][0];world=[]
++ for j,parent in enumerate(PARENTS):world.append(local[:,j] if parent<0 else world[parent]@local[:,j])
++ def span(m):return float(np.rad2deg(Rotation.from_matrix(m@m[0].T).magnitude()).max())
++ rel=np.swapaxes(world[9],-1,-2)@world[15]
++ def travel(j):return float(np.linalg.norm(np.diff(xyz[:,j]-xyz[:,9],axis=0),axis=-1).sum())
++ def angle(a,b,c):
++  u,v=xyz[:,a]-xyz[:,b],xyz[:,c]-xyz[:,b];cos=(u*v).sum(-1)/(np.linalg.norm(u,axis=-1)*np.linalg.norm(v,axis=-1));return np.rad2deg(np.arccos(np.clip(cos,-1,1)))
++ return dict(head_relative_chest_excursion_deg=span(rel),chest_world_excursion_deg=span(world[9]),root_world_excursion_deg=span(world[0]),left_wrist_relative_travel_m=travel(20),right_wrist_relative_travel_m=travel(21),pelvis_y_min_m=float(xyz[:,0,1].min()),pelvis_y_max_m=float(xyz[:,0,1].max()),pelvis_y_last_m=float(xyz[-1,0,1]),left_knee_angle_range_deg=[float(angle(1,4,7).min()),float(angle(1,4,7).max())],right_knee_angle_range_deg=[float(angle(2,5,8).min()),float(angle(2,5,8).max())],minimum_joint_y_m=float(xyz[:,:,1].min()),max_joint_frame_step_m=float(np.linalg.norm(np.diff(xyz,axis=0),axis=-1).max()))
+diff --git a/tools/hymotion_1b_protocol.py b/tools/hymotion_1b_protocol.py
+new file mode 100644
+index 0000000..ca7fcd0
+--- /dev/null
++++ b/tools/hymotion_1b_protocol.py
+@@ -0,0 +1,8 @@
++from serve.benchmark_hymotion_perf import load_captions
++CORE=[('nod','站立点头','A person stands upright and nods their head up and down.',90),('shake','站立摇头','A person stands upright and shakes their head from side to side.',90),('left_wave','左手挥手','A person stands upright, raises their left hand and waves.',90),('right_wave','右手挥手','A person stands upright, raises their right hand and waves.',90),('floor_wave','坐地右挥手','A person remains seated on the floor and waves their right hand.',90),('stand_sit','站到地坐','A person starts standing, lowers to sit on the floor, and remains seated.',120),('sit_wave','站坐挥手','A person starts standing, lowers to sit on the floor, then waves their right hand while remaining seated.',180),('sit_wave_rise','站坐挥手再起立','A person stands upright, lowers to sit on the floor, waves their right hand while seated, stops waving, then rises to stand and remains standing.',240)]
++def jobs():
++ values=[dict(group='core',action=k,chinese=zh,text=t,frames=n,seed=seed) for k,zh,t,n in CORE for seed in (0,1,2)]
++ for p in load_captions('<DATA_ROOT>/HumanML3D/HumanML3D/texts'):
++  for n in (60,120,240,360):
++   for seed in (0,1,2):values.append(dict(group='humanml',action=p['id'],chinese=p['chinese'],text=p['text'],frames=n,seed=seed))
++ return values
+diff --git a/tools/preencode_hymotion_1b.py b/tools/preencode_hymotion_1b.py
+new file mode 100644
+index 0000000..6552e48
+--- /dev/null
++++ b/tools/preencode_hymotion_1b.py
+@@ -0,0 +1,32 @@
++import os,sys,json,time,hashlib
++from pathlib import Path
++import numpy as np,torch,yaml
++from tools.hymotion_1b_protocol import jobs
++from serve.hymotion_identity import feature_key
++
++def main():
++ root=Path('<DATA_ROOT>/motion-gen');work=Path(__file__).resolve().parents[1];out=work/'outputs/hymotion_1b_issue9_20261207';target=out/'features';target.mkdir(exist_ok=True)
++ std=Path('<DATA_ROOT>/HY-Motion-1.0/ckpts/tencent/HY-Motion-1.0/config.yml');lite=root/'vendor/hymotion_assets/HY-Motion-1.0-Lite/config.yml'
++ a,b=[yaml.safe_load(p.read_text())['train_pipeline_args'] for p in (std,lite)]
++ assert a['text_encoder_cfg']==b['text_encoder_cfg'] and a['text_encoder_module']==b['text_encoder_module']
++ sys.path.insert(0,'<DATA_ROOT>/HY-Motion-1.0');os.chdir('<DATA_ROOT>/HY-Motion-1.0')
++ from hymotion.utils.loaders import load_object
++ started=time.perf_counter();torch.set_num_threads(4)
++ encoder=load_object(a['text_encoder_module'],a['text_encoder_cfg']).eval().requires_grad_(False).to('cuda:0');torch.cuda.synchronize();startup=time.perf_counter()-started;rows=[]
++ texts=list(dict.fromkeys(j['text'] for j in jobs()))+['A person stands still.']
++ with torch.inference_mode():
++  for text in texts:
++   timings=[];reference=None
++   for repeat in range(3):
++    torch.cuda.synchronize();tick=time.perf_counter();v,c,l=encoder.encode(text=[text]);torch.cuda.synchronize();timings.append(time.perf_counter()-tick)
++    if reference is not None:assert all(torch.equal(x,y) for x,y in zip(reference,(v,c,l)))
++    else:reference=(v.clone(),c.clone(),l.clone())
++   elapsed=sum(timings)/len(timings)
++   hidden=dict(text_vec_raw=v,text_ctxt_raw=c,text_ctxt_raw_length=l)
++   saved={k:x.detach().cpu() for k,x in hidden.items()};path=target/(feature_key(text)+'.pt');torch.save(dict(text=text,hidden=saved,encode_wall_s=elapsed),path)
++   rows.append(dict(text=text,encode_wall_s=elapsed,encode_timings_s=timings,file=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),shapes={k:list(x.shape) for k,x in saved.items()},dtypes={k:str(x.dtype) for k,x in saved.items()}));print('ENCODED',round(elapsed,3),text,flush=True)
++ stats=[]
++ for name in ('Mean.npy','Std.npy'):
++  p=Path('stats')/name;v=np.load(p);assert v.shape==(201,) and np.isfinite(v).all();stats.append(dict(path=str(p.resolve()),shape=list(v.shape),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
++ (out/'text_features.json').write_text(json.dumps(dict(encoder_startup_s=startup,text_encoder_cfg=a['text_encoder_cfg'],text_encoder_module=a['text_encoder_module'],features=rows,stats=stats,repeat_bitexact_checks=len(rows)*2,peak_allocated=torch.cuda.max_memory_allocated(0),peak_reserved=torch.cuda.max_memory_reserved(0)),indent=2));print('PREENCODE_COMPLETE',len(rows),flush=True)
++if __name__=='__main__':main()
+diff --git a/tools/probe_hymotion_1b_startup.py b/tools/probe_hymotion_1b_startup.py
+new file mode 100644
+index 0000000..4c8b4cc
+--- /dev/null
++++ b/tools/probe_hymotion_1b_startup.py
+@@ -0,0 +1,36 @@
++"""Follow-up startup peak checks; separate from first matrix cold timing."""
++import json,os,signal,socket,subprocess,time
++from pathlib import Path
++import requests
++ROOT=Path('<DATA_ROOT>/motion-gen');WORK=Path(__file__).resolve().parents[1];OUT=WORK/'outputs/hymotion_1b_issue9_20261207'
++def main():
++ while Path('/proc/3237525').exists():time.sleep(1)
++ s=requests.Session();s.trust_env=False;rows=[]
++ for variant in ('lite','standard'):
++  for flag in ('0','1'):
++   sock=socket.socket();assert sock.connect_ex(('127.0.0.1',8020))!=0;sock.close()
++   label=variant+'_c'+flag;env=os.environ.copy()
++   for k in list(env):
++    if k.startswith('HYMOTION_'):del env[k]
++   model=ROOT/'vendor/hymotion_assets/HY-Motion-1.0-Lite' if variant=='lite' else Path('<DATA_ROOT>/HY-Motion-1.0/ckpts/tencent/HY-Motion-1.0')
++   env.update(MOTION_BACKEND='hymotion_lite',HYMOTION_MODEL_DIR=str(model),HYMOTION_DEVICE='cuda:0',HYMOTION_DTYPE='fp32',HYMOTION_GPU_POST='1',HYMOTION_FAST_FLOOR='1',HYMOTION_TORCH_COMPILE=flag,HYMOTION_FEATURE_DIR=str(OUT/'features'),HYMOTION_WORKER_LOG=str(OUT/(label+'_startup_worker.log')),HYMOTION_STARTUP_TIMEOUT='900',MOTION_CACHE='0',TORCHINDUCTOR_CACHE_DIR=str(OUT/'compile_cache'),TRITON_CACHE_DIR=str(OUT/'compile_cache/triton'))
++   with (OUT/(label+'_startup_server.log')).open('w') as log:
++    start=time.perf_counter();p=subprocess.Popen([str(ROOT/'.dart-env/bin/python'),'-m','uvicorn','serve.generate_server:app','--host','127.0.0.1','--port','8020'],cwd=WORK,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
++    try:
++     for _ in range(900):
++      if p.poll() is not None:raise RuntimeError('Startup exited')
++      try:
++       response=s.get('http://127.0.0.1:8020/health',timeout=1)
++       if response.status_code==200:break
++      except requests.RequestException:pass
++      time.sleep(1)
++     else:raise RuntimeError('Startup timeout')
++     health=response.json();assert health['startup_memory'];rows.append(dict(label=label,followup_startup_s=time.perf_counter()-start,health=health))
++    finally:
++     if p.poll() is None:
++      os.killpg(p.pid,signal.SIGTERM)
++      try:p.wait(timeout=30)
++      except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
++   (OUT/'startup_peak_checks.json').write_text(json.dumps(rows,indent=2));print('STARTUP_PEAK',label,health['startup_memory'],flush=True)
++ print('STARTUP_PEAK_COMPLETE',flush=True)
++if __name__=='__main__':main()
+diff --git a/tools/report_hymotion_1b.py b/tools/report_hymotion_1b.py
+new file mode 100644
+index 0000000..2c0a4a0
+--- /dev/null
++++ b/tools/report_hymotion_1b.py
+@@ -0,0 +1,137 @@
++import argparse,html,json,subprocess
++from pathlib import Path
++from concurrent.futures import ProcessPoolExecutor
++import numpy as np
++from PIL import Image,ImageDraw,ImageFont
++from serve.hymotion_export import PARENTS
++from serve.benchmark_hymotion_perf import differences
++from tools.hymotion_1b_diagnostics import characterize
++
++def render_blind(job):
++    baseline,candidate,target=map(Path,job)
++    if target.exists():return str(target)
++    values=[np.load(p,allow_pickle=True).item() for p in (baseline,candidate)]
++    xyz=[v['motion'][0].transpose(2,0,1) for v in values];n=len(xyz[0]);fps=30
++    world=[]
++    for value in values:
++        local=value['local_rot_mats'][0];orient=value['global_orient'][0];allrot=[]
++        for j,p in enumerate(PARENTS):allrot.append(orient if p<0 else allrot[p]@local[:,j])
++        world.append(allrot[15])
++    whole=np.concatenate(xyz);ylow=min(-.1,float(whole[:,:,1].min())-.1);yhigh=max(2.,float(whole[:,:,1].max())+.1)
++    bounds=[]
++    for axis in (0,2):
++        lo,hi=float(whole[:,:,axis].min()),float(whole[:,:,axis].max());mid=(lo+hi)/2
++        half=max(.85,(hi-lo)/2+.2,(yhigh-ylow)/2)
++        bounds.append((mid-half,mid+half))
++    target.parent.mkdir(parents=True,exist_ok=True)
++    process=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1200x520','-r',str(fps),'-i','-','-an','-c:v','libx264','-crf','21','-pix_fmt','yuv420p',str(target)],stdin=subprocess.PIPE)
++    font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
++    for t in range(n):
++        canvas=Image.new('RGB',(1200,520),'white');draw=ImageDraw.Draw(canvas)
++        for v in range(2):
++            for side,axis in enumerate((0,2)):
++                panel=2*v+side;offset=panel*300;lo,hi=bounds[side]
++                scale=min(270/(hi-lo),400/(yhigh-ylow));cx=offset+150;cy=480
++                def point(p):return (cx+(float(p[axis])-(lo+hi)/2)*scale,cy-(float(p[1])-ylow)*scale)
++                ground=cy-(0-ylow)*scale;draw.line([(offset+10,ground),(offset+290,ground)],fill='#aaaaaa')
++                draw.text((offset+8,10),('A' if v==0 else 'B'),font=font,fill='black')
++                draw.text((offset+8,30),('Front X/Y' if side==0 else 'Side Z/Y'),font=font,fill='black')
++                for j,p in enumerate(PARENTS):
++                    if p<0:continue
++                    draw.line([point(xyz[v][t,p]),point(xyz[v][t,j])],fill=('#2563eb' if j in (14,17,19,21) else '#444444'),width=3)
++                for p in xyz[v][t]:
++                    x,y=point(p);draw.ellipse((x-2,y-2,x+2,y+2),fill='#666666')
++                head=xyz[v][t,15]
++                for k,col in enumerate(('#ef4444','#22c55e','#a855f7')):draw.line([point(head),point(head+world[v][t,:,k]*.13)],fill=col,width=2)
++                draw.text((offset+8,490),f'{t/fps:.2f}s | blue=right | raw Y-up m',font=font,fill='black')
++                draw.line([(offset,0),(offset,520)],fill='#dddddd')
++        process.stdin.write(canvas.tobytes())
++        if t in (0,n//2,n-1):canvas.save(target.with_name(target.stem+f'_frame{t:04d}.jpg'))
++    process.stdin.close()
++    if process.wait()!=0:raise RuntimeError('ffmpeg failed')
++    return str(target)
++
++
++def load_rows(root,label):
++ return [json.loads(line) for line in (root/label/'results.jsonl').read_text().splitlines()]
++
++def main():
++ ap=argparse.ArgumentParser();ap.add_argument('root',type=Path);ap.add_argument('--render',action='store_true');a=ap.parse_args();root=a.root.resolve()
++ labels=['lite_c0','lite_c1','standard_c0','standard_c1'];rows={label:load_rows(root,label) for label in labels};summary={};compile_checks={}
++ for label,values in rows.items():
++  status=json.loads((root/label/'status.json').read_text());assert status['complete'] and len(values)==240
++  table={}
++  for steps in (16,50):
++   for n in (60,120,240,360):
++    selected=[r for r in values if r['group']=='humanml' and r['steps']==steps and r['frames']==n];times=[r['http_preencoded_s'] for r in selected];total=[r['serial_e2e_estimate_s'] for r in selected]
++    table[f'{steps}_{n}']=dict(n=len(selected),http_mean_s=float(np.mean(times)),http_p95_s=float(np.percentile(times,95)),http_effective_fps=n/float(np.mean(times)),serial_estimate_mean_s=float(np.mean(total)),serial_estimate_p95_s=float(np.percentile(total,95)),serial_estimate_effective_fps=n/float(np.mean(total)),text_encode_mean_s=float(np.mean([r['source_text_encode_mean_s'] for r in selected])),inference_mean_s=float(np.mean([r['meta']['inference_s'] for r in selected])),postprocess_mean_s=float(np.mean([r['meta']['postprocess_s'] for r in selected])),peak_allocated_GiB=max(r['meta']['peak_allocated_bytes'] for r in selected)/2**30,peak_reserved_GiB=max(r['meta']['peak_reserved_bytes'] for r in selected)/2**30)
++  summary[label]=dict(status=status,table=table)
++ for variant in ('lite','standard'):
++  diffs=[]
++  for row in rows[variant+'_c1']:
++   left=np.load(root/(variant+'_c0')/(row['stem']+'.npy'),allow_pickle=True).item();right=np.load(root/(variant+'_c1')/(row['stem']+'.npy'),allow_pickle=True).item();diffs.append(dict(stem=row['stem'],**differences(left,right)))
++  maxima={key:max(d[key] for d in diffs) for key in ('xyz_max_m','xyz_rms_m','rotation_max_deg')};compile_checks[variant]=dict(maxima=maxima,passed=maxima['xyz_max_m']<=.01 and maxima['xyz_rms_m']<=.002 and maxima['rotation_max_deg']<=1,rows=diffs)
++ import csv
++ with (root/'timing.csv').open('w',newline='') as csvfile:
++  writer=csv.DictWriter(csvfile,fieldnames=['label','steps','frames','n','http_mean_s','http_p95_s','http_effective_fps','text_encode_mean_s','serial_estimate_mean_s','serial_estimate_p95_s','serial_estimate_effective_fps','inference_mean_s','postprocess_mean_s','peak_allocated_GiB','peak_reserved_GiB'])
++  writer.writeheader()
++  for label,item in summary.items():
++   for key,values in item['table'].items():
++    steps,frames=map(int,key.split('_'));writer.writerow(dict(label=label,steps=steps,frames=frames,**values))
++ (root/'compile_checks.json').write_text(json.dumps(compile_checks,indent=2));(root/'summary.json').write_text(json.dumps(summary,indent=2))
++ chosen='c1' if all(v['passed'] for v in compile_checks.values()) else 'c0';rng=np.random.default_rng(20261207);pairs=[];tasks=[];diagnostics=[]
++ base=rows['lite_'+chosen]
++ for row in base:
++  selected=row['group']=='core' or (row['seed']==0 and row['frames']==360)
++  if not selected:continue
++  options=[(row['steps'],row['steps'],'same_parameters')]
++  if row['group']=='core' and row['steps']==16:options.append((16,50,'Lite16_vs_Standard50'))
++  for ls,ss,comparison in options:
++   def filename(steps):return row['stem'].rsplit('_k',1)[0]+f'_k{steps}.npy'
++   sources=[dict(model='Lite',steps=ls,label='lite_'+chosen,path=root/('lite_'+chosen)/filename(ls)),dict(model='Standard',steps=ss,label='standard_'+chosen,path=root/('standard_'+chosen)/filename(ss))]
++   if rng.integers(2):sources.reverse()
++   case=f'case_{len(pairs)+1:03d}';target=root/'videos'/(case+'.mp4');target.parent.mkdir(exist_ok=True)
++   tasks.append((sources[0]['path'],sources[1]['path'],target))
++   pair=dict(id=case,group=row['group'],action=row['action'],chinese=row['chinese'],text=row['text'],frames=row['frames'],seed=row['seed'],comparison=comparison,steps_label=f'{ls}/{ss}',A={k:str(v) for k,v in sources[0].items()},B={k:str(v) for k,v in sources[1].items()});pairs.append(pair)
++   for side,source in zip(('A','B'),sources):
++    value=np.load(source['path'],allow_pickle=True).item();diagnostics.append(dict(case=case,side=side,**characterize(value)))
++ (root/'unblind_key.json').write_text(json.dumps(dict(selected_compile=chosen,pairs=pairs),ensure_ascii=False,indent=2));(root/'geometry_diagnostics.json').write_text(json.dumps(diagnostics,indent=2))
++ if a.render:
++  with ProcessPoolExecutor(max_workers=2) as pool:
++   for result in pool.map(render_blind,tasks):print('VIDEO',result,flush=True)
++ write_pages(root,summary,compile_checks,pairs,chosen)
++ print('REPORT_COMPLETE',len(pairs),flush=True)
++
++def write_pages(root,summary,checks,pairs,chosen):
++ esc=html.escape
++ style='<style>body{font:16px system-ui;background:#f5f7fb;color:#182238;margin:28px}section{background:white;padding:18px;margin:18px 0;border-radius:10px}table{border-collapse:collapse;background:white;width:100%}td,th{padding:8px;border:1px solid #ddd}video{width:100%;max-width:1200px}select,textarea,button{font:16px system-ui;padding:8px}textarea{width:95%}small{color:#526078}</style>'
++ header='<!doctype html><html lang="zh-CN"><meta charset="utf-8">'+style
++ report=[header+'<title>HY标准版/Lite同代对照</title><h1>HY-Motion 1.0：1B标准版与0.46B Lite</h1><p>同代对照，不预设更大即更好。全程严格FP32、Euler16/50、CFG5、共享官方文本编码特征（Qwen保留官方BF16，CLIP保持FP32）、GPU后处理；响应缓存关闭。官方Lite用GPU RNG，Standard用CPU RNG，同整数种子并非相同初噪，因此不是只改变参数量的严格因果消融。</p>']
++ report.append('<section><h2>结论边界</h2><p>本报告证明部署/导出及测量路径能运行，尚不把几何代理或少量抽帧当作整体语义胜负。请先完成<a href="blind.html">匿名视频审核</a>；评分保存在当前浏览器，可导出JSON。主干规模不会自动带来prefix能力，本轮仅做独立整段生成，不引入V7、不改生产服务。</p><p>全部质量核心8句×3种子×16/50步均有同参数并列视频，另加Lite16/Standard50交叉参数对照；HumanML只预选12秒、seed0、两档步数视频，完整多时长/多种子原始NPY仍保留。视频选择在质量判分前固定，不按结果挑选。</p></section>')
++ report.append('<section><h2>测量口径：请勿混用</h2><p><b>HTTP预编码</b>包含特征载入/缓存读取、完整采样、GPU后处理、IPC/NPY/HTTP，不包含Qwen/CLIP现场编码。<b>串行合计估算</b>=该HTTP＋同一caption实测GPU编码3次均值；不是在线完整端到端实测，也不能据此构造真实在线P95置信区间。文本缓存命中与未命中另看编码记录。所有配置在同一GPU串行运行；固定配置顺序未控制时钟/温度，不是独立多次训练实验。</p><p>冷启动是进程创建→health成功，含权重读取、SHA核对和编译（如有），仅单次样本且OS文件缓存状态随执行变化，不能当作严格冷盘基准。</p></section>')
++ resident=json.loads((root/'resident_probe.json').read_text())
++ report.append('<h2>资源探针</h2><p>标准版全常驻compile0探针：'+esc(json.dumps({k:v for k,v in resident.items() if k!='requests'}))+'</p><p>该探针两条调用是直接Runtime调用，非HTTP；首条含首次编码/内核开销，不拿它作为稳定速度结论。PyTorch分配/保留不包括其他进程、完整CUDA上下文；根据初始空闲与reserved差仅约0.71GiB上界余量，编译对照改用预编码。预编码显存见下表，不代表全文本常驻显存。</p>')
++ if (root/'startup_peak_checks.json').exists():
++  report.append('<h3>后续启动峰值复核</h3><p>与首次矩阵启动时间分开：以下是编译/文件缓存已热的独立启动复核，不冒充冷盘峰值。<a href="startup_peak_checks.json">原始记录</a></p><ul>')
++  for item in json.loads((root/'startup_peak_checks.json').read_text()):
++   report.append('<li>'+esc(item['label'])+' '+esc(json.dumps(item['health']['startup_memory']))+'</li>')
++  report.append('</ul>')
++ report.append('<h2>HTTP与拆分计时</h2><table><tr><th>配置/步数</th><th>时长</th><th>n</th><th>HTTP mean/P95 s</th><th>HTTP有效FPS</th><th>编码均值s</th><th>采样/后处理s</th><th>串行合计估算 mean/P95 s</th><th>分配/保留峰GiB</th></tr>')
++ for label,m in summary.items():
++  for key,t in m['table'].items():
++   steps,n=map(int,key.split('_'));report.append(f'<tr><td>{label}/{steps}</td><td>{n/30:g}s</td><td>{t["n"]}</td><td>{t["http_mean_s"]:.4f}/{t["http_p95_s"]:.4f}</td><td>{t["http_effective_fps"]:.1f}</td><td>{t["text_encode_mean_s"]:.4f}</td><td>{t["inference_mean_s"]:.4f}/{t["postprocess_mean_s"]:.4f}</td><td>{t["serial_estimate_mean_s"]:.4f}/{t["serial_estimate_p95_s"]:.4f}</td><td>{t["peak_allocated_GiB"]:.3f}/{t["peak_reserved_GiB"]:.3f}</td></tr>')
++ report.append('</table><h2>启动与身份</h2><ul>')
++ for label,m in summary.items():report.append(f'<li>{label}: process→health {m["status"]["startup_wall_s"]:.2f}s；'+esc(json.dumps(m['status']['health'].get('model_identity',{})))+'</li>')
++ report.append('</ul><h2>编译数值核验（每模型240对）</h2><p>此处比较同模型同种子同参数compile0/1，不把不同模型的XYZ差作为质量排名；1cm/2mm/1°参考门槛。用于视频的共同配置为'+chosen+'。</p>')
++ for model,c in checks.items():report.append('<p>'+esc(model)+'：'+esc(json.dumps(c['maxima']))+'；门槛'+str(c['passed'])+'</p>')
++ report.append('<p><a href="summary.json">速度JSON</a> · <a href="text_features.json">文本编码时间/一致性/归一化哈希</a> · <a href="protocol.json">固定提示词/时长/种子</a> · <a href="caption_sources.json">HumanML原句来源</a> · <a href="timing.csv">测速CSV</a> · <a href="geometry_diagnostics.json">几何代理（非语义评分）</a> · <a href="compile_checks.json">编译逐条核验</a> · <a href="verification.json">导出与隔离验证</a> · <a href="tests.log">测试日志</a> · <a href="changes.patch">源码补丁</a> · <a href="source_manifest.json">源码快照</a></p>')
++ blind=[header+'<title>匿名动作对照审核</title><h1>匿名A/B审核</h1><p>正/侧视并列，蓝色为右臂，头部RGB为局部轴；统一原始坐标比例，未替任一模型修地面、重定时或平滑。每例左右次序独立随机，A/B不是固定模型。混合步数对照不作纯容量比较。可记录头躯干、手侧、坐地、顺序、自然度；几何代理不计作准确率。未评价可留空。</p><button onclick="downloadScores()">导出审核JSON</button><p><a href="index.html">返回具名数据（会揭盲）</a></p>']
++ report.append('<h2>具名揭盲视频</h2><p>正式盲评请先打开blind.html，完成后再看此处。<a href="unblind_key.json">完整揭盲键</a></p>')
++ for pair in pairs:
++  case=pair['id'];title=f'{case} | {pair["chinese"]} | {pair["frames"]/30:g}s | seed{pair["seed"]} | {pair["comparison"]} 步数{pair["steps_label"]}'
++  content=f'<h3>{esc(title)}</h3><p>{esc(pair["text"])}</p><video controls preload="none" src="videos/{case}.mp4"></video>'
++  report.append('<section><p>A='+esc(pair['A']['model'])+'/'+str(pair['A']['steps'])+'步；B='+esc(pair['B']['model'])+'/'+str(pair['B']['steps'])+'步</p>'+content+'</section>')
++  blind.append(f'<section data-case="{case}">'+content+f'<p>整体偏好：<select data-field="choice"><option value="">未评价</option><option>A更好</option><option>B更好</option><option>相当</option><option>两者均不合格</option><option>无法判断</option></select></p><textarea data-field="notes" placeholder="头躯干解耦、左右手、坐地/接地、阶段顺序、自然度；失败时间点"></textarea></section>')
++ script='''<script>const prefix='hy1b_20261207_';document.querySelectorAll('section[data-case]').forEach(s=>{s.querySelectorAll('[data-field]').forEach(e=>{const k=prefix+s.dataset.case+'_'+e.dataset.field;e.value=localStorage.getItem(k)||'';e.oninput=()=>localStorage.setItem(k,e.value)})});function downloadScores(){const rows=[...document.querySelectorAll('section[data-case]')].map(s=>({case:s.dataset.case,choice:s.querySelector('[data-field=choice]').value,notes:s.querySelector('[data-field=notes]').value}));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({protocol:'issue9',rows},null,2)],{type:'application/json'}));a.download='hy1b_blind_review.json';a.click();URL.revokeObjectURL(a.href)}</script>'''
++ (root/'blind.html').write_text(''.join(blind)+script+'</html>');(root/'index.html').write_text(''.join(report)+'</html>')
++if __name__=='__main__':main()
+diff --git a/tools/verify_hymotion_1b.py b/tools/verify_hymotion_1b.py
+new file mode 100644
+index 0000000..d439930
+--- /dev/null
++++ b/tools/verify_hymotion_1b.py
+@@ -0,0 +1,41 @@
++"""Independent export, identity, source and production isolation checks."""
++import argparse,json,hashlib,re,subprocess,socket
++from pathlib import Path
++import numpy as np,requests
++from serve.hymotion_export import rot6d_to_matrix,forward_kinematics
++
++def main():
++ ap=argparse.ArgumentParser();ap.add_argument('root',type=Path);a=ap.parse_args();root=a.root.resolve();mainroot=Path('<DATA_ROOT>/motion-gen');count=0;maximum_fk=0.;maximum_ortho=0.
++ for variant in ('lite','standard'):
++  for flag in ('0','1'):
++   label=variant+'_c'+flag;status=json.loads((root/label/'status.json').read_text());assert status['complete']
++   rows=[json.loads(l) for l in (root/label/'results.jsonl').read_text().splitlines()];assert len(rows)==240
++   for row in rows:
++    path=root/label/(row['stem']+'.npy');value=np.load(path,allow_pickle=True).item();n=row['frames'];count+=1
++    assert value['motion'].shape==(1,22,3,n) and value['fps']==30 and value['lengths'][0]==n
++    assert value['variant']==('HY-Motion-1.0' if variant=='standard' else 'HY-Motion-1.0-Lite')
++    meta=value['segment_meta'][0];assert meta['sampling_steps']==meta['model_forward_calls']==row['steps'];assert meta['dtype']=='fp32' and meta['experimental_precision']=='strict'
++    assert meta['random_generator_on_gpu']==(variant=='lite')
++    for key in ('local_rot_mats','global_orient','head_rot_mats','left_wrist_rot_mats','right_wrist_rot_mats'):
++     m=value[key];assert np.isfinite(m).all();error=float(np.max(np.abs(m.swapaxes(-1,-2)@m-np.eye(3))));maximum_ortho=max(maximum_ortho,error);assert error<1e-4 and np.linalg.det(m).min()>.999
++    src=value['source_metadata'];xyz,_=forward_kinematics(rot6d_to_matrix(value['native_rot6d'][0]),src['rest_joints'],src['parents'],value['transl'][0]);error=float(np.abs(xyz-value['motion'][0].transpose(2,0,1)).max());assert error<1e-4;maximum_fk=max(maximum_fk,error)
++    assert np.array_equal(value['local_rot_mats'][:,:,15],value['head_rot_mats']) and np.array_equal(value['local_rot_mats'][:,:,20],value['left_wrist_rot_mats']) and np.array_equal(value['local_rot_mats'][:,:,21],value['right_wrist_rot_mats'])
++ for caption in json.loads((root/'caption_sources.json').read_text()):assert hashlib.sha256(Path(caption['source_file']).read_bytes()).hexdigest()==caption['source_sha256']
++ features=json.loads((root/'text_features.json').read_text());assert features['repeat_bitexact_checks']==34
++ for item in features['features']:assert hashlib.sha256((root/'features'/item['file']).read_bytes()).hexdigest()==item['sha256']
++ for item in features['stats']:assert hashlib.sha256(Path(item['path']).read_bytes()).hexdigest()==item['sha256']
++ key=json.loads((root/'unblind_key.json').read_text());assert len(key['pairs'])==88
++ videos=list((root/'videos').glob('*.mp4'));assert len(videos)==88
++ for pair in key['pairs']:
++  path=root/'videos'/(pair['id']+'.mp4');r=subprocess.run(['ffprobe','-v','error','-show_entries','stream=nb_frames,r_frame_rate','-of','json',str(path)],capture_output=True,text=True,check=True);v=json.loads(r.stdout)['streams'][0];assert v['r_frame_rate']=='30/1' and int(v['nb_frames'])==pair['frames']
++ links=[]
++ for page in ('index.html','blind.html'):links+=re.findall(r'(?:href|src)="([^"#]+)"',(root/page).read_text())
++ missing=[link for link in links if '://' not in link and link!='verification.json' and not (root/link).is_file()];assert not missing,missing
++ startup=json.loads((root/'startup_peak_checks.json').read_text());assert len(startup)==4
++ assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=mainroot,text=True).strip()=='f993bfa32dbf453e10275c10c3e024748cb0f335'
++ assert subprocess.check_output(['git','branch','--show-current'],cwd=mainroot,text=True).strip()=='main'
++ s=requests.Session();s.trust_env=False;health=s.get('http://127.0.0.1:8018/health',timeout=10).json();assert health['startup_s']==12.729528405936435
++ sock=socket.socket();assert sock.connect_ex(('127.0.0.1',8020))!=0;sock.close()
++ result=dict(model_outputs=count,blind_pairs=88,source_captions=8,feature_repeat_checks=34,max_fk_error_m=maximum_fk,max_orthogonality_error=maximum_ortho,links=len(links),missing_links=missing,main_and_production_unchanged=True,experimental_service_stopped=True,owner_blind_review='pending',code_committed=False)
++ (root/'verification.json').write_text(json.dumps(result,indent=2));print('VERIFIED',result)
++if __name__=='__main__':main()

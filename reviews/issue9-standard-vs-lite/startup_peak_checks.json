@@ -1,0 +1,154 @@
+[
+  {
+    "label": "lite_c0",
+    "followup_startup_s": 11.056334177963436,
+    "health": {
+      "status": "ok",
+      "backend": "hymotion_lite",
+      "fps": 30,
+      "startup_s": 8.283756938995793,
+      "streaming_mode": "whole_sequence",
+      "continuation_supported": false,
+      "default_sampling_steps": 16,
+      "model_identity": {
+        "variant": "HY-Motion-1.0-Lite",
+        "checkpoint_sha256": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+        "checkpoint_bytes": 1843542538,
+        "config_sha256": "f670588ebbde4b05fa7ad77a01b762700d52870cb9fda4e8319c2d58196aee53",
+        "random_generator_on_gpu": true
+      },
+      "startup_memory": {
+        "peak_allocated_bytes": 1911077376,
+        "peak_reserved_bytes": 1931476992,
+        "allocated_bytes": 1901242368,
+        "reserved_bytes": 1931476992
+      },
+      "response_cache_default": false,
+      "worker_handshake_wall_s": 8.441667197970673,
+      "text_cache_default": true,
+      "dtype": "fp32",
+      "torch_compile": false,
+      "startup_geometry": {
+        "floor_error_m": 0.0,
+        "joints_error_m": 0.0,
+        "fk_error_m": 3.5762786865234375e-07
+      },
+      "prewarm_requests": 0,
+      "prewarm_s": 0
+    }
+  },
+  {
+    "label": "lite_c1",
+    "followup_startup_s": 27.105028240941465,
+    "health": {
+      "status": "ok",
+      "backend": "hymotion_lite",
+      "fps": 30,
+      "startup_s": 24.3516493299976,
+      "streaming_mode": "whole_sequence",
+      "continuation_supported": false,
+      "default_sampling_steps": 16,
+      "model_identity": {
+        "variant": "HY-Motion-1.0-Lite",
+        "checkpoint_sha256": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+        "checkpoint_bytes": 1843542538,
+        "config_sha256": "f670588ebbde4b05fa7ad77a01b762700d52870cb9fda4e8319c2d58196aee53",
+        "random_generator_on_gpu": true
+      },
+      "startup_memory": {
+        "peak_allocated_bytes": 2347467776,
+        "peak_reserved_bytes": 2860515328,
+        "allocated_bytes": 1903361536,
+        "reserved_bytes": 2860515328
+      },
+      "response_cache_default": false,
+      "worker_handshake_wall_s": 24.509750097990036,
+      "text_cache_default": true,
+      "dtype": "fp32",
+      "torch_compile": true,
+      "startup_geometry": {
+        "floor_error_m": 0.0,
+        "joints_error_m": 0.0,
+        "fk_error_m": 3.5762786865234375e-07
+      },
+      "prewarm_requests": 0,
+      "prewarm_s": 0
+    }
+  },
+  {
+    "label": "standard_c0",
+    "followup_startup_s": 19.081575859105214,
+    "health": {
+      "status": "ok",
+      "backend": "hymotion_lite",
+      "fps": 30,
+      "startup_s": 16.261681775096804,
+      "streaming_mode": "whole_sequence",
+      "continuation_supported": false,
+      "default_sampling_steps": 16,
+      "model_identity": {
+        "variant": "HY-Motion-1.0",
+        "checkpoint_sha256": "4fa91c6085f30c49bccda150b28d6c8d0887dc07e6d5d4ec0055482732635f10",
+        "checkpoint_bytes": 4171703514,
+        "config_sha256": "ed90095c0d6a8032520ebdd14a2294adb43a19916dd84d4751e36dcecb5c6427",
+        "random_generator_on_gpu": false
+      },
+      "startup_memory": {
+        "peak_allocated_bytes": 4322747392,
+        "peak_reserved_bytes": 4385144832,
+        "allocated_bytes": 4322747392,
+        "reserved_bytes": 4385144832
+      },
+      "response_cache_default": false,
+      "worker_handshake_wall_s": 16.42014194186777,
+      "text_cache_default": true,
+      "dtype": "fp32",
+      "torch_compile": false,
+      "startup_geometry": {
+        "floor_error_m": 0.0,
+        "joints_error_m": 0.0,
+        "fk_error_m": 3.5762786865234375e-07
+      },
+      "prewarm_requests": 0,
+      "prewarm_s": 0
+    }
+  },
+  {
+    "label": "standard_c1",
+    "followup_startup_s": 45.14935960085131,
+    "health": {
+      "status": "ok",
+      "backend": "hymotion_lite",
+      "fps": 30,
+      "startup_s": 42.66330479900353,
+      "streaming_mode": "whole_sequence",
+      "continuation_supported": false,
+      "default_sampling_steps": 16,
+      "model_identity": {
+        "variant": "HY-Motion-1.0",
+        "checkpoint_sha256": "4fa91c6085f30c49bccda150b28d6c8d0887dc07e6d5d4ec0055482732635f10",
+        "checkpoint_bytes": 4171703514,
+        "config_sha256": "ed90095c0d6a8032520ebdd14a2294adb43a19916dd84d4751e36dcecb5c6427",
+        "random_generator_on_gpu": false
+      },
+      "startup_memory": {
+        "peak_allocated_bytes": 4769749504,
+        "peak_reserved_bytes": 5330960384,
+        "allocated_bytes": 4324866560,
+        "reserved_bytes": 5330960384
+      },
+      "response_cache_default": false,
+      "worker_handshake_wall_s": 42.82742136903107,
+      "text_cache_default": true,
+      "dtype": "fp32",
+      "torch_compile": true,
+      "startup_geometry": {
+        "floor_error_m": 0.0,
+        "joints_error_m": 0.0,
+        "fk_error_m": 3.5762786865234375e-07
+      },
+      "prewarm_requests": 0,
+      "prewarm_s": 0
+    }
+  }
+]
