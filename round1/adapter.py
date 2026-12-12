@@ -99,7 +99,7 @@ class LowRank(nn.Module):
 
 class A2(nn.Module):
     """Training-only delta weights. No new parameters, hooks or buffers in saved base state."""
-    def __init__(self, model, backend, rank=32):
+    def __init__(self, model, backend, rank=32, *, motion_double_only=False):
         super().__init__()
         check(backend in ("hy", "v2") and rank == 32, "unexpected arm or rank")
         self.backend = backend
@@ -108,8 +108,11 @@ class A2(nn.Module):
         if backend == "hy":
             first = model.input_encoder
             layers = [p for m in model.double_blocks for p in (m.motion_qkv, m.motion_out_proj)]
-            layers += [p for m in model.single_blocks for p in (m.linear1, m.linear2)]
-            check(len(layers) == 36 and first.in_features == 201, "expected Lite 18 blocks")
+            check(len(model.double_blocks)+len(model.single_blocks) == 18 and first.in_features == 201,
+                  "expected Lite 18 blocks")
+            if not motion_double_only:
+                layers += [p for m in model.single_blocks for p in (m.linear1, m.linear2)]
+            check(len(layers) > 0, "no motion targets")
         else:
             first = model.input_process.poseEmbedding
             layers = [p for m in model.seqDiT.blocks for p in (m.mlp[0], m.mlp[3])]
