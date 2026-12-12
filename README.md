@@ -11,6 +11,8 @@
 
 [Round 1 复现、评测和训练门禁](docs/round1.md) 包含 canonical30 与 HY 201D、272 v2 的转换，四文件参考契约、600 题固定配对，以及两个主干冻结的 200 步自检。所有实验从独立进程运行，不改变下方推理服务。2,000 步试验需先验收视频管线 #1 并确认数据版本。
 
+**272 v2 时间输入更正**　加噪使用原始离散索引，调用 S_B 主干时传入归一化时间。旧版 `03ff839` 的 272 适配器不应复用。详见[时间契约与复核](docs/round1.md#ddpm-time)。
+
 ## 快速上手
 
 ### 1. 准备环境
@@ -124,12 +126,12 @@ python infer.py \
 
 ## 示例资源
 
-- 单句文本示例：[assets/example_text_prompts.txt](/home/wyc/motion-gen/assets/example_text_prompts.txt)
-- 多段动态文本示例：[assets/example_dynamic_text_prompts.txt](/home/wyc/motion-gen/assets/example_dynamic_text_prompts.txt)
-- DiT 示例动图：[assets/dit_example.gif](/home/wyc/motion-gen/assets/dit_example.gif)
-- DiT 跳跃开合示例：[assets/dit_jumping_jacks.gif](/home/wyc/motion-gen/assets/dit_jumping_jacks.gif)
-- DiT 多阶段示例：[assets/dit_multistage_example.gif](/home/wyc/motion-gen/assets/dit_multistage_example.gif)
-- AR-DiT 示例动图：[assets/ar_dit_example.gif](/home/wyc/motion-gen/assets/ar_dit_example.gif)
+- [单句推理](#单句推理)中给出了完整的英文提示词和命令。
+- 多段动态文本可按下文示例逐行保存到 `assets/example_dynamic_text_prompts.txt`。
+- DiT 示例动图：[assets/dit_example.gif](assets/dit_example.gif)
+- DiT 跳跃开合示例：[assets/dit_jumping_jacks.gif](assets/dit_jumping_jacks.gif)
+- DiT 多阶段示例：[assets/dit_multistage_example.gif](assets/dit_multistage_example.gif)
+- AR-DiT 示例动图：[assets/ar_dit_example.gif](assets/ar_dit_example.gif)
 
 ### DiT
 
@@ -180,7 +182,7 @@ python infer.py \
 - 总时长自动按 `行数 * pred_len / 20` 计算
 - 对于带 `context_len/pred_len` 的 `ar_dit` checkpoint，会自动启用自回归模式，通常不需要再显式传入 `--autoregressive`
 
-示例 [assets/example_dynamic_text_prompts.txt](/home/wyc/motion-gen/assets/example_dynamic_text_prompts.txt)：
+使用多段示例前，将以下内容以 UTF-8 保存到 `assets/example_dynamic_text_prompts.txt`。
 
 ```txt
 a person stands in place
@@ -315,7 +317,7 @@ curl -N -X POST http://127.0.0.1:8000/generate_stream \
 
 ## 流式客户端
 
-自带一个最小客户端脚本 [serve/test_stream_client.py](/home/wyc/motion-gen/serve/test_stream_client.py)：
+自带一个最小客户端脚本 [serve/test_stream_client.py](serve/test_stream_client.py)：
 
 - 边收流式结果，边保存每段 `segment_XXX.npy`
 - 基于 `hml_vec` 做 stateful decode，保证段间连续
@@ -355,7 +357,7 @@ python3 serve/test_stream_client.py \
 
 ## 性能测试
 
-仓库自带一个最小基准脚本 [serve/benchmark_server.py](/home/wyc/motion-gen/serve/benchmark_server.py)，可以连续请求服务端并统计平均值、P50、P95。
+仓库自带一个最小基准脚本 [serve/benchmark_server.py](serve/benchmark_server.py)，可以连续请求服务端并统计平均值、P50、P95。
 
 默认同时测试：
 

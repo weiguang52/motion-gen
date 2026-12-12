@@ -15,6 +15,14 @@ WEIGHTS = {"v2": "a22586c1ca5fd9b16a89fb492cc5991f8315b6216e5f812cf44dcfe583baaa
            "hy": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486"}
 
 
+def ddpm_model_time(indices, steps):
+    """Indices select q(t). The frozen continuous time embedder consumes t / (T - 1)."""
+    check(steps > 1 and indices.ndim == 1 and indices.dtype == torch.long,
+          "v2 expects a vector of original DDPM indices, not normalized or respaced indices")
+    check(bool(((indices >= 0) & (indices < steps)).all()), "DDPM index outside original schedule")
+    return indices.to(dtype=torch.float32) / float(steps - 1)
+
+
 def _freeze(model):
     model.eval()
     model.requires_grad_(False)
@@ -129,5 +137,8 @@ class Backend:
                               x_mask_temporal=valid, ctxt_mask_temporal=mask)
         y = {"text_embed": {"ctxt": c.transpose(0, 1), "vtxt": g.transpose(0, 1),
                             "ctxt_mask": ~mask}, "mask": valid[:, None, None]}
-        out = self.model(x.transpose(1, 2).unsqueeze(2), time, y=y)
+        # Bypass SpacedDiffusion's wrapper only after reproducing its exact transformation.
+        # The upstream embedder clamps to [0,1]. Passing integers collapses all t >= 1.
+        normalized = ddpm_model_time(time, self.diffusion.num_timesteps)
+        out = self.model(x.transpose(1, 2).unsqueeze(2), normalized, y=y)
         return out.squeeze(2).transpose(1, 2)

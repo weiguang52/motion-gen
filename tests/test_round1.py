@@ -210,5 +210,58 @@ class BenchmarkTests(unittest.TestCase):
                 bench.paired(cases, *paths)
 
 
+class ContinuousTimeTests(unittest.TestCase):
+    def test_ddpm_time_grid_and_rejections(self):
+        from round1.backends import ddpm_model_time
+
+        grid = torch.arange(1000)
+        normalized = ddpm_model_time(grid, 1000)
+        self.assertEqual(normalized.dtype, torch.float32)
+        self.assertEqual(len(normalized.unique()), 1000)
+        torch.testing.assert_close(normalized.clamp(0., 1.) * 999, grid.float(), rtol=0, atol=1.e-4)
+        self.assertEqual(normalized[0].item(), 0.)
+        self.assertEqual(normalized[-1].item(), 1.)
+        for bad in (torch.tensor([-1]), torch.tensor([1000]), torch.tensor([.5]), grid[None]):
+            with self.assertRaises(ValueError):
+                ddpm_model_time(bad, 1000)
+        with self.assertRaises(ValueError):
+            ddpm_model_time(grid, 1)
+
+    def test_v2_noises_by_index_but_calls_network_with_normalized_original_time(self):
+        from round1.backends import Backend
+        from unittest.mock import Mock
+        b = Backend.__new__(Backend)
+        b.arm = "v2"
+        b.diffusion = Mock(num_timesteps=1000)
+        x, noise = torch.ones(4, 3, 272), torch.zeros(4, 3, 272)
+        b.diffusion.q_sample.return_value = x
+        b.model = Mock(return_value=x.transpose(1, 2).unsqueeze(2))
+        t = torch.tensor([0., .123, .551, .99999])
+        z, _, idx = b.pair(x, noise, t)
+        torch.testing.assert_close(idx, torch.tensor([0, 123, 551, 999]))
+        torch.testing.assert_close(b.diffusion.q_sample.call_args.args[1], idx)
+        valid = torch.ones(4, 3, dtype=torch.bool)
+        e = torch.zeros(4, 1, 8), torch.zeros(4, 3, 8), valid
+        torch.testing.assert_close(b.predict(z, idx, valid, e), x)
+        torch.testing.assert_close(b.model.call_args.args[1], idx.float() / 999)
+        # Nonuniform original indices from respacing must never be divided by 49.
+        b.predict(z, torch.tensor([0, 6, 870, 999]), valid, e)
+        torch.testing.assert_close(b.model.call_args.args[1], torch.tensor([0., 6/999, 870/999, 1.]))
+
+    def test_lite_continuous_clock_is_unchanged(self):
+        from round1.backends import Backend
+        from unittest.mock import Mock
+        b = Backend.__new__(Backend)
+        b.arm = "hy"
+        x = torch.ones(3, 4, 201)
+        t = torch.tensor([0., .25, 1.])
+        valid = torch.ones(3, 4, dtype=torch.bool)
+        b.model = Mock(return_value=x)
+        z, _, time = b.pair(x, torch.zeros_like(x), t)
+        torch.testing.assert_close(z, x*t[:, None, None])
+        b.predict(z, time, valid, (x, x, valid))
+        torch.testing.assert_close(b.model.call_args.kwargs["timesteps"], t)
+
+
 if __name__ == "__main__":
     unittest.main()
