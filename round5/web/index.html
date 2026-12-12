@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>T2M · 单流地坐续写 · R5</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="catalog.js"></script>
+<link rel="stylesheet" href="panel.css">
+<script defer src="speed.js"></script>
+<script defer src="report.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <b><i></i> 动作生成研究</b>
+    <nav><a href="#view">同步回放</a><a href="#results">成绩</a><a href="#video">视频</a><a href="#method">口径</a></nav>
+    <span class="tiny">HY-MOTION-LITE　/　05</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><div class="eyebrow">MOTION-GEN　 /　 ISSUE 10　 /　 ROUND 5</div>
+      <h1>单流续写能坐稳，也能表达吗？</h1>
+      <p id="lead">对照同一段地坐历史，逐帧检查有无起身、动作幅度和左右手。</p>
+    </div>
+    <a href="automatic_scores.csv" download class="export">逐题成绩　↓</a>
+  </div>
+  <div id="kpi"></div>
+  <aside id="takeaway" hidden></aside>
+  <section id="view">
+    <div class="heading">
+      <h2>同步回放</h2>
+      <div class="pair" id="picks">
+        <button data-pick="primary_P01-express-211">P01 挥右手</button>
+        <button data-pick="primary_P11-express-211">P11 挥右手</button>
+        <button data-pick="swap_P01-express-211">6 秒对照</button>
+        <button data-pick="primary_P06-express-11">展开双臂</button>
+        <button data-pick="primary_P08-express-11">摇头</button>
+      </div>
+    </div>
+    <div class="library">
+      <div class="setbar">
+        <div id="sets" class="choices"></div>
+        <label id="compareSelect" hidden>筛选依据 <select id="target" aria-label="比较对象"></select></label>
+      </div>
+      <div class="filters">
+        <label>类型<select id="kind"><option value="">全部类型</option><option value="express">地坐表达</option>
+          <option value="hold">静止</option><option value="rise">起立</option><option value="no_prefix">无前缀</option></select></label>
+        <label>动作<select id="act"><option value="">全部动作</option></select></label>
+        <label>时长<select id="length"><option value="">不限</option><option value="90">3 秒</option>
+          <option value="180">6 秒</option></select></label>
+        <label>种子<select id="seed"><option value="">不限</option></select></label>
+        <label>结果<select id="status"><option value="">全部结果</option><option value="pass">通过</option>
+          <option value="fail">未通过</option><option value="gain">新增通过</option>
+          <option value="lost">从通过到失败</option><option value="feet">足高警报</option>
+          <option value="edge">接缝失败</option><option value="side">侧别错误</option></select></label>
+        <label>编号或关键词<input id="search" type="search" placeholder="P11 / 点头 / nod" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <button id="prev" aria-label="上一条">←</button><select id="case" aria-label="案例"></select>
+        <button id="next" aria-label="下一条">→</button><span id="position" class="tiny"></span>
+      </div>
+      <div id="message" role="status"></div>
+      <div id="body">
+        <div class="headline"><div><h3 id="label"></h3><p id="prompt" lang="en"></p></div>
+          <div class="links"><button id="swap"></button><button id="rewrite"></button><a id="movie" target="_blank" rel="noopener">看 MP4 ↗</a></div>
+        </div>
+        <div class="row context">
+          <div id="triplet" class="pair"></div>
+          <span class="legend"><i class="left"></i>左侧　<i class="right"></i>右侧　<i class="face"></i>头朝向</span>
+        </div>
+        <div id="models" class="choices"></div>
+        <div id="players"></div>
+        <div id="transport">
+          <div class="row meter"><span id="time"></span><div class="range"><input type="range" id="frame" min="0" max="109" step="1" value="0" aria-label="帧">
+            <i id="mark"></i></div><output id="idx"></output></div>
+          <div class="controls">
+            <div class="pair"><button id="back" title="上一帧">−1 帧</button><button class="primary" id="play">暂停</button>
+            <button id="ahead" title="下一帧">+1 帧</button><button id="cut">到接缝</button>
+            <select id="speed" aria-label="倍速"><option value=".25">0.25×</option><option value=".5">0.5×</option>
+              <option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+            <div class="pair"><button id="front">正视</button><button id="side">侧视</button><button id="angle">斜视</button>
+              <label class="inline"><input type="checkbox" id="follow" checked>跟随骨盆</label></div>
+          </div>
+        </div>
+        <p class="hint">拖动骨架可旋转视角。空格播放或暂停，左右键逐帧。足高取双踝和双足最低点。负时刻是输入历史，0 秒是第一帧生成结果。</p>
+        <details id="reviewer"><summary>人工评分与备注 <span id="saved"></span></summary>
+          <p class="hint">评分仅保存在当前浏览器。1 分最差，5 分最好。更换路径或设备前请导出。</p>
+          <div id="rating"></div><button id="save">保存本题</button>
+          <button id="download">导出已保存的 JSON ↓</button><span id="notice" role="status"></span>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="results">
+    <h2 id="scoreTitle">同题成绩</h2>
+    <p id="scoreIntro">运动学自动评分。首列注明分母，筛选中的「新增通过」和「从通过到失败」按当前选择的对照模型计算。</p>
+    <div id="comparison" class="table"></div>
+    <div id="tables"></div>
+    <div id="timing"></div>
+  </section>
+  <section id="delivery" hidden></section>
+  <section id="video"><h2>正侧视对比视频</h2>
+    <p id="mp4intro"></p><a href="videos.csv" download>视频清单与校验值 ↓</a>
+    <div id="clips"></div>
+  </section>
+  <section id="method">
+    <h2>如何读这份报告</h2>
+    <div class="notes">
+      <article><h3>什么算完成</h3><p>地坐表达要持续坐稳、在坐姿期间完成指定动作，并通过接缝检查。单侧指令还要求另一侧没有完成同种动作。起立必须先通过中间高度再站稳，静止要求相对输入末帧的漂移和速度都小。</p></article>
+      <article class="formal"><h3>哪些结果可比较</h3><p>40 段真实历史，各 20 帧，配 5 个采样种子。原题中每个历史和种子都配有表达、静止和起立。显式留坐额外加入坐姿文字，单独报告。原版使用相同的干净历史输入，未经针对续写的训练。</p></article>
+      <article class="formal"><h3>如何计算变化</h3><p>以来源为单位配对重采样 10,000 次，种子 904，给出双侧 95% 区间。整体续写有 8 组，单侧题仅覆盖其中 4 组，无前缀按 16 种动作分组。区间不含训练随机性。2k 和 4k 来自同一条训练轨迹。</p></article>
+      <article><h3>足部与自然度</h3><p>最低足点低于 −10 cm 或高于 16 cm 的帧合计超过 10% 就触发警报。低于零的帧比例单独列出。警报是关节代理指标，无法直接测出脚底接触力。主表画面按毫米量化，使用未经平滑或贴地的原始旋转做正向运动学评分。自然度需人工判断。</p></article>
+      <article class="formal"><h3>单流怎样增强动作</h3><p>训练时保留冻结教师，生成时每步仅一次合批前向。简单动作可使用从训练文字和局部旋转学到的周期引导。它有固定的节律先验，需检查重复是否机械。复杂顺序与否定句保留原文。</p></article>
+      <article><h3>人工优先看什么</h3><p>橙色为人物右侧。检查另一只手是否跟着动、头部是否绕正确的轴往复、双臂是否充分抬起。对照斜视或侧视，检查膝盖穿插、手撑冲突和起立时脚底滑动。</p></article>
+    </div>
+    <p><a href="summary.json" download>下载完整统计 JSON ↓</a></p>
+  </section>
+</main>
+<footer class="wrap">T2M　 /　 HY-Motion-Lite　 ·　仅限内部非商业研究　 ·　30 FPS</footer>
+</body>
+</html>
