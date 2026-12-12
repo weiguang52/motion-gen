@@ -10,11 +10,15 @@ from scipy.spatial.transform import Rotation
 from round1.codec import body, decode201, encode201
 from round3.intent import CHANGE, EXPRESS, QUIET
 from round4.contact import describe
+from round4.drift import distance, comparison
 from round4.control import Lite, isolated, velocity_target
 from round4.hands import classify
 from round4.geometry import feet, relative
 from round4.objective import anchoring, penalties
 from round4.rules import gate, paired
+from round4.reproduction import grid, matched, stability
+from round4.split_prompt import both, summary
+from round4.support_audit import band, discrepancy
 from round4.tails import extract
 from round4.windows import durations, gestures, resample, rise
 
@@ -188,6 +192,43 @@ class TestData(unittest.TestCase):
 
 
 class TestInterpretation(unittest.TestCase):
+    def test_support_ranking_uses_lower_active_channels_and_future_only(self):
+        motion = np.zeros((5, 201))
+        std = np.ones(201)
+        std[1] = 0.
+        motion[0, :] = 2.
+        motion[2:, 1] = 50.
+        motion[2:, 3+6*20:3+6*21] = 10.
+        self.assertEqual(discrepancy(motion, 2, std), 0.)
+        motion[2:, 0] = 1.
+        a = discrepancy(motion, 2, std)
+        self.assertGreater(a, 0.)
+        std[0] = 2.
+        self.assertAlmostEqual(discrepancy(motion, 2, std), a/4.)
+        with self.assertRaises(ValueError):
+            discrepancy(motion, 5, std)
+
+    def test_support_thresholds_are_strict(self):
+        counts = band([[5., 10.], [5.01, 10.1], [0., 1.]])
+        self.assertEqual([counts[k] for k in ("n", "high_support", "high_gradient", "clipped")],
+                         [3, 1, 1, 2])
+
+    def test_movement_units_and_short_boundary(self):
+        x = np.broadcast_to(np.eye(3), (30, 22, 3, 3)).copy()
+        y = x.copy()
+        y[:12, 20] = Rotation.from_euler("x", 12., degrees=True).as_matrix()
+        d = distance(x, y)
+        self.assertTrue(np.allclose(d[:12, 20], 12.))
+        self.assertEqual(float(d[12:].max()), 0.)
+        a = dict(joints=np.zeros((30, 22, 3)), pose_mats=x)
+        b = dict(joints=a["joints"].copy(), pose_mats=y)
+        b["joints"][:, 20:22, 0] = .003
+        result = comparison(a, b)
+        self.assertAlmostEqual(result["wrist_mm"], 3.)
+        self.assertGreater(result["head_arm_deg"], 0.)
+        self.assertEqual(result["after_boundary_deg"], 0.)
+        self.assertEqual(result["pelvis_mm"], 0.)
+
     def test_negative_case_weighting(self):
         x = describe([(np.array([-.02, -.01]), np.array([.25, .42])),
                       (np.zeros(6), np.ones(6))])
@@ -210,6 +251,74 @@ class TestInterpretation(unittest.TestCase):
         j[:, 21, 0] = .18*np.sin(np.linspace(0, 4*np.pi, 90))
         self.assertEqual(classify(j, q, True)["reason"], "hit")
         self.assertEqual(classify(j, q, False)["reason"], "not_lifted")
+
+
+class TestReproduction(unittest.TestCase):
+    @staticmethod
+    def cases():
+        return [dict(condition="express", case_id=str(i), prefix_id="P"+str(i//5),
+                     seed=i % 5, group=i//25, action="clap", future_frames=90 if i % 2 else 180)
+                for i in range(200)]
+
+    def test_aggregation_requires_five_paired_noise_seeds(self):
+        rows = self.cases()
+        for field, bad in (("case_id", "1"), ("prefix_id", ""), ("seed", 2), ("group", 1),
+                           ("action", "nod"), ("future_frames", 165)):
+            with self.assertRaises(ValueError):
+                grid([dict(rows[0], **{field: bad})]+rows[1:])
+
+    def test_split_text_preserves_caller_and_teacher_identity(self):
+        support, semantic = object(), object()
+        original = SimpleNamespace(predict=lambda x, t, mask, text: text)
+        proxy = SimpleNamespace(b=original, opt={"steps": 2}, ad=SimpleNamespace(current=None))
+
+        def test_draw(*args, emb):
+            out = []
+            for turn in range(4):
+                proxy.ad.current = None if turn % 2 else object()
+                out.append(proxy.b.predict(None, None, None, emb))
+            return out
+        proxy.draw = test_draw
+        result = both(proxy, None, None, 20, 90, support, semantic)
+        self.assertEqual(result, [support, semantic]*2)
+        self.assertIs(proxy.b, original)
+        proxy.draw = lambda *args, emb: proxy.b.predict(None, None, None, emb)
+        with self.assertRaises(ValueError):
+            both(proxy, None, None, 20, 90, support, semantic)
+        self.assertIs(proxy.b, original)
+
+    def test_separate_teacher_and_support_contrasts(self):
+        rows = self.cases()
+        data = {k: {r["case_id"]: dict(action_ok=k.endswith("i"), continuous_success=k.endswith("i"),
+                      seam_ok=True, floor=True, warning=False) for r in rows} for k in ("ii", "ie", "ei", "ee")}
+        out = summary(rows, data)
+        self.assertEqual(out["changes"]["semantic_given_implicit"]["losses"], 200)
+        self.assertEqual(out["changes"]["support_given_explicit"]["losses"], 0)
+        data["ee"].pop(rows[-1]["case_id"])
+        with self.assertRaises(ValueError):
+            summary(rows, data)
+
+    def test_equal_counts_can_conceal_opposite_outcomes(self):
+        a = [i % 2 == 0 for i in range(200)]
+        out = matched(a, [not v for v in a], [i//25 for i in range(200)])
+        self.assertEqual((out["delta"], out["gains"], out["losses"], out["both"], out["neither"]),
+                         (0., 100, 100, 0, 0))
+        with self.assertRaises(ValueError):
+            matched(a, [1]*200, [i//25 for i in range(200)])
+
+    def test_swap_uses_same_history_and_unsorted_models(self):
+        rows = self.cases()
+        def outputs(reverse):
+            return {tag: {r["case_id"]: dict(continuous_success=bool(
+                ((r["future_frames"] == 90) == (tag == "primary")) ^ reverse)
+                if tag != "explicit" else False) for r in rows}
+                for tag in ("primary", "swap", "explicit")}
+        result = stability(rows, {"repeat": outputs(True), "extend": outputs(False)})
+        table = result["tasks"]
+        self.assertEqual(table["90"]["by_prefix"]["extend"], [0, 0, 0, 0, 0, 40])
+        self.assertEqual(table["180"]["contrast"]["repeat_vs_extend"]["gains"], 200)
+        self.assertEqual(table["primary"]["contrast"]["repeat_vs_extend"]["both"], 0)
+        self.assertEqual(result["explicit_minus_implicit"]["repeat"]["losses"], 100)
 
 
 class TestPromotion(unittest.TestCase):

@@ -13,7 +13,7 @@ from .sample import Supported, RUNS
 
 
 @torch.no_grad()
-def run(mode):
+def run(mode, *, focus=False):
     init()
     sets, past = datasets()
     rows = sets["primary"]
@@ -22,11 +22,13 @@ def run(mode):
     ref = frozen[mode]
     runner = Supported(rows, mode)
     info = dict(protocol=PROTOCOL, adapter=runner.delta, mode=mode, results={})
-    destination = OUT/"ablations"/mode
+    destination = OUT/"ablations"/(mode+"-focus" if focus else mode)
     destination.mkdir(parents=True, exist_ok=False)
     for key, conditions in (("ungated", ("no_prefix",)), ("no_teacher", ("express",)),
                             ("no_height", ("rise",)), ("no_delta", ("express", "hold", "rise")),
                             ("prior_only", ("express", "hold", "rise"))):
+        if focus and key not in ("ungated", "no_teacher"):
+            continue
         if key == "prior_only":
             # Last, destructive only to the current in-memory adapter.
             # Keep the predeclared soft gains, teacher and short boundary; no learned tensor.
@@ -73,4 +75,7 @@ def run(mode):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=RUNS)
-    run(p.parse_args().mode)
+    p.add_argument("--focus", action="store_true",
+                   help="Only measure single-segment bypass and semantic teacher isolation.")
+    opts = p.parse_args()
+    run(opts.mode, focus=opts.focus)

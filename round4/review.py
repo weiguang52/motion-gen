@@ -13,6 +13,7 @@ from round3.protocol import load_json, write
 from round3.report import pose
 from .baselines import OUT, datasets
 from .evidence import archives
+from .reproduction import stability
 
 MODELS = {"base": "Lite 原版", "round3": "上轮 2k", "pilot": "本轮 2k",
           "extend": "10k · 种子 A", "repeat": "10k · 种子 B"}
@@ -108,21 +109,81 @@ def pack(label, dest):
         writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for v in table for k in v)))
         writer.writeheader()
         writer.writerows(table)
-    extra = {}
+    extra = dict(stability=stability(sets["primary"], results))
     if waves:
         check(all(m in waves["primary"] and m in halves and m in contact for m in models),
               "incomplete diagnostic coverage")
         extra["contact"] = {m: contact[m]["primary"] for m in models}
         extra["halves"] = {m: sum(v["both"] for v in halves[m].values()) for m in models}
+
+    def diagnostic(path):
+        info = load_json(path)
+        check(info["protocol"] == stats["protocol"]
+              and info["adapter"] == load_json(OUT/"predictions/pilot/primary/complete.json")["adapter"],
+              "different pilot weights or protocol")
+        return info
+
     wording = OUT/"pilot_wording.json"
-    if wording.is_file():
-        extra["wording"] = load_json(wording)["counts"]
+    if wording.is_file() and "pilot" in models:
+        extra["wording"] = diagnostic(wording)["counts"]
     timing = OUT/"pilot_latency.json"
-    if timing.is_file():
-        extra["timing"] = load_json(timing)["summary"]
+    if timing.is_file() and "pilot" in models:
+        extra["timing"] = diagnostic(timing)["summary"]
     controls = OUT/"ablations/pilot/summary.json"
-    if controls.is_file():
-        extra["controls"] = load_json(controls)["results"]
+    if controls.is_file() and "pilot" in models:
+        extra["controls"] = diagnostic(controls)["results"]
+    if "repeat" in models and (OUT/"ablations/extend-focus/summary.json").is_file():
+        extra["focus_controls"] = {}
+        for key in ("extend", "repeat"):
+            info = load_json(OUT/"ablations"/(key+"-focus")/"summary.json")
+            check(info["protocol"] == stats["protocol"] and key == info["mode"] and
+                  info["adapter"] == load_json(OUT/"predictions"/key/"primary/complete.json")["adapter"]
+                  and set(info["results"]) == {"ungated", "no_teacher"}, "wrong contrast")
+            extra["focus_controls"][key] = info["results"]
+    if "controls" in extra and "focus_controls" in extra:
+        by_action = {}
+        for name in ("pilot", "extend", "repeat"):
+            subdir = name if name == "pilot" else name+"-focus"
+            source = OUT/"ablations"/subdir/"no_teacher.json"
+            before = results[name]["primary"]
+            after = load_json(source)
+            selected = [r for r in sets["primary"] if r["condition"] == "express"]
+            check({r["case_id"] for r in selected} == set(after), "different ablation cohort")
+            values = {}
+            for k in stats["metrics"][name]["action"]:
+                ids = [r["case_id"] for r in selected if r["action"] == k]
+                check(len(ids) == 20, "invalid ablation subgroup")
+                values[k] = [sum(a[i]["continuous_success"] for i in ids) for a in (before, after)]
+            expected = (extra["controls"] if name == "pilot" else extra["focus_controls"][name])
+            check([sum(p[i] for p in values.values()) for i in (1, 0)] ==
+                  expected["no_teacher"]["counts"]["express"]["continuous_success"][:2],
+                  "ablation total mismatch")
+            by_action[name] = values
+        extra["teacher_by_action"] = by_action
+    split = OUT/"pilot_split.json"
+    if split.is_file() and "pilot" in models:
+        info = diagnostic(split)
+        check(info["frozen"] == sha256(OUT/"evaluation/pilot/scores.json"), "pilot replay changed")
+        extra["split"] = info["summary"]
+    if "repeat" in models and (OUT/"extend_support.json").is_file():
+        support = {}
+        first = None
+        for key in ("extend", "repeat"):
+            diag = load_json(OUT/(key+"_support.json"))
+            check(diag["mode"] == key and diag["order"] == stats["training"][key]["order"]
+                  and (first is None or diag["by_record"] == first), "wrong training log")
+            first = diag["by_record"]
+            support[key] = diag["summary"]
+        extra["support"] = support
+    if "repeat" in models and (OUT/"extend_drift.json").is_file():
+        extra["drift"] = {}
+        for key in ("extend", "repeat"):
+            info = load_json(OUT/(key+"_drift.json"))
+            check(info["mode"] == key and info["protocol"] == stats["protocol"] and
+                  all(info["adapters"][m] ==
+                      load_json(OUT/"predictions"/m/"primary/complete.json")["adapter"]
+                      for m in ("pilot", key)), "drift evidence mismatch")
+            extra["drift"][key] = info["change_from_pilot"]
     groups = [["base", "round3", "pilot"]] if "pilot" in models else [models]
     if "repeat" in models:
         groups.append(["pilot", "extend", "repeat"])

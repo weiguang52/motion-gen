@@ -48,7 +48,8 @@
     const ok=s.decision.pilot?.passed;
     $('lead').textContent=ok===undefined?'对照基线核查':
       (ok?'2k 达到预设扩训条件。':'2k 未达到全部扩训条件。')+
-      '同一段地坐历史，分别要求表达、静止和起立。';
+      (models.includes('repeat')?'下方比较两次 10k 与本轮 2k。点开「筛选依据」可定位新增通过和丢失的动作。':
+      '同一段地坐历史，分别要求表达、静止和起立。');
     for(const [name,total,val] of [
       ['3 秒 · 坐稳并完成表达',200,x=>x.duration['90'].express.continuous_success],
       ['6 秒 · 坐稳并完成表达',200,x=>x.duration['180'].express.continuous_success],
@@ -58,7 +59,25 @@
       const box=el('div');
       box.append(el('span','',name),el('b','',val(info)+' / '+total),
           el('small','',names[focus]+'　·　上轮 '+val(results.round3)));
+      if(models.includes('repeat')){
+        box.append(el('small','','10k　A '+val(results.extend)+'　/　B '+val(results.repeat)));
+      }
       $('kpi').append(box);
+    }
+    if(d.controls&&models.includes('repeat')){
+      const note=$('takeaway'), short=info.express.continuous_success;
+      const a=results.extend.express.continuous_success, b=results.repeat.express.continuous_success;
+      const c=d.controls.prior_only.counts;
+      const summary='原题地坐表达每版 200 条，本轮 2k 通过 '+short+'，10k A / B 分别通过 '+a+' 和 '+b+'。'+
+        '将本轮学习参数归零并停用高度引导后，保留预设控制和原版教师，地坐表达通过 '+c.express.continuous_success[0]+
+        '，完整起立通过 '+c.rise.continuous_success[0]+'。';
+      const more=el('a','','对照分支 ↓');more.href='#ablation';
+      note.append(el('span','',summary),more);note.hidden=false;
+      $('seedcase').hidden=false;
+      $('seedcase').onclick=()=>{
+        $('target').value='repeat';group=1;
+        jump('primary_P09-express-37',false);
+      };
     }
     const cols=['指标',...models.map(m=>names[m])];
     const values = fields => fields.map(([label,fn])=>[label,...models.map(m=>fn(results[m],m))]);
@@ -78,6 +97,50 @@
       ['无前缀其他日常 / 60',x=>x.daily],
       ['无前缀合计 / 160',x=>x.decision_metrics.single],
     ]),true);
+    if(d.stability){
+      const stable=d.stability.tasks;
+      const root=$('replication'), v=$('variance');
+      if(models.includes('repeat')){
+        root.append(el('h3','','训练到 10k，哪些题改变了？'),
+          el('p','','A 从本轮 2k 继续训练，B 从原版独立训练。每行 200 对，差值为 10k 减本轮 2k 的通过率，单位为百分点。方括号给出 8 个来源的配对 95% 区间。'));
+        const rows=[], equality=[];
+        for(const [key,label] of [['primary','原题'],['90','3 秒'],['180','6 秒'],['explicit','明确留坐']]){
+          const c=stable[key].contrast;
+          for(const m of ['extend','repeat']){
+            const x=c[m+'_vs_pilot'];
+            rows.push([label,names[m],ci(x),x.gains,x.losses,x.both,x.neither]);
+          }
+          const y=c.repeat_vs_extend;
+          equality.push([label,y.both,y.losses,y.gains,y.neither]);
+        }
+        table(root,['连续地坐表达','训练','变化及区间','新增通过','丢失','两版均通过','两版均未过'],rows);
+        root.append(el('h3','','两次 10k 的同题一致性'),
+          el('p','','每个题集均有 200 条表达。在回放区的「结果」中选择「A / B 分歧」，可查看两个训练种子结论不同的题目。'));
+        table(root,['题集','A 和 B 均通过','仅 A 通过','仅 B 通过','均未通过'],equality);
+      }
+      if(d.drift){
+        root.append(el('h3','','同分时，生成动作有变化吗？'),
+          el('p','','同一题的 10k 与本轮 2k 直接对比。每题按未来帧取平均，表中列中位数 / P95。世界坐标不对齐位置或朝向，局部角度只看头颈和双臂。相等条数要求全部 201 维原始输出逐元素一致。'));
+        const delta=[];
+        for(const [k,label] of [['primary_express','原题表达'],['primary_hold','静止'],['primary_rise','起立'],
+          ['explicit','明确留坐'],['primary_no_prefix','无前缀']]){
+          for(const m of ['extend','repeat']){
+            const x=d.drift[m][k], fmt=key=>x[key].map(a=>a.toFixed(3)).join(' / ');
+            delta.push([label,names[m],x.exactly_equal+' / '+x.n,fmt('pelvis_mm'),fmt('wrist_mm'),fmt('head_arm_deg')]);
+          }
+        }
+        table(root,['类型','训练','相等条数','骨盆 (mm)','双腕 (mm)','局部旋转 (°)'],delta);
+      }
+      v.append(el('h3','','换采样种子后还稳定吗？'),
+        el('p','','对同一历史连续采样 5 个种子，每列合计 40 段历史。统计原题地坐表达，每段历史始终配同一动作。'));
+      table(v,cols,Array.from({length:6},(_,i)=>[i+' 次通过',...models.map(m=>stable.primary.by_prefix[m][i])]),true);
+      v.append(el('h3','','只加上坐姿描述会怎样？'),
+        el('p','','同一历史、时长和种子，把原句改为明确要求坐在地上，统计 200 对连续表达。差值单位为百分点。'));
+      table(v,['模型','明确留坐减原题及 95% 区间','新增通过','丢失','两者均通过'],models.map(m=>{
+        const x=d.stability.explicit_minus_implicit[m];
+        return [names[m],ci(x),x.gains,x.losses,x.both];
+      }));
+    }
     if(s.decision.pilot){
       const root=$('gates');
       const delta=s.interval.pilot.round3;
@@ -154,6 +217,17 @@
         table(detail,['指令','原版单侧','本轮 2k 单侧','本轮 2k 联合通过'],data);
       }
     }
+    if(d.split){
+      const v=$('variance');
+      const label={i:'动作原句',e:'明确留坐'};
+      v.append(el('h3','','坐姿文字影响了哪条分支？'),
+        el('p','','仅用本轮 2k。两条分支各自读原句或带坐姿说明的句子，其余输入相同。每行 200 条，指定侧仅 80 条。两条分支读相同文字时，逐题核对原始评分。'));
+      table(v,['支撑流','上身教师流','留坐','动作命中','联合通过','单侧','足高警报'],
+        ['ii','ei','ie','ee'].map(k=>{
+          const x=d.split.counts[k];
+          return [label[k[0]],label[k[1]],x.floor,x.action_ok,x.continuous_success,x.side,x.warning];
+        }));
+    }
     if(d.controls){
       const v=$('ablation');
       v.append(el('h3','','推理消融'),el('p','','同一权重和噪声下分别关闭指定模块。它衡量模块在推理时的影响，不能直接分离训练损失的贡献。'));
@@ -164,6 +238,40 @@
         ['仅保留预设约束和教师 · 表达','prior_only','express','continuous_success'],
         ['仅保留预设约束和教师 · 起立','prior_only','rise','continuous_success']];
       table(v,['条件','消融后','本轮 2k','题数'],tests.map(([l,k,g,f])=>[l,...d.controls[k].counts[g][f]]));
+    }
+    if(d.focus_controls&&d.controls){
+      const v=$('ablation');
+      v.append(el('h3','','关闭旁路或教师流，表现会怎样？'),el('p','',
+        '无前缀列只关闭原版旁路。其余三列在地坐表达时关闭上身语义教师流，保留学生、支撑和接缝条件。箭头显示正式值到关闭后的变化。'));
+      const controls={pilot:d.controls,...d.focus_controls};
+      const cols=Object.entries(controls).map(([key,group])=>{
+        const pair=r=>r[1]+' → '+r[0];
+        const a=group.no_teacher.counts.express;
+        return [names[key],pair(group.ungated.counts.no_prefix.success),pair(a.floor),pair(a.side_ok),pair(a.continuous_success)];
+      });
+      table(v,['版本','无前缀 / 160','留坐 / 200','单侧 / 80','连续表达 / 200'],cols);
+      if(d.teacher_by_action){
+        const detail=el('details');
+        detail.append(el('summary','','关闭上身教师流后，各类动作怎样变化？'));
+        detail.append(el('p','','每种动作 20 题，箭头左侧为正式值，右侧为关闭后的值。'));
+        const keys=Object.keys(d.teacher_by_action);
+        table(detail,['动作',...keys.map(k=>names[k])],Object.keys(info.action).map(k=>
+          [labels[k],...keys.map(m=>d.teacher_by_action[m][k].join(' → '))]));
+        v.append(detail);
+      }
+    }
+    if(d.support){
+      const v=$('support');
+      v.append(el('h3','','训练中的支撑冲突'),
+        el('p','','每步 32 条样本中有 1 条真实低位回放。按未来下肢与历史末帧的归一化均方差，将 39 条分成变化最大的 10 条和其余 29 条。统计该组出现时整个批次的情况。'),
+        el('p','','阈值来自对 A 组的事后分析。B 组复用同一训练集。每行比例按该行步数计算，无法将整个批次的损失归因于其中一条。'));
+      const bands=[];
+      for(const m of ['extend','repeat'])for(const k of ['top10','other29']){
+        const x=d.support[m][k];
+        const count=n=>n+' ('+pct(n/x.n)+')';
+        bands.push([names[m],k==='top10'?'变化最大 10 条':'其余 29 条',x.n,count(x.high_support),count(x.high_gradient),count(x.clipped)]);
+      }
+      table(v,['训练','回放','步数','支撑项 > 5','梯度范数 > 10','触发裁剪'],bands);
     }
     if(d.timing){
       const v=$('timing');
@@ -191,7 +299,9 @@
   const goTop=()=>$('view').scrollIntoView({block:'start'});
   const clean=()=>{cache=null;cur=null;art=[];$('body').hidden=true;};
   const mark=x=>x?'通过':'未过';
-  const stat=r=>r.scores[focus];
+  const target=()=>$('target').value||focus;
+  const stat=r=>r.scores[target()];
+  const extended=()=>['extend','repeat'].includes(target());
   function reset(){filters.forEach(q=>{$(q).value='';});}
   function jump(key,scroll=true){
     const r=byId.get(key);
@@ -207,12 +317,13 @@
   }
   function filter(wanted){
     const [type,act,n,seed,search,status]=filters.map(k=>$(k).value.trim());
-    const q=search.toLowerCase();
+    const q=search.toLowerCase(), previous=extended()?'pilot':'round3';
     filtered=rows.filter(r=>{
       if(r.set!==which || (type&&r.kind!==type) || (act&&r.action!==act) || (n&&+n!==r.n)
         || (seed&&+seed!==r.seed))return false;
       if(q && !(r.id+' '+r.prompt+' '+labels[r.action]).toLowerCase().includes(q))return false;
-      const a=stat(r), ok=passed(a), prev=passed(r.scores.round3);
+      if(status==='different')return passed(r.scores.extend)!==passed(r.scores.repeat);
+      const a=stat(r), ok=passed(a), prev=passed(r.scores[previous]);
       return !status || ({pass:ok,fail:!ok,gain:ok&&!prev,lost:!ok&&prev,
         feet:a.warning,edge:a.seam_ok===false,side:a.wrong_only||a.both_sides})[status];
     });
@@ -408,7 +519,25 @@
   });
   for(const [k,n] of Object.entries(labels))$('act').add(new Option(n,k));
   for(const k of [...new Set(rows.map(r=>r.seed))].sort((a,b)=>a-b))$('seed').add(new Option(k,k));
-  for(const k of filters)$(k).addEventListener(k==='search'?'input':'change',()=>filter());
+  if(models.includes('repeat')){
+    $('compareSelect').hidden=false;
+    for(const key of ['pilot','extend','repeat']){
+      $('target').add(new Option(names[key]+' 对 '+names[key==='pilot'?'round3':'pilot'],key));
+    }
+    $('status').add(new Option('A / B 分歧','different'));
+    $('target').onchange=()=>{
+      if($('status').value==='different'&&!extended())$('status').value='';
+      group=Number(extended());
+      filter();
+    };
+  }
+  for(const k of filters)$(k).addEventListener(k==='search'?'input':'change',()=>{
+    if(k==='status'&&$('status').value==='different'){
+      if(!extended())$('target').value='extend';
+      group=1;
+    }
+    filter();
+  });
   $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
   $('case').onchange=()=>choose(byId.get($('case').value));
   $('play').onclick=()=>status(!playing);

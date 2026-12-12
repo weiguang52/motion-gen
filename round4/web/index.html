@@ -26,6 +26,7 @@
     <a href="automatic_scores.csv" download class="export">逐题成绩　↓</a>
   </div>
   <div id="kpi"></div>
+  <aside id="takeaway" hidden></aside>
   <section id="view">
     <div class="heading">
       <h2>同步回放</h2>
@@ -33,10 +34,14 @@
         <button data-pick="primary_P01-express-211">P01 挥右手</button>
         <button data-pick="primary_P11-express-211">P11 挥右手</button>
         <button data-pick="swap_P01-express-211">6 秒对照</button>
+        <button id="seedcase" hidden>P09 耸肩</button>
       </div>
     </div>
     <div class="library">
-      <div id="sets" class="choices"></div>
+      <div class="setbar">
+        <div id="sets" class="choices"></div>
+        <label id="compareSelect" hidden>筛选依据 <select id="target" aria-label="比较对象"></select></label>
+      </div>
       <div class="filters">
         <label>类型<select id="kind"><option value="">全部类型</option><option value="express">地坐表达</option>
           <option value="hold">静止</option><option value="rise">起立</option><option value="no_prefix">无前缀</option></select></label>
@@ -44,7 +49,7 @@
         <label>时长<select id="length"><option value="">不限</option><option value="90">3 秒</option>
           <option value="180">6 秒</option></select></label>
         <label>种子<select id="seed"><option value="">不限</option></select></label>
-        <label>本轮 2k<select id="status"><option value="">全部结果</option><option value="pass">通过</option>
+        <label>结果<select id="status"><option value="">全部结果</option><option value="pass">通过</option>
           <option value="fail">未通过</option><option value="gain">新增通过</option>
           <option value="lost">从通过到失败</option><option value="feet">足高警报</option>
           <option value="edge">接缝失败</option><option value="side">侧别错误</option></select></label>
@@ -90,10 +95,12 @@
     <h2>同题成绩</h2>
     <p>自动运动学判据。每格为通过数或警报数，足高警报越少越好。无前缀与续写分开计算。</p>
     <div id="comparison" class="table"></div>
+    <div id="replication"></div>
     <div id="gates"></div>
     <h3>同起点的 3 秒和 6 秒</h3>
     <p>每项在每个时长各有 200 条。保留相同的文字、来源、起点与噪声种子，把原题和互换时长的结果配成一对。</p>
     <div id="duration" class="table"></div>
+    <div id="variance"></div>
     <h3>按表达查看</h3><p>每种表达 20 条原题。单击名称，在回放区检查具体案例。</p>
     <div id="actions" class="table"></div>
     <div id="gesturecheck"></div>
@@ -101,6 +108,7 @@
     <div id="smallerrors"></div>
     <div id="ablation"></div>
     <div id="timing"></div>
+    <div id="support"></div>
   </section>
   <section id="video"><h2>正侧视对比视频</h2>
     <p id="mp4intro"></p>
@@ -110,7 +118,7 @@
     <h2>如何读这份报告</h2>
     <div class="notes">
       <article><h3>什么算完成</h3><p>地坐表达要持续坐稳、在坐姿期间完成指定动作，并通过接缝检查。单侧指令还要求另一侧没有完成同种动作。起立必须先通过中间高度再站稳，静止要求相对输入末帧的漂移和速度都小。</p></article>
-      <article><h3>哪些结果可比较</h3><p>40 段真实历史，各 20 帧，配 5 个种子。原题中每个历史和种子都配有表达、静止和起立。显式留坐额外加入坐姿文字，单独报告。原版使用相同的干净历史输入，未经针对续写的训练。</p></article>
+      <article><h3>哪些结果可比较</h3><p>40 段真实历史，各 20 帧，配 5 个采样种子。原题中每个历史和种子都配有表达、静止和起立。显式留坐额外加入坐姿文字，单独报告。原版使用相同的干净历史输入，未经针对续写的训练。</p></article>
       <article><h3>如何计算变化</h3><p>以来源为单位配对重采样 10,000 次，种子 904，给出双侧 95% 区间。整体续写有 8 组，单侧题仅覆盖其中 4 组，无前缀按 16 种动作分组。区间不含训练随机性。不同训练种子分别列出。</p></article>
       <article><h3>足部与自然度</h3><p>最低足点低于 −10 cm 或高于 16 cm 的帧超过 10% 触发警报。两种方向分别核查。警报是关节代理指标，无法直接测出脚底接触力。画面按毫米量化，评分使用原始旋转正向运动学，无输出平滑或贴地。自然度需人工判断。</p></article>
     </div>
