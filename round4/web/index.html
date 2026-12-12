@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>T2M · 地坐续写对照</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="catalog.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <b><i></i> 动作生成研究</b>
+    <nav><a href="#view">同步回放</a><a href="#results">成绩</a><a href="#video">视频</a><a href="#method">口径</a></nav>
+    <span class="tiny">HY-MOTION-LITE　/　04</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><div class="eyebrow">MOTION-GEN　 /　 ISSUE 10　 /　 ROUND 4</div>
+      <h1>坐稳后，动作做对了吗？</h1>
+      <p id="lead">同一段真实地坐历史，比较表达、静止和起立。</p>
+    </div>
+    <a href="automatic_scores.csv" download class="export">逐题成绩　↓</a>
+  </div>
+  <div id="kpi"></div>
+  <section id="view">
+    <div class="heading">
+      <h2>同步回放</h2>
+      <div class="pair">
+        <button data-pick="primary_P01-express-211">P01 挥右手</button>
+        <button data-pick="primary_P11-express-211">P11 挥右手</button>
+        <button data-pick="swap_P01-express-211">6 秒对照</button>
+      </div>
+    </div>
+    <div class="library">
+      <div id="sets" class="choices"></div>
+      <div class="filters">
+        <label>类型<select id="kind"><option value="">全部类型</option><option value="express">地坐表达</option>
+          <option value="hold">静止</option><option value="rise">起立</option><option value="no_prefix">无前缀</option></select></label>
+        <label>动作<select id="act"><option value="">全部动作</option></select></label>
+        <label>时长<select id="length"><option value="">不限</option><option value="90">3 秒</option>
+          <option value="180">6 秒</option></select></label>
+        <label>种子<select id="seed"><option value="">不限</option></select></label>
+        <label>本轮 2k<select id="status"><option value="">全部结果</option><option value="pass">通过</option>
+          <option value="fail">未通过</option><option value="gain">新增通过</option>
+          <option value="lost">从通过到失败</option><option value="feet">足高警报</option>
+          <option value="edge">接缝失败</option><option value="side">侧别错误</option></select></label>
+        <label>编号或关键词<input id="search" type="search" placeholder="P11 / nod" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <button id="prev" aria-label="上一条">←</button><select id="case" aria-label="案例"></select>
+        <button id="next" aria-label="下一条">→</button><span id="position" class="tiny"></span>
+      </div>
+      <div id="message" role="status"></div>
+      <div id="body">
+        <div class="headline"><div><h3 id="label"></h3><p id="prompt" lang="en"></p></div>
+          <div class="links"><button id="swap"></button><button id="rewrite"></button><a id="movie" target="_blank" rel="noopener">看 MP4 ↗</a></div>
+        </div>
+        <div class="row context">
+          <div id="triplet" class="pair"></div>
+          <span class="legend"><i class="left"></i>左侧　<i class="right"></i>右侧　<i class="face"></i>头朝向</span>
+        </div>
+        <div id="models" class="choices"></div>
+        <div id="players"></div>
+        <div id="transport">
+          <div class="row meter"><span id="time"></span><div class="range"><input type="range" id="frame" min="0" max="109" step="1" value="0" aria-label="帧">
+            <i id="mark"></i></div><output id="idx"></output></div>
+          <div class="controls">
+            <div class="pair"><button id="back" title="上一帧">−1 帧</button><button class="primary" id="play">暂停</button>
+            <button id="ahead" title="下一帧">+1 帧</button><button id="cut">到接缝</button>
+            <select id="speed" aria-label="倍速"><option value=".25">0.25×</option><option value=".5">0.5×</option>
+              <option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+            <div class="pair"><button id="front">正视</button><button id="side">侧视</button><button id="angle">斜视</button>
+              <label class="inline"><input type="checkbox" id="follow" checked>跟随骨盆</label></div>
+          </div>
+        </div>
+        <p class="hint">拖动骨架可旋转视角。空格播放或暂停，左右键逐帧。足高取双踝和双足最低点。负时刻是输入历史，0 秒是第一帧生成结果。</p>
+        <details id="reviewer"><summary>人工评分与备注 <span id="saved"></span></summary>
+          <p class="hint">评分仅保存在当前浏览器。1 分最差，5 分最好。更换路径或设备前请导出。</p>
+          <div id="rating"></div><button id="save">保存本题</button>
+          <button id="download">导出已保存的 JSON ↓</button><span id="notice" role="status"></span>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="results">
+    <h2>同题成绩</h2>
+    <p>自动运动学判据。每格为通过数或警报数，足高警报越少越好。无前缀与续写分开计算。</p>
+    <div id="comparison" class="table"></div>
+    <div id="gates"></div>
+    <h3>同起点的 3 秒和 6 秒</h3>
+    <p>每项在每个时长各有 200 条。保留相同的文字、来源、起点与噪声种子，把原题和互换时长的结果配成一对。</p>
+    <div id="duration" class="table"></div>
+    <h3>按表达查看</h3><p>每种表达 20 条原题。单击名称，在回放区检查具体案例。</p>
+    <div id="actions" class="table"></div>
+    <div id="gesturecheck"></div>
+    <h3>足部与接缝</h3><div id="feet" class="table"></div>
+    <div id="smallerrors"></div>
+    <div id="ablation"></div>
+    <div id="timing"></div>
+  </section>
+  <section id="video"><h2>正侧视对比视频</h2>
+    <p id="mp4intro"></p>
+    <div id="clips"></div>
+  </section>
+  <section id="method">
+    <h2>如何读这份报告</h2>
+    <div class="notes">
+      <article><h3>什么算完成</h3><p>地坐表达要持续坐稳、在坐姿期间完成指定动作，并通过接缝检查。单侧指令还要求另一侧没有完成同种动作。起立必须先通过中间高度再站稳，静止要求相对输入末帧的漂移和速度都小。</p></article>
+      <article><h3>哪些结果可比较</h3><p>40 段真实历史，各 20 帧，配 5 个种子。原题中每个历史和种子都配有表达、静止和起立。显式留坐额外加入坐姿文字，单独报告。原版使用相同的干净历史输入，未经针对续写的训练。</p></article>
+      <article><h3>如何计算变化</h3><p>以来源为单位配对重采样 10,000 次，种子 904，给出双侧 95% 区间。整体续写有 8 组，单侧题仅覆盖其中 4 组，无前缀按 16 种动作分组。区间不含训练随机性。不同训练种子分别列出。</p></article>
+      <article><h3>足部与自然度</h3><p>最低足点低于 −10 cm 或高于 16 cm 的帧超过 10% 触发警报。两种方向分别核查。警报是关节代理指标，无法直接测出脚底接触力。画面按毫米量化，评分使用原始旋转正向运动学，无输出平滑或贴地。自然度需人工判断。</p></article>
+    </div>
+    <p><a href="summary.json" download>下载完整统计 JSON ↓</a></p>
+  </section>
+</main>
+<footer class="wrap">T2M　 /　 HY-Motion-Lite　 ·　仅限内部非商业研究　 ·　30 FPS</footer>
+</body>
+</html>
