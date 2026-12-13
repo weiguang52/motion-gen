@@ -9,6 +9,10 @@
 
 ## 离线研究入口
 
+[Round 11 地坐续写、肩部起势与匿名盲测](docs/round11.md) 使用原 R10 双种子权重，检查 20 帧历史如何过渡到新动作。表达阶段改用局部旋转路径连接双臂，缩短计算中的空白区，保留文本的位置和 16 步采样。分别报告起势峰值、完整横摆、单次指向、起立和两轮计时。研究候选未部署。
+
+研究服务器的 `outputs/round11_issue10_20261214/` 下，`Round11_Report.html` 汇总量化表，`Round11_Review.html` 可点选肩速曲线复查 95、91 和风险片段。独立盲评请直接打开 `Round11_Blind_Quick.html` 或 `Round11_Blind.html`，保存评分用页面上的 JSON 导出按钮。加载私有环境后，运行 `bash round11/replay.sh check` 检查锁和文件，`bash round11/replay.sh verify` 重新核分与解码。
+
 [Round 10 地坐挥手、单次指向和抬手突变](docs/round10.md) 从两组 R8 权重独立出发，用真实上肢素材、完整窗口和速度场流匹配替换折返代理。普通指向的稳定性有改善，短时左挥、斜上指、部分敬礼和常规多轮仍需复核。R10 暂不晋升，线上服务未修改。
 
 在研究服务器的 `outputs/round10_issue10_20261213/` 先打开 `Round10_Quick.html`，再用 `Round10_Review.html` 逐帧对照，`Round10_Report.html` 查看分项表，`Round10_Onset.html` 定位初段肩部速度突变。用 `bash round10/replay.sh check` 和 `bash round10/replay.sh verify` 复核已有实验。
