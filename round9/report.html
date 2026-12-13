@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T2M · Round 9 双种子报告</title>
+<style>
+:root{color-scheme:light;--ink:#112f38;--lead:#224750;--sub:#526d76;--green:#086555;--mint:#ddf3ed;--paper:#f6f7f3;--rule:#dce3e0;--warn:#a34724;--blue:#466f8a}
+*{box-sizing:border-box}html{scroll-padding-top:12px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.67 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #ffa064;outline-offset:3px}
+nav,.banner{background:var(--ink);color:white}.wrap{width:min(1230px,93%);margin:auto}nav .wrap{display:flex;align-items:center;gap:15px;min-height:60px;flex-wrap:wrap;border-bottom:1px solid #37535b}.wordmark{letter-spacing:2px;font-weight:750;font-size:13px}nav small{color:#c4d8db}nav a{color:#acedd6;margin-left:auto;font-weight:600;text-decoration:none;font-size:15px}
+.banner>.wrap{padding:36px 0 40px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.1vw,43px);font-weight:670;line-height:1.32;margin:9px 0 14px}h2{font-size:23px;line-height:1.4}h3{font-size:17px}.tagline{font:650 13px/1.8 Consolas,monospace;letter-spacing:2.3px;color:#99e5cd}.banner p{color:#d6e8eb;max-width:870px}.flag{background:#ffefdc;color:#813b15;border-radius:6px;padding:6px 11px;display:inline-block;font-size:14px;font-weight:650}.stamp{font-size:13px;color:#c2d7da;border-left:1px solid #49636b;padding-left:24px}.stamp p{margin-top:12px}.stamp a{color:#c4fbea}
+main{padding-bottom:36px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}.sheet{padding:22px 24px;border:1px solid var(--rule);background:white;border-radius:12px;margin-top:16px;min-width:0}.grid>.sheet{height:auto}.figure{padding:18px 22px}.muted,figcaption,small{color:var(--sub);font-size:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border-radius:12px;border:1px solid var(--rule);overflow:hidden;margin:20px 0 0}.summary>div{background:white;padding:17px 20px}.value{color:var(--green);font-size:31px;line-height:1.4;font-weight:670}.value em{font-style:normal;font-size:15px;color:#627e86;margin-left:8px}.summary b{font-size:14px;font-weight:600}.summary small{display:block;font-size:13px}
+.tracks{margin:10px 0 0}.track{display:grid;grid-template-columns:42px minmax(0,1fr) 48px;align-items:center;margin:5px 0;font-size:13px}.track i{height:12px;background:#eef3f0;border-radius:3px;position:relative}.track i:before{content:"";display:block;height:100%;border-radius:3px;background:var(--color);width:var(--fill)}.track b{text-align:right}.gap{margin-top:10px}.track.now{color:var(--green);font-weight:650}
+.tag{padding:3px 7px;border-radius:5px;background:var(--mint);color:var(--green);font-weight:640;font-size:13px}.section-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.explain{max-width:1020px;color:var(--sub);font-size:14px}.menu{display:flex;gap:10px 17px;flex-wrap:wrap;margin:20px 0 0;padding:14px 15px;border-block:1px solid var(--rule);font-size:14px}.menu a{text-decoration:none}.menu a:hover{text-decoration:underline}.anchors{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.anchors a{font-size:14px;background:#e9f5ef;color:var(--green);text-decoration:none;padding:7px 11px;border-radius:7px;border:1px solid #d8e9e1}.anchors a:hover{background:#d0ecde}.scroll{overflow-x:auto;margin:14px -3px 0;overscroll-behavior-x:contain}
+table{width:100%;font-size:14px;border-collapse:separate;border-spacing:0;line-height:1.5;text-align:right}td,th{padding:8px 14px;border-bottom:1px solid #e7ece9;white-space:nowrap}th{background:#f0f3f1;color:var(--sub);font-weight:600}th:first-child,td:first-child{text-align:left;position:sticky;left:0;z-index:1}td:first-child{background:white}
+table.six :is(td,th):nth-last-child(-n+2){background:#edf9f4;color:#096252;font-weight:600}
+table.six :is(td,th):nth-child(2n){border-left:1px solid #dfe7e3}tr:hover td{background-color:#f5f8f7}
+.heat table{font-size:13px;border-spacing:3px}.heat th,.heat td{border:0;text-align:center;padding:7px 5px;border-radius:4px;min-width:36px}.heat th:first-child,.heat td:first-child{min-width:66px;text-align:left}.heat td:first-child{background:white}
+.risk{border-left:4px solid #b15734;background:#fffdf8}.risk h3{color:var(--warn)}.memo p{margin:8px 0 4px}.memo p:last-child{margin-bottom:0}
+.note{color:var(--sub);font-size:14px;padding:14px 0 4px}footer{border-top:1px solid var(--rule);padding-top:20px;margin-top:25px;color:var(--sub);font-size:14px}code{color:#234d55;font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:960px){.summary{grid-template-columns:1fr 1fr}.banner>.wrap{grid-template-columns:1fr;gap:16px}.stamp{padding-left:0;border:0;display:flex;gap:13px;align-items:center;flex-wrap:wrap}.stamp p{margin:0}.stamp br{display:none}.sheet{padding:16px}.grid{gap:12px}}
+@media(max-width:690px){body{font-size:15px}nav .wrap{min-height:50px}nav small{display:none}.banner>.wrap{padding:22px 0 25px}.grid{display:block}.sheet{margin-top:12px;padding:15px}.summary>div{padding:12px}.summary b,.summary small{font-size:12px}.value{font-size:23px}.value em{font-size:12px;margin-left:4px}h2{font-size:20px}.menu{padding:12px 2px;gap:8px 12px}td,th{padding:7px 9px;font-size:13px}td:first-child,th:first-child{white-space:normal;min-width:110px;max-width:45vw}.tagline{letter-spacing:1px}.scroll{margin-top:10px}.stamp p{font-size:12px}.heat td:first-child{min-width:53px}.note{font-size:13px}}
+@media print{body{background:white;font-size:11px}.wrap{width:100%}.sheet{padding:11px 6px;margin:8px 0;break-inside:avoid}.banner,.banner p,.stamp,.tagline,nav,nav small{background:white;color:#112f38}.banner>.wrap{display:block;padding:10px 0}.banner .stamp{border:0;padding-left:0}.grid{display:block}.menu,nav a,.anchors{display:none}.scroll{overflow:visible}td,th{white-space:normal;font-size:9px;padding:4px}.heat td,.heat th{min-width:0!important;padding:2px}.summary{grid-template-columns:repeat(4,1fr)}.summary>div{padding:8px}h1{font-size:24px}.value{font-size:18px}h2{font-size:16px}.explain,.note{font-size:11px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body>
+<nav id="top"><div class="wrap"><span class="wordmark">MOTION LAB　 /　09</span><small>人体动作生成 · 研究验收</small><a href="Round9_Review.html">打开逐帧评审 ↗</a></div></nav>
+<header class="banner"><div class="wrap"><div><div class="tagline">T2M　/　ROUND 09　＋　双种子实测</div>
+<h1>短时手势和近身接触</h1><p>@@LEAD@@</p></div>
+<div class="stamp"><div class="flag">@@VERDICT@@</div><p>RTX 4090　单流　FP32<br>16 步　30 fps　20 帧历史</p><p><a href="https://github.com/weiguang52/motion-gen/issues/10#issuecomment-7668616771">任务 #10</a>　 /　<a href="https://github.com/weiguang52/motion-gen/pull/11">研究分支 #11</a></p></div></div></header>
+<main class="wrap">
+<div class="summary">@@SUMMARY@@</div>
+<div class="grid">@@BARS@@</div>
+<section id="review" class="sheet"><div class="row"><h2>先看这几组动作</h2><a href="Round9_Review.html">全部 @@FILMS@@ 条 →</a></div>
+<p class="explain">同一画面按列对比 R6、R8、R9，按行对比 A 和 B。点击类别直接定位，播放无需网络。@@ZOOM@@ 条附带表面特写。选片覆盖固定题、改善和失败案例，成绩按全量计算。</p>
+<div class="anchors">@@LINKS@@</div></section>
+<section id="findings" class="sheet risk memo"><h3>需要人工确认的差异</h3>@@CAUTIONS@@</section>
+<div class="menu">@@MENU@@</div>
+<section class="sheet heat" id="noise"><h2>相同历史，换 16 组噪声</h2>
+<p class="explain">每列代表一个噪声种子。8 个地坐历史分别请求 2.5 秒挥右手，再将返回的末 20 帧送回服务请求 2.5 秒起立。数值为整链通过数，满分 8。转身风险另列。</p>
+<div class="scroll">@@HEAT@@</div><p class="note">列号 01 至 16 对应 125021 起、步长 10 的挥手种子，起立种子在对应列的基础上加一。</p></section>
+@@TABLES@@
+<section class="sheet memo" id="how"><h2>怎样复核</h2>
+<p>每个版本 2,016 段续写，另做无前缀原始张量对照。R9 两组在隔离的 <code>f993bfa</code> 接口生成并导出 NPY，使用导出后的实际关节旋转和平移重建。保留 R6、R8 的既有同题响应并核验来源、哈希与历史，另起进程重测 R8 时延。A、B 训练种子分别为 20261213、20261214。</p>
+<p>默认评分将人体映射回统一骨长，保留关节局部旋转和世界骨盆。视频采用实际显示骨长。挥手需要抬起、达到横向幅度并出现相反方向的极值。仅抬手不算挥手。敬礼以手腕在右侧接近头部并维持足够帧为代理。合掌和拍手还要看表面间隙，无法从顶点距离推断受力或手指姿态。</p>
+<p>保留在历史中的穿地会延续到个别生成起始帧。自动条件不能替代观感、实物接触、机器人动力学验收。此轮仅供非商业研究，未改变生产服务或进入机器人逆解、仿真及放量训练。</p>
+<p class="note">复核入口为同目录的 <a href="evidence.md">明细表</a>、<a href="comparison.json">六组对照</a>、<a href="performance.json">配对时延</a> 和 <a href="review/manifest.json">视频索引</a>。方案摘要 SHA-256 为 <code>@@LOCK@@</code>。</p></section>
+<footer><div class="row"><span>Motion Lab　·　T2M　/　Round 9　·　@@DATE@@ 北京时间</span><a href="#top">回到顶部 ↑</a></div></footer>
+</main></body></html>
