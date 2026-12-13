@@ -42,6 +42,8 @@ def copy_buffers(dst, src):
 
 
 class Compiled:
+    separate_terminal = False
+
     def __init__(self, runtime, variant, case):
         check(not runtime.compiled and runtime.gpu_post and runtime.dtype == "fp32"
               and runtime.experiments.trim == "off" and runtime.experiments.precision == "strict"
@@ -111,13 +113,20 @@ class Compiled:
         self.model.input_encoder.offset.copy_(self.ad.prefix_support_encoder(ctx[0])
                                               + ctx[1] @ self.ad.missing)
 
+    def terminal_step(self, model, args, t):
+        self.step(model, args, t)
+
+    def eager(self, args):
+        for i, t in enumerate(self.grid[:-1]):
+            fn = self.terminal_step if i == 15 else self.step
+            fn(self.model, args, t.view(1))
+
     def bake(self, case):
         prefix, info, features, n, seed = case
         args, ctx = self.inputs(features, prefix, info, n, seed)
         ref = tuple(t.clone() for t in args)
         with self.ad.enabled(*ctx):
-            for t in self.grid[:-1]:
-                self.step(self.model, ref, t.view(1))
+            self.eager(ref)
         self.n_folded = fold(self.model, self.ad)
         self.model.input_encoder = Conditioned(self.model.input_encoder)
         self.merged = True
@@ -130,11 +139,18 @@ class Compiled:
         with torch.cuda.stream(stream):
             for _ in range(3):
                 self.step(self.compute, self.buffers, self.level)
+            if self.separate_terminal:
+                self.terminal_step(self.compute, self.buffers, self.level)
         torch.cuda.current_stream().wait_stream(stream)
         torch.cuda.synchronize()
         self.graph = torch.cuda.CUDAGraph()
         with torch.cuda.graph(self.graph, stream=stream):
             self.step(self.compute, self.buffers, self.level)
+        self.last = self.graph
+        if self.separate_terminal:
+            self.last = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(self.last, stream=stream):
+                self.terminal_step(self.compute, self.buffers, self.level)
         torch.cuda.synchronize()
         self.prep_s = time.perf_counter()-start
         self.run(args, ctx)
@@ -161,15 +177,14 @@ class Compiled:
         copy_buffers(self.buffers, args)
         for i in range(16):
             self.level.copy_(self.grid[i:i+1])
-            self.graph.replay()
+            (self.last if i == 15 else self.graph).replay()
         return self.buffers[0], 16
 
     def verify_request(self, args, ctx, n, seed):
         """Changed history, noise, text and duration must reach the captured graph."""
         eager = tuple(t.clone() for t in args)
         self.offset(ctx)
-        for t in self.grid[:-1]:
-            self.step(self.model, eager, t.view(1))
+        self.eager(eager)
         y, _ = self.run(args, ctx)
         diff = self.difference(y, eager[0], n)
         self.guard.append(dict(seed=seed, merged_vs_compiled=diff))

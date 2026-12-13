@@ -20,6 +20,9 @@ from .sample import parse
 
 
 class Prefix:
+    compiler = Compiled
+    planner = staticmethod(parse)
+
     def __init__(self, rt, variant, history_origin=False):
         self.rt = rt
         cases, past = datasets()
@@ -30,11 +33,11 @@ class Prefix:
             selected.append(row)
         for i, row in enumerate(selected):
             c = past[row["prefix_id"]]
-            info = parse(row["prompt"], c["joints"])
+            info = self.planner(row["prompt"], c["joints"])
             features = rt.pipeline.encode_text({"text": [info[2]]})
             n, seed = row["future_frames"], row["seed"]+i
             if i == 0:
-                self.engine = Compiled(rt, variant, (c["hy"], info, features, n, seed))
+                self.engine = self.compiler(rt, variant, (c["hy"], info, features, n, seed))
             else:
                 args, ctx = self.engine.inputs(features, c["hy"], info, n, seed)
                 self.engine.verify_request(args, ctx, n, seed)
@@ -53,12 +56,15 @@ class Prefix:
         prefix = np.frombuffer(base64.b64decode(req["history"], validate=True), "<f4").reshape(20, 201)
         plan = eng.prepare_text(prefix, req["text"])
         motion = plan[2]
-        hit = motion in rt.cache
+        # A stage change is a distinct command even for identical gesture words.
+        order = getattr(plan, "order", 0)
+        key = (order, motion) if order else motion
+        hit = key in rt.cache
         if hit:
-            hidden = rt.cache.pop(motion)
+            hidden = rt.cache.pop(key)
         else:
             hidden = rt.pipeline.encode_text({"text": [motion]})
-        rt.cache[motion] = hidden
+        rt.cache[key] = hidden
         if len(rt.cache) > rt.cache_capacity:
             rt.cache.popitem(last=False)
         torch.cuda.synchronize()
@@ -106,7 +112,7 @@ class Prefix:
         return chunk
 
 
-def main():
+def main(prefix_class=Prefix):
     folder = Path(os.environ["ORIG"])/"code/serve"
     sys.path.insert(0, str(folder))
     from hymotion_worker import Runtime, emit
@@ -119,7 +125,7 @@ def main():
         start = time.perf_counter()
         rt = Runtime()
         with torch.inference_mode():
-            runtime = Prefix(rt, variant, history_origin=len(sys.argv) == 3)
+            runtime = prefix_class(rt, variant, history_origin=len(sys.argv) == 3)
         eng = runtime.engine
         check(all(max(d["max_mm"] for k, d in v.items() if k != "seed") < 20.
                   for v in eng.guard), "unsafe graph parity drift")

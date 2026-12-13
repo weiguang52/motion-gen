@@ -64,9 +64,9 @@ def summary(rows):
 
 
 @torch.inference_mode()
-def run(mode):
+def run(mode, *, root=None):
     from hymotion.pipeline.body_model import WoodenMesh
-    folder = project()/"anchored"/mode
+    folder = (project() if root is None else root)/"anchored"/mode
     d = load_json(folder/"serialized.json")
     check(d["protocol"] == PROTOCOL and d["variant"] == mode and
           sha256(Path("scripts/gradio/static/assets/dump_wooden/j_template.bin")) == WOOD,

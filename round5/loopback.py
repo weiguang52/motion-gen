@@ -79,13 +79,14 @@ def cases():
     return rows, past
 
 
-def connection(role, folder, source, history_origin):
+def connection(role, folder, source, history_origin, *, entry=None, scratch=None):
     from serve.hymotion_backend import HYMotionBackend
     check(Path(sys.modules["serve.hymotion_backend"].__file__).parent == source/"serve",
           "f993bfa backend not selected")
     worker = HYMotionBackend.__new__(HYMotionBackend)
     worker.lock, worker._buffer, worker._line_limit = threading.Lock(), bytearray(), 65536
     worker.logfile = (folder/"worker.log").open("x")
+    scratch = project()/"tmp" if scratch is None else scratch
     env = os.environ.copy()
     env.update(HYMOTION_DEVICE="cuda:0", HYMOTION_DEFAULT_STEPS="16",
                HYMOTION_MESH_BATCH_FRAMES="120", HYMOTION_TEXT_CACHE="1",
@@ -97,10 +98,10 @@ def connection(role, folder, source, history_origin):
                HYMOTION_COMPILE_MODE="reduce-overhead", TORCHINDUCTOR_COMPILE_THREADS="2",
                HYMOTION_MODEL_DIR=os.environ["HYC"], PYTHONPATH=os.environ["HYROOT"],
                MOTION_CACHE="0", USE_HF_MODELS="0", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
-               TORCHINDUCTOR_CACHE_DIR=str(project()/"tmp"/("inductor_"+role)),
-               TRITON_CACHE_DIR=str(project()/"tmp"/"triton"))
+               TORCHINDUCTOR_CACHE_DIR=str(scratch/("inductor_"+role)),
+               TRITON_CACHE_DIR=str(scratch/"triton"))
     command = ([str(source/"serve/hymotion_worker.py")] if role == "base" else
-               [str(ROOT/"round5/entry.py"), "worker", role])
+               [str(entry or ROOT/"round5/entry.py"), "worker", role])
     if history_origin:
         check(role != "base", "no history present")
         command.append("--history-origin")
@@ -185,10 +186,10 @@ def request(session, url, row, past, role, hit, *, capture=False):
                 motion_hash=hashlib.sha256(d["motion"].tobytes()).hexdigest(), meta=m)
 
 
-def benchmark(role, out, rows, past, source, history_origin):
+def benchmark(role, out, rows, past, source, history_origin, *, entry=None, scratch=None, replay=None):
     import requests
     from round3.protocol import write
-    worker, info = connection(role, out, source, history_origin)
+    worker, info = connection(role, out, source, history_origin, entry=entry, scratch=scratch)
     try:
         write(out/"startup.json", info)
         print("WARMUP", role, info["startup_s"], flush=True)
@@ -216,7 +217,7 @@ def benchmark(role, out, rows, past, source, history_origin):
                         print(role, i, *(round(r["ms"], 2) for r in pair), flush=True)
             if history_origin:
                 from .recheck import verify_response
-                verify_response(session, url, request, role, past, out)
+                (replay or verify_response)(session, url, request, role, past, out)
             session.close()
             if role != "base" and not history_origin:
                 from .postcheck import audit
