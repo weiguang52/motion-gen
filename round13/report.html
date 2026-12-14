@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>站姿与闭环实测 · Round 13</title>
+<style>
+:root{--navy:#132f40;--teal:#006960;--rule:#dae5e6;--gray:#526775;--red:#a73432}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f6f7;color:var(--navy);font:15px/1.68 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}
+header{background:#123244;color:white}header>div,main,.nav{max-width:1250px;padding:0 25px;margin:auto}
+header>div{padding-top:34px;padding-bottom:30px}.eyebrow{font:650 13px/1.6 ui-monospace,monospace;letter-spacing:.5px;color:#a8e5db}
+h1{line-height:1.3;font-size:clamp(23px,3.5vw,36px);margin:10px 0 15px}
+header p{color:#d4e7ed;max-width:900px;line-height:1.9}
+.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}.links a{border-radius:7px;color:white;border:1px solid #7da0aa;padding:7px 15px}
+.links a:first-child{background:#a4e6d6;color:#102d36;font-weight:bold;border-color:transparent}
+nav{background:white;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:4}
+.nav{display:flex;gap:23px;align-items:center;overflow:auto}.nav a{flex:none;padding:12px 0;font-size:14px;color:#345161}
+.nav a:first-child{font-weight:700;color:var(--teal)}
+main{padding-bottom:50px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+article,section{border:1px solid var(--rule);border-radius:12px;background:white}
+article{padding:16px 18px}article strong{display:block;color:var(--teal);font-size:clamp(20px,2.4vw,30px);letter-spacing:-.4px;line-height:1.4;margin:6px 0}
+article small,footer{color:var(--gray);font-size:13px}
+section{margin:16px 0;padding:22px 25px;scroll-margin-top:60px;overflow-wrap:anywhere}
+h2{font-size:21px;font-weight:680;line-height:1.35;margin-bottom:8px}h3{font-size:16px;margin:20px 0 7px}
+section p{color:var(--gray);line-height:1.8;margin-bottom:10px}section p:last-child{margin-bottom:0}
+.wide{overflow:auto;border-radius:6px;border:1px solid var(--rule);margin-bottom:12px}
+table{font-size:14px;border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}
+th,td{padding:9px 13px;border-bottom:1px solid #e8eeee}th{background:#edf3f5;color:#3f5867;font-size:13px;font-weight:600}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:#f7fafb}
+td:first-child{font-weight:600}tr.now td:first-child{background:#e8f6f2;color:#00645d}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7fbfb}
+code{font-size:.91em;word-break:break-all}footer{margin:23px 0}.lead{background:#edf8f4;color:#194d48;padding:14px 16px;border-radius:8px;margin-top:14px}
+details{padding:6px 0}summary{color:var(--teal);cursor:pointer;font-weight:600}
+.anchor{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.anchor a{border:1px solid var(--rule);padding:4px 10px;border-radius:6px}
+.plots{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 10px}
+.plots>div{background:#f7fafb;border:1px solid var(--rule);border-radius:6px;padding:11px 14px}
+.plots h3{margin:0 0 8px;font-size:15px}
+.bar{display:grid;grid-template-columns:50px 1fr 66px;gap:10px;align-items:center;font-size:13px;padding:2px 0;color:var(--gray)}
+.bar b{text-align:right;font-weight:550}.bar span:nth-child(2){background:#e9eff1;border-radius:2px}
+.bar i{display:block;background:#91a6b2;height:10px;border-radius:2px}.newer{color:var(--teal)}.newer i{background:#007b70}
+@media(max-width:650px){.plots{grid-template-columns:1fr}.plots>div{padding:9px}}
+@media (max-width:760px){header>div,main,.nav{padding-left:12px;padding-right:12px}.cards{grid-template-columns:repeat(2,1fr);gap:6px}article{padding:12px 10px}article small{font-size:11px}section{padding:14px 11px}th,td{padding:7px 9px}h2{font-size:18px}.nav{gap:16px}body{font-size:14px}.links a{padding:6px 10px}}
+</style></head>
+<body><header><div>
+<div class="eyebrow">MOTION-GEN　 /　 ISSUE 10　 /　 ROUND 13　 ·　 0 步训练</div>
+<h1>站姿回正与站 → 地坐 → 表达 → 起立</h1>
+<p>%%LEAD%%</p>
+<div class="links"><a href="Round13_Quick.html">先看 9 组 · 6.1 MiB ↗</a><a href="Round13_Review.html">重点逐帧对照 ↗</a><a href="Round13_Review.html#C14_0_1_3">回看第 9 帧肩峰 ↗</a><a href="videos/W1_01_0_0.mp4">同一个人，四种坐下指令</a><a href="cases.csv">11,136 行明细</a><a href="Round13_Notes.md">打开 Markdown</a></div>
+</div></header>
+<nav><div class="nav">%%NAV%%</div></nav>
+<main><div class="cards">%%CARDS%%</div>%%CONTENT%%
+<section id="files"><h2>从真实站姿前缀进入全部片段</h2>
+<p>重点页覆盖 22 个动作、8 种连续任务和 4 个下降说法，另收录全部常见地坐未通过、三轮判定变化和指标极值。全量分卷每卷 68 组，按来源完整保留成功与失败。逐帧对照已内嵌轨迹，MP4 保存在同级 videos 目录。</p><div class="anchor">%%FILES%%</div>
+<p>建议先看 <a href="Round13_Review.html#U14_00_1">单轮回正</a>、<a href="Round13_Review.html#M14_3">多轮漂移</a> 和 <a href="Round13_Review.html#C01_1_1_0">摇头未过</a>，再检查 <a href="Round13_Review.html#M05_0">B 组三轮变化</a>。不同方向的挥手、指向和头部动作可按中文、英文或编号定位。画面中的左右以人物自身为准。</p>
+</section><footer>非商业研究 · 研究分支 codex/issue10-round1 · 正式请求清单 SHA-256 <code>%%DIGEST%%</code></footer></main></body></html>

@@ -9,6 +9,10 @@
 
 ## 离线研究入口
 
+[Round 13 站姿回正与转场支撑](docs/round13.md) 在 R11 的 200 槽 CUDA Graph 上增加支撑状态与转场方向判断、重力参考回正和转场接触控制。两组各 256 条站坐动起链均通过结构及硬指标，其中有动作判据的 128 条分别通过 121、120 条。摇头、指向和起始浅穿地仍需看片。训练 0 步，未接入线上服务。
+
+研究服务器的 `outputs/round13_verified_20261214/` 下，打开 `Round13_Quick.html` 速览 9 组，打开 `Round13_Report.html` 查看量化表和逐段 CSV，打开 `Round13_Review.html` 逐帧比较 R11 与 R13。建议先看 `U14_00_1`、`M14_3` 和 `C14_0_1_3`。加载私有环境后，在研究检出目录执行 `bash round13/replay.sh check` 校验来源和单测，或在研究卡空闲时执行 `bash round13/replay.sh verify` 复算评分、网格、消融并解码全部视频。
+
 [Round 12 站姿续写与站坐动起闭环](docs/round12.md) 在 16 条真实站姿末尾分别接续 3 秒和 6 秒动作。R11 的两份权重在 64 条常见站姿三轮链上分别完成 62、58 条。完整下降仅各 74/256，叠加接触、肩速等检查后，常见动作闭环均为 0/128。保留 R6 对照和 R11 的 b18、200 槽 CUDA Graph。本轮训练 0 步，未更改线上服务。
 
 研究服务器的 `outputs/round12_issue10_20261214/` 下，打开 `Round12_Review.html` 可以逐帧检查四路同题视频，`Round12_Routing.html` 固定同一句话对照两种意图路由，`Round12_Report.html` 查看完整量化表、按来源分卷与逐段记录。页面离线可用。加载该目录的私有环境后执行 `bash round12/replay.sh check` 校验清单，或在隔离研究卡空闲时执行 `bash round12/replay.sh verify` 重算评分、复查网格并解码全部视频。
