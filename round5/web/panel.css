@@ -1,0 +1,30 @@
+#picks{flex-wrap:wrap}
+#results h3{margin-top:26px}
+#timing .table,#tables .table{scrollbar-color:#8eacae #f4f7f7}
+#takeaway a{display:inline-block}
+#scoreTitle,#label,.notes h3{line-height:1.42}
+#clips button{text-align:left;overflow-wrap:anywhere}
+#players .card .reason{font-size:12px}
+#comparison tbody tr:nth-child(-n+2){font-weight:600}
+#actions td small,.cell small{color:#536875;display:block;font-weight:400}
+#results p{max-width:90ch;line-height:1.7}
+#results a{display:inline-block;margin-top:8px}
+#label{font-size:17px}
+#triplet{flex-wrap:wrap}
+#target{max-width:100%}
+#transport{padding-top:6px}
+@media(max-width:860px){
+  .setbar{flex-wrap:wrap}
+  .nav,.title{flex-wrap:wrap}
+  #view .heading{align-items:start;flex-direction:column}
+  #view .headline{display:block}
+  #view .links{margin-top:8px;flex-wrap:wrap}
+  #compareSelect{width:100%}
+  td:first-child,th:first-child{white-space:normal;min-width:112px;max-width:140px;overflow-wrap:anywhere}
+}
+#delivery{scroll-margin-top:36px}
+#delivery h3{margin:24px 0 8px}
+#delivery p{max-width:90ch;line-height:1.7}
+#delivery .table{margin:12px 0 20px}
+#delivery a{display:inline-block;margin:5px 0}
+#takeaway{flex-wrap:wrap;gap:8px 16px}

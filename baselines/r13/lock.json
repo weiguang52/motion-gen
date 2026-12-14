@@ -1,0 +1,104 @@
+{
+  "version": "issue10-r13-r14-20261214",
+  "decision": "https://github.com/weiguang52/motion-gen/issues/10#issuecomment-7693690794",
+  "status": "research-frozen",
+  "default": "A",
+  "profile": {
+    "model": "HY-Motion-1.0-Lite",
+    "dtype": "fp32",
+    "solver": "euler",
+    "steps": 16,
+    "slots": 200,
+    "cfg": 5,
+    "fps": 30,
+    "prefix_frames": 20,
+    "adapter": "c720",
+    "selection": "b18"
+  },
+  "variants": {
+    "A": {
+      "seed": 20261213,
+      "adapter": "11bd737997626d4d3ec85ab1664a19e3f4f68a87f193b39332810efe65a72e77",
+      "r6": "eb947e88ebf8b0468d3a6b7213ccacfa229639d0c60cdf73288453c64590a2b8",
+      "stress": 121,
+      "legacy": 1979
+    },
+    "B": {
+      "seed": 20261214,
+      "adapter": "d5c267004cc75ce5e7cfc260a16cb02e71fad13134e5050e36e90fe5561eb9a4",
+      "r6": "78758a36283c8c28fe369fafbc1b06f688f7c85f629ab9a5c4a5b8beddda2a4e",
+      "stress": 120,
+      "legacy": 1950
+    }
+  },
+  "commits": {
+    "archive": "f993bfa32dbf453e10275c10c3e024748cb0f335",
+    "r13": "4388b2b26b7193a84b2a9dbe29c48be1282a2473",
+    "r14": "506716acbfa0c106b20a9a50664ebfeb67bc5311"
+  },
+  "trees": {
+    "r13": "cf17630827fb30ea5dd2235de271ff7803fab2b4",
+    "r14": "63adaa45b9dcd9b66a91be77f45858293ef72ea0"
+  },
+  "lite": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+  "bundle": "issue10_r13_baseline_20261214",
+  "manifests": {
+    "weights": {
+      "count": 21,
+      "sha256": "92befa88d0060579ebda8d185ef983735543713c19e3e8bd295d347f45e110a3"
+    },
+    "runtime": {
+      "count": 148,
+      "sha256": "c8836729913203ecdabc272f7b70cc19bcfeb525fe55aa5f1bfbdafa3521f26c"
+    },
+    "text": {
+      "count": 20,
+      "sha256": "f4926f00cd7cb648e35ca70130467080578983fa7fa9bbea081cc1a20d154294"
+    }
+  },
+  "archives": {
+    "research.tar.gz": "1d340af489ddc5bfeee98cb766efa73201c49d34e384ca606c9f5ec74694921f",
+    "serve.tar.gz": "62427f1cf2a251d0a4a678dced36d03ad20979be720ac6e9435dda6681b3f4b9"
+  },
+  "releases": {
+    "r8": {
+      "name": "round8_issue10_20261213",
+      "count": 256,
+      "sha256": "feffd18ce77936a304e6d48d66bacbdfb28c15204e75f6fee938c42875d1838e"
+    },
+    "r9": {
+      "name": "round9_issue10_20261213",
+      "count": 570,
+      "sha256": "e6d3b1f56025876ecfab1c039150d4bc9df5df78f3141c1761415e63d2456730"
+    },
+    "r10": {
+      "name": "round10_issue10_20261213",
+      "count": 920,
+      "sha256": "a72f6f3b0a8e1aaac8631627951e7f1aa2d7044ec350c3369cd0c8a38cbd9923"
+    },
+    "r11": {
+      "name": "round11_issue10_20261214",
+      "count": 5404,
+      "sha256": "849eb42c4ccb3cace35ae02eca7bad60da16ee280b5a2f6c9cb8c2fa44d10a2e"
+    },
+    "r12": {
+      "name": "round12_issue10_20261214",
+      "count": 16127,
+      "sha256": "9495a54081f77892cdbfbc4d2d6a0a23056f72385e5831696897fc0224f80699"
+    },
+    "r13": {
+      "name": "round13_replay_support_20261214",
+      "count": 14260,
+      "sha256": "ea0c5681fb7882c799af3575f9972223727f3efea0c202ae9d6c80beb009b8fd"
+    },
+    "r14": {
+      "name": "round14_natural_20261214",
+      "count": 242,
+      "sha256": "8dfd88d7b3381462448ff9ec59f89e2270141f4576981e9b32fdbdca872ed232"
+    }
+  },
+  "r13_fast": "833cd511f757f6b06ada6725c78279f762c16bcb96103b79b8626b7204bb7eff",
+  "r14_plan": "48d1cf8cf450370d086972d9d27c5e8f7837b378d6fd81ff7db8d607dc32cb05",
+  "r14_page": "be02071bf3db037ac66844122cc7761d79dde388e61afc2ad3a9c7f16d43b895",
+  "r14_csv": "21eb51eb0a5023847a71e7e5c2f6d46b0f32e8c0d4e4e15f481547bf0e7e091e"
+}

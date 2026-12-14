@@ -7,6 +7,62 @@
 - `ddpm` 采样
 - `bert_clip` 文本条件
 
+## 离线研究入口
+
+**[冻结的 T2M 研究基线](docs/issue10_baseline.md)** 采用 R13，随附 R14 人工验收证据。首选 A（训练种子 `20261213`），保留 B（`20261214`）与 R6 对照。线上 MDM 仍使用原配置。下一阶段启动前暂停训练与推理算法调整。
+
+在研究机的独立检出目录运行 `python3 -IB baselines/r13/verify.py`，只读核对代码、权重、运行依赖和既有证据。仅有 Git 仓库时用 `--scope code`。完整锁定值见 [lock.json](baselines/r13/lock.json)。下方历轮复算命令供查阅历史流程，冻结检查请使用上述入口。
+
+[Round 14 自然站姿开局](docs/round14.md) 固定 4 组双臂下垂、双脚贴地的 20 帧前缀，用原有 R13 两套权重各跑 32 条序列。两组各有 16/16 条闭环通过动作判据，加入落座及表达末段髋部近地要求后各为 14/16。请复看短时挥手、点头与髋部支撑。训练 0 步，未更改推理与线上服务。
+
+在研究服务器打开 `outputs/round14_natural_20261214/Round14_Natural_Demo.html`，可离线同步播放正侧视、按阶段定位、逐帧对照。逐段数据见同目录的 `round14_cases.csv`。加载独立研究环境后用 `bash round14/replay.sh verify` 复核已有结果。
+
+[Round 13 站姿回正与转场支撑](docs/round13.md) 保留 R11 的 200 槽 CUDA Graph，分开判断当前支撑与转场方向，依据重力和双足位置逐步回正，并限制转场时的穿地与持续离地。两组各 256 条站立、坐地、表达、起立闭环均通过结构及硬指标。有动作判据的 128 条分别通过 121、120 条。若另外要求落座与表达末段髋部都接近地面，两组均为 91/128。摇头、指向和支撑自然度仍需看片。训练 0 步，未接入线上服务。
+
+在研究服务器的 `outputs/round13_replay_support_20261214/fast/` 中，打开 `Round13_Quick.html` 速览 9 组，`Round13_Report.html` 查看量化表，`Round13_Review.html` 逐帧比较 R11 与 R13。建议先看 `U14_00_1` 的站姿、`M14_3` 的多轮续写、`C03_0_1_1` 的地坐指向和 `C14_0_1_3` 的起立。逐段记录见上级目录 `cases.csv`。按文档加载私有环境后执行 `bash round13/replay.sh check` 校验来源和单测，或在研究卡空闲时执行 `bash round13/replay.sh verify` 复算评分、网格、消融并解码全部视频。快速版用 `"$V2P" -B -m round13.fast_view --verify` 复查分块前后数据。
+
+[Round 12 站姿续写与站坐动起闭环](docs/round12.md) 在 16 条真实站姿末尾分别接续 3 秒和 6 秒动作。R11 的两份权重在 64 条常见站姿三轮链上分别完成 62、58 条。完整下降仅各 74/256，叠加接触、肩速等检查后，常见动作闭环均为 0/128。保留 R6 对照和 R11 的 b18、200 槽 CUDA Graph。本轮训练 0 步，未更改线上服务。
+
+研究服务器的 `outputs/round12_issue10_20261214/` 下，打开 `Round12_Review.html` 可以逐帧检查四路同题视频，`Round12_Routing.html` 固定同一句话对照两种意图路由，`Round12_Report.html` 查看完整量化表、按来源分卷与逐段记录。页面离线可用。加载该目录的私有环境后执行 `bash round12/replay.sh check` 校验清单，或在隔离研究卡空闲时执行 `bash round12/replay.sh verify` 重算评分、复查网格并解码全部视频。
+
+[Round 11 地坐续写、肩部起势与匿名盲测](docs/round11.md) 使用原 R10 双种子权重，检查 20 帧历史如何过渡到新动作。表达阶段改用局部旋转路径连接双臂，缩短计算中的空白区，保留文本的位置和 16 步采样。分别报告起势峰值、完整横摆、单次指向、起立和两轮计时。研究候选未部署。
+
+研究服务器的 `outputs/round11_issue10_20261214/` 下，`Round11_Report.html` 汇总量化表，`Round11_Review.html` 可点选肩速曲线复查 95、91 和风险片段。独立盲评请直接打开 `Round11_Blind_Quick.html` 或 `Round11_Blind.html`，保存评分用页面上的 JSON 导出按钮。加载私有环境后，运行 `bash round11/replay.sh check` 检查锁和文件，`bash round11/replay.sh verify` 重新核分与解码。
+
+[Round 10 地坐挥手、单次指向和抬手突变](docs/round10.md) 从两组 R8 权重独立出发，用真实上肢素材、完整窗口和速度场流匹配替换折返代理。普通指向的稳定性有改善，短时左挥、斜上指、部分敬礼和常规多轮仍需复核。R10 暂不晋升，线上服务未修改。
+
+在研究服务器的 `outputs/round10_issue10_20261213/` 先打开 `Round10_Quick.html`，再用 `Round10_Review.html` 逐帧对照，`Round10_Report.html` 查看分项表，`Round10_Onset.html` 定位初段肩部速度突变。用 `bash round10/replay.sh check` 和 `bash round10/replay.sh verify` 复核已有实验。
+
+[Round 9 短动作、地坐续写与手部接触](docs/round9.md) 记录两组各 1,280 步的受控训练和同题复测。额外单侧动作均通过 236/256，2.5 秒先挥后起通过 115、107/128，拍手和敬礼全段未检出目标网格相交。换时长的指向降至 31、28/40。经负责人看片，R9 未晋升。保留 R6 对照，未切换线上服务。
+
+在研究服务器的 `outputs/round9_issue10_20261213/` 打开 `Round9_Report.html` 查看 12 张实测表和噪声对照，或直接打开 `Round9_Review.html` 逐帧查看 87 段同步对照。建议先看 09、10、12 的短挥手，23、24、27、28 的指向，29、35 的掌间距离，50–52 的敬礼与 87 的擦汗。复核入口为 `bash round9/replay.sh check` 和 `bash round9/replay.sh verify`。
+
+[Round 8 地坐表达、起立航向及手部网格复核](docs/round8.md) 记录两个种子各 2,420 步的入选增量、原采样和短动作校准的同题对照。校准版地坐表达通过 198、197/200，摇头均为 20/20，多轮起立转向超过 90° 降至 0/48。换措辞和噪声后，单侧表达仍落后 R6。拍手和敬礼还有手部网格交叉。保留原研究基线，未切换线上服务。
+
+服务器目录 `outputs/round8_issue10_20261213/` 下，`Round8_Offline.html` 是自带 60 段视频的校准版，`Original_Offline.html` 是同权重原采样。也可分别打开 `review/index.html` 和 `original_review/index.html`。建议先比较 15–18 的先挥后起和 19–22 的先起后挥，再用 07、09、11、45、46 的交叉帧按钮查看手部。手部细节见 `Hands_Offline.html`，可在相同帧下比较 R7 和 R8 的双手、手与头、掌指与地面。复核已有实验用 `bash round8/replay.sh verify`，训练入口、服务器依赖和数据边界见文档。
+
+[Round 7 去固定周期引导、地坐表达与多轮续写](docs/round7.md) 记录两组 3,600 步训练、同题对照和 53 段离线评审视频。原时长拍手开合中位降至约 11 cm，足底深穿降至零，新增表达通过 155/192 和 156/192。原时长与互换时长表达仍有回退，拍手节奏、摇头和起立转向待改进。仅供研究，未更改线上服务。
+
+服务器的 `outputs/round7_issue10_20261213/` 下可直接打开 `review/index.html` 或自带视频的 `Round7_Offline.html`。建议先看 01 拍手、13 喝水、21 和 25 顺序互换、39 足底、44 摇头。
+
+[Round 6 地面起立、手部接触与地坐续写](docs/round6.md) 记录上一轮两组 4k 精修、运行命令和 51 段视频索引。两组的起立腕心深穿和人体原始角速度超标均降至 0/200，地坐表达保持 181/200。手掌修正和动作相位是两项独立对照。机器人逆解后仍有 430/600 条超过关节速度限制，仅供离线研究，未更改线上服务。
+
+Round 6 评审入口为 `outputs/round6_issue10_20261213/review/index.html`。先核对起立时手撑卸载、足底和挥手顺序，再看数字汇总。
+
+[Round 5 Lite 单流续写与隔离测速](docs/round5.md) 记录父模型的训练方法。运行 `round5/entry.py train --mode load` 前，先按文档配置环境并建立受限数据清单。训练时用冻结 Lite 提供头手速度监督，续写时每个 Euler 步只跑一次 CFG 合批前向。2k 和 4k 各保存一次。4k 在原始运动上通过 181/200 条地坐表达，关掉周期引导后为 108/200。否定句和动作顺序仍不可靠。
+
+评审页在服务器 `outputs/round5_issue10_20261213/review/index.html`。`round5.loopback --history-origin` 只用于离线测试，按已知历史对齐高度。导出通过接缝检查仍可能发生网格穿地，请同时查看「导出的 NPY 能否直接续写」与 `extra/index.html` 补测。未修改线上接口。
+
+[Round 4 Lite 单线续写和评审说明](docs/round4.md) 记录上一轮离线配方、真实与派生数据范围、复现命令和扩训结论。使用 `round4/entry.py` 进行无更新检查、训练和冻结评测，`round4.review` 与 `round4.videos` 用于生成私有对照页与视频。无前缀调用原版，地坐时把下肢支撑和头手表达分开控制。两次 10k 复测都通过了预定条件，地坐表达较同轮 2k 仅多通过 0 条和 1 条，起立足高有所改善。右挥手与展开双臂仍各为 0/20。本轮没有更新在线模型。
+
+[10k 同题结果与限制](docs/round4.md#10k-双种子复测)包含原版、上轮 2k、本轮 2k 和两次 10k 的逐项对照。服务器内的评审入口为 `outputs/round4_issue10_20261212/review/index.html`，私有数据及视频不随源码发布。
+
+[Round 1 复现、评测和训练门禁](docs/round1.md) 包含 canonical30 与 HY 201D、272 v2 的转换，四文件参考契约、600 题固定配对，以及两个主干冻结的 200 步自检。所有实验从独立进程运行，不改变下方推理服务。
+
+[Round 3 地坐续写双路复赛](docs/round3.md) 记录了视频管线 #1 的增补包、配对训练与验收结果。`round3/entry.py` 提供离线检查、训练、采样和统计入口，依赖受限的本地数据与权重。线上服务不会自动加载研究适配器。
+
+**272 v2 时间输入更正**　加噪使用原始离散索引，调用 S_B 主干时传入归一化时间。旧版 `03ff839` 的 272 适配器不应复用。详见[时间契约与复核](docs/round1.md#ddpm-time)。
+
 ## 快速上手
 
 ### 1. 准备环境
@@ -120,12 +176,12 @@ python infer.py \
 
 ## 示例资源
 
-- 单句文本示例：[assets/example_text_prompts.txt](/home/wyc/motion-gen/assets/example_text_prompts.txt)
-- 多段动态文本示例：[assets/example_dynamic_text_prompts.txt](/home/wyc/motion-gen/assets/example_dynamic_text_prompts.txt)
-- DiT 示例动图：[assets/dit_example.gif](/home/wyc/motion-gen/assets/dit_example.gif)
-- DiT 跳跃开合示例：[assets/dit_jumping_jacks.gif](/home/wyc/motion-gen/assets/dit_jumping_jacks.gif)
-- DiT 多阶段示例：[assets/dit_multistage_example.gif](/home/wyc/motion-gen/assets/dit_multistage_example.gif)
-- AR-DiT 示例动图：[assets/ar_dit_example.gif](/home/wyc/motion-gen/assets/ar_dit_example.gif)
+- [单句推理](#单句推理)中给出了完整的英文提示词和命令。
+- 多段动态文本可按下文示例逐行保存到 `assets/example_dynamic_text_prompts.txt`。
+- DiT 示例动图：[assets/dit_example.gif](assets/dit_example.gif)
+- DiT 跳跃开合示例：[assets/dit_jumping_jacks.gif](assets/dit_jumping_jacks.gif)
+- DiT 多阶段示例：[assets/dit_multistage_example.gif](assets/dit_multistage_example.gif)
+- AR-DiT 示例动图：[assets/ar_dit_example.gif](assets/ar_dit_example.gif)
 
 ### DiT
 
@@ -176,7 +232,7 @@ python infer.py \
 - 总时长自动按 `行数 * pred_len / 20` 计算
 - 对于带 `context_len/pred_len` 的 `ar_dit` checkpoint，会自动启用自回归模式，通常不需要再显式传入 `--autoregressive`
 
-示例 [assets/example_dynamic_text_prompts.txt](/home/wyc/motion-gen/assets/example_dynamic_text_prompts.txt)：
+使用多段示例前，将以下内容以 UTF-8 保存到 `assets/example_dynamic_text_prompts.txt`。
 
 ```txt
 a person stands in place
@@ -311,7 +367,7 @@ curl -N -X POST http://127.0.0.1:8000/generate_stream \
 
 ## 流式客户端
 
-自带一个最小客户端脚本 [serve/test_stream_client.py](/home/wyc/motion-gen/serve/test_stream_client.py)：
+自带一个最小客户端脚本 [serve/test_stream_client.py](serve/test_stream_client.py)：
 
 - 边收流式结果，边保存每段 `segment_XXX.npy`
 - 基于 `hml_vec` 做 stateful decode，保证段间连续
@@ -351,7 +407,7 @@ python3 serve/test_stream_client.py \
 
 ## 性能测试
 
-仓库自带一个最小基准脚本 [serve/benchmark_server.py](/home/wyc/motion-gen/serve/benchmark_server.py)，可以连续请求服务端并统计平均值、P50、P95。
+仓库自带一个最小基准脚本 [serve/benchmark_server.py](serve/benchmark_server.py)，可以连续请求服务端并统计平均值、P50、P95。
 
 默认同时测试：
 

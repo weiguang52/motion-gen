@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "motion_reference_v1 manifest",
+  "description": "Structural checks only. Use round1.contract for numeric arrays, frame alignment, transforms and digest verification.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "motion_reference_v1"
+    },
+    "fps": {
+      "const": 30
+    },
+    "frames": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "coordinates": {
+      "const": "right-handed Y-up; metres, radians, seconds; column vectors"
+    },
+    "robot_coordinates": {
+      "const": "right-handed Z-up; metres, radians, seconds; active wxyz"
+    },
+    "rig_sha256": {
+      "const": "98e65c74ad9b998783132f00880d1025a8d64b158e040e6ef13a557e5098bc42"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "robot_available": {
+      "type": "boolean"
+    },
+    "license_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "train",
+        "val",
+        "test",
+        "diagnostic",
+        "generated"
+      ]
+    },
+    "source_provenance": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "support_codes": {
+      "const": [
+        "standing",
+        "floor_seated",
+        "kneeling",
+        "descending",
+        "rising",
+        "other"
+      ]
+    },
+    "contact_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "object",
+      "properties": {
+        "human_motion.npz": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contacts.npz": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "robot_ref.npz": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "human_motion.npz",
+        "contacts.npz",
+        "robot_ref.npz"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "fps",
+    "frames",
+    "coordinates",
+    "robot_coordinates",
+    "rig_sha256",
+    "reviewer",
+    "robot_available",
+    "license_scope",
+    "split",
+    "source_provenance",
+    "support_codes",
+    "contact_method",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "split": {
+        "const": "generated"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "source_provenance": {
+        "type": "object",
+        "properties": {
+          "model_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "statistics_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "sampler": {
+            "type": "object",
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "model_sha256",
+          "statistics_sha256",
+          "prompt",
+          "seed",
+          "sampler"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "source_provenance": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "hashes": {
+            "type": "object",
+            "properties": {
+              "source_pose": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "canonical30": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "source_pose",
+              "canonical30"
+            ],
+            "additionalProperties": false
+          },
+          "source_fps": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "frame_index": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "source_times": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "canonical_from_source": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "source_from_canonical": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "sample_id",
+          "source",
+          "hashes",
+          "source_fps",
+          "frame_index",
+          "source_times",
+          "canonical_from_source",
+          "source_from_canonical"
+        ],
+        "additionalProperties": true
+      }
+    }
+  }
+}
