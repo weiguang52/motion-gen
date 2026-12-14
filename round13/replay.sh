@@ -36,7 +36,8 @@ ratings() {
         media tracks "$role" "$@"
         backend surface "$role" http "$@"
         cpu floor "$role" "$@"
-        cpu repeat "$role" "$@"
+        # --replay already writes the fixed-history scores. Always compare here.
+        cpu repeat "$role" --verify
         backend surface "$role" restart "$@"
         backend floor_mesh "$role" "$@"
         backend components "$role" --batch 2 "$@"

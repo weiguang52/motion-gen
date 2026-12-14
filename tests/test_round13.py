@@ -13,7 +13,7 @@ from round13.attitude import values, centre
 from round13.balance import swing, stand
 from round13.body import Body
 from round13.route import parse, keep_direction, STAND, FLOOR, STAY, ASCEND, DESCEND, FREE
-from round13.transfer import entry, pace, residual, smooth_transfer
+from round13.transfer import entry, pace, residual, smooth_transfer, supported_gap
 
 
 def joints(hip):
@@ -185,6 +185,39 @@ class BoundaryTests(unittest.TestCase):
         self.assertTrue(torch.isfinite(z).all())
         self.assertTrue((z[...,1]>=h-1.e-6).all())
         self.assertAlmostEqual(float(z[0,-1,1]),.95,places=5)
+
+    def test_supported_gap_reserves_clearance_and_limits_change(self):
+        y = torch.full((5,90,1), .046)
+        y[1] = -.02
+        y[2] = .004
+        y[3] = 0.
+        y[3,34] = .08
+        y[4,40:45] = -.013
+        y[4,64:] = .13
+        t = torch.arange(90)[None]
+        shift = supported_gap(y, t)
+        self.assertEqual(shift.shape, y.shape)
+        self.assertTrue(torch.equal(shift[1:4], torch.zeros_like(shift[1:4])))
+        self.assertTrue(torch.equal(shift[:,0], torch.zeros_like(shift[:,0])))
+        self.assertTrue(bool(((shift>=0.) & (shift<=(y-.005).clamp(0.,.065))).all()))
+        self.assertLessEqual(float(shift.diff(dim=1).abs().max()),.010001)
+        self.assertAlmostEqual(float(shift[0,40]),.041,places=5)
+        self.assertAlmostEqual(float(shift[4,-1]),.065,places=5)
+
+    def test_uncommanded_motion_and_penetration_lift_are_unchanged(self):
+        b = body()
+        x = torch.zeros((3,60,3))
+        x[...,1] = .93
+        x[2,:,1] = .82
+        q = unit(3)
+        args = (x,q,b,x[:,:1],q[:,:1],torch.arange(60)[None],torch.tensor([True,False,False]))
+        old = residual(*args)
+        new = residual(*args,grounded=torch.tensor([True,False,True]))
+        self.assertTrue(torch.equal(new[1:],old[1:]))
+        self.assertTrue(torch.equal(new[:,:1],old[:,:1]))
+        self.assertTrue(torch.equal(new[...,[0,2]],old[...,[0,2]]))
+        self.assertAlmostEqual(float(new[0,-1,1]),.895,places=5)
+        self.assertGreater(float(new[2,-1,1]),.82)
 
     def test_bounded_shoulder_and_no_impact_on_slow_arms(self):
         q = unit(2)

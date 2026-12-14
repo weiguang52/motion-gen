@@ -43,6 +43,47 @@ def clearance(curves, rows):
     return groups
 
 
+def gap_span(track):
+    """Longest unsupported interval and its zero-based start in a generated segment."""
+    check(track.ndim==2 and track.shape[1]==4 and len(track)>0 and np.isfinite(track).all(),
+          "invalid surface record")
+    edges = np.diff(np.r_[0,(track[:,0]>.03).astype(int),0])
+    starts = np.flatnonzero(edges==1)
+    lengths = np.flatnonzero(edges==-1)-starts
+    if not len(starts):
+        return 0,0
+    k = int(lengths.argmax())
+    return int(lengths[k]),int(starts[k])
+
+
+def air_gaps(curves, rows):
+    """A separate diagnostic for floating and contact sensitivity. No scoring overrides."""
+    out = {}
+    levels = (2,3,4,5)
+    seat = []
+    known = {}
+    for phase in ("down","seated","up"):
+        group = [(cid,r,curves[cid]) for cid,r in rows["rows"].items() if r["phase"]==phase]
+        check(len(group)==256 and all(len(a)==r["n"] for _,r,a in group), "incomplete contact study")
+        spans = []
+        for cid,r,a in group:
+            spans.append(gap_span(a)[0])
+            if phase=="seated":
+                before = curves[r["chain"]+"-1"]
+                near = [(np.abs(a[-15:,3])<=cm/100.).sum()>=12 for cm in levels]
+                landed = [(np.abs(before[-15:,3])<=cm/100.).sum()>=12 for cm in levels]
+                seat.append((r["n"], near))
+                test = rows["chains"][r["chain"]]["clean"]
+                if test is not None:
+                    known[cid]=[bool(x and y and test) for x,y in zip(near,landed)]
+        out[phase] = [sum(n>=i for n in spans) for i in (1,6,12,30)]+[max(spans)]
+    check(len(known)==128 and sum(n==90 for n,_ in seat)==128, "unbalanced seat diagnostics")
+    out["thresholds"] = [[cm, *[sum(int(a[j]) for n,a in seat if n==t) for t in (90,180)],
+                          sum(int(a[j]) for _,a in seat),sum(int(a[j]) for a in known.values())]
+                         for j,cm in enumerate(levels)]
+    return out
+
+
 def shoulder_curve(clip):
     """Internal shoulder angular speed by landing frame. Entry 0 is the seam."""
     x = np.concatenate([clip["past"][-1:], clip["native"]])
@@ -142,6 +183,16 @@ def tables(d, z):
            for a in [z["mild"][k][phase]]),
           "三个起点均统计之后任一帧低于 −1 cm 的片段，子集互相包含。主表的 −5 cm 深穿检查仍覆盖每一个返回帧。"
           "髋区取末 15 帧最低点的中位数，再取片段间 P95。短暂离地和轻微穿地都需要看片。")
+    table("整个身体离地的连续时长","组别 阶段 至少1帧 至少6帧 至少12帧 至少30帧 最长帧数",
+          ([LABELS[k],STAGES[phase],*z["gaps"][k][phase]]
+           for k in COMPARE for phase in ("down","seated","up")),
+          "各阶段 256 条。逐帧取全身网格最低点，连续高于地面 3 cm 计一次区间。"
+          "按各段最长区间分档，12 帧为 0.4 秒。正向离地独立于负向穿地。")
+    table("髋部接近地面的敏感性","组别 容差cm 表达3秒/128 表达6秒/128 表达总计/256 常见闭环另含两次近地/128",
+          ([LABELS[k],*v] for k in ROLES for v in z["gaps"][k]["thresholds"]),
+          "表达末 15 帧中至少 12 帧髋部最低点在给定容差内。最后一列额外要求落座末段也满足这一条件，"
+          "并保留常见任务语义和所有硬指标。不同表达时长对应不同的动作和历史分布，不据此推断因果。"
+          "附加观察不修改主验收。")
     table("全量及历史干净子集","组别 范围 样本 有效下降 足深穿 掌指深穿 任一深穿",
           ([LABELS[k],label,len(vals),sum(x["task"] for x in vals),sum(x["warning"]["feet"] for x in vals),
             sum(x["warning"]["hands"] for x in vals),
@@ -160,7 +211,7 @@ def tables(d, z):
           "两次完整请求的逐元素比较独立于离线终点重算。重算要与真实网格同时满足高度误差和深穿分类检查。")
     modes = (("pace","自适应时间分配"),("contact","学习式接触修正"),("window","手掌窗口"),
              ("support","支撑面调整"),("settle","落座时足部就位"),("sole","足底约束"),
-             ("palm","掌指约束"),("surface","全表面剩余修正"))
+             ("palm","掌指约束"),("surface","全表面剩余修正"),("gap","持续离地修正"))
     def component(title, options):
         def cell(tag, sub, key, subfield=None):
             values = [z["ablation"][k]["effects"][tag][sub][key] for k in ROLES]
@@ -173,7 +224,7 @@ def tables(d, z):
     component("单独关闭一项", [("full","完整")]+[("no_"+k,"去掉"+label) for k,label in modes])
     component("同一时间分配下逐层开启", [("through_bandwidth","保留基础平滑与边界")]+
               [("through_"+k,"再加"+label) for k,label in modes[1:-2]]+
-              [("no_surface","再加掌指约束"),("full","再加全表面修正")])
+              [("no_gap","再加全表面修正"),("full","再加持续离地修正")])
     block("arm","接缝和肩速","局部肩旋转用相邻帧的测地角乘以 30。R11 的 18 帧旋转连接扩展至下降和起立。"
           "快速变化区再用连续符号的四元数邻域均值抑制孤立跳变，慢速手臂保留。"
           "起势取生成前 24 帧内的 23 次增量，边界单独计入全程。")
@@ -349,13 +400,15 @@ def run(verify):
           "changed inputs")
     z = dict(ledger=full, stability=stability["roles"], balance={}, probe={}, repeat={}, ablation={},
              ground={}, ground_mesh={}, bypass={})
-    z["mild"], z["spot"] = {}, {}
+    z["mild"], z["spot"], z["gaps"] = {}, {}, {}
     for k in COMPARE:
         base = p if k in ROLES else prior()
         f = base/("mesh_"+k+".npz")
         inputs["curves:"+k] = sha256(f)
         check(load_json(f.with_suffix(".json"))["sha"] == inputs["curves:"+k], "changed height traces")
-        z["mild"][k] = clearance(read_npz(f), full[k]["rows"])
+        curves = read_npz(f)
+        z["mild"][k] = clearance(curves, full[k]["rows"])
+        z["gaps"][k] = air_gaps(curves, full[k])
         folder = base/"http"/k
         cid = "C14_0_1_3-3"
         row = load_json(folder/"responses.json")["rows"][cid]

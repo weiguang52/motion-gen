@@ -6,7 +6,7 @@ import numpy as np
 
 from round13.attitude import LABELS
 from round13.components import ARMS, LEVELS, summary
-from round13.report import clearance, shoulder_curve
+from round13.report import clearance, shoulder_curve, air_gaps, gap_span
 from round13.stability import displacement
 
 
@@ -54,6 +54,30 @@ class Inspection(unittest.TestCase):
         with self.assertRaises(ValueError):
             clearance(c,r)
 
+    def test_gap_streak_and_joint_gate(self):
+        curves, rows, chains = {}, {}, {}
+        for i in range(256):
+            k = str(i)
+            n = 90 if i%2 else 180
+            chains[k] = dict(clean=(i!=0) if i<128 else None)
+            for j,stage in enumerate(("down","seated","up"),1):
+                cid = f"{k}-{j}"
+                curves[cid] = np.zeros((n,4))
+                rows[cid] = dict(chain=k,n=n,phase=stage)
+        curves["0-2"][:12,0]=.031
+        curves["1-2"][-30:,0]=.05
+        curves["2-2"][::2,0]=.1
+        curves["3-2"][:,0]=.03
+        curves["4-2"][-4:,3]=.035
+        curves["5-1"][-4:,3]=.035
+        self.assertEqual(gap_span(curves["1-2"]), (30,60))
+        self.assertEqual(gap_span(curves["3-2"]), (0,0))
+        report = air_gaps(curves,dict(rows=rows,chains=chains))
+        self.assertEqual(report["seated"],[3,2,2,1,30])
+        self.assertEqual(report["up"],[0,0,0,0,0])
+        self.assertEqual(report["thresholds"][1],[3,128,127,255,125])
+        self.assertEqual(report["thresholds"][2],[4,128,128,256,127])
+
     def test_matched_ladder(self):
         self.assertEqual(ARMS["full"],())
         for term in ("pace",*LEVELS):
@@ -61,7 +85,7 @@ class Inspection(unittest.TestCase):
         self.assertEqual(ARMS["through_bandwidth"], LEVELS)
         for i in range(1,len(LEVELS)-1):
             self.assertEqual(ARMS["through_"+LEVELS[i-1]], LEVELS[i:])
-        self.assertEqual(len(set(ARMS.values())), 15)
+        self.assertEqual(len(set(ARMS.values())), 17)
 
     def test_legacy_depth_is_paired_and_includes_first_frame(self):
         from round13.floor_mesh import compare

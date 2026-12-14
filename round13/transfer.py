@@ -72,7 +72,27 @@ def support(pos, q, body, t):
     return relocate(pos, delta*(.69+.31*ease(t[..., None]/5.)))
 
 
-def residual(pos, q, body, prev, prev_q, t, transfer):
+def supported_gap(y, t):
+    """Only close a sustained air gap when the motion requires contact.
+
+    y is the lowest surface over the entire body before the penetration
+    response. Protect that response, the observed seam and brief
+    clearance. Never pull any vertex below its ground margin.
+    """
+    space = (y-.005).clamp(0., .065)
+    nearby = context_mean(space, 5, 2.)
+    vote = context_mean(ease((y-.006)/.012), 5, 2.)
+    # An isolated lift or transient reach should not change the root path.
+    active = ease((vote-.35)/.55)*ease(t[..., None]/6.)
+    proposal = torch.minimum(space, nearby)*active
+    # Largest 1 cm/frame Lipschitz minorant of the proposed shift. Radius 7 spans
+    # its 6.5 cm bound and the response can only decrease.
+    band = torch.nn.functional.pad(proposal.transpose(1, 2), (7,7), mode="replicate")
+    ramp = .01*torch.arange(-7, 8, device=y.device, dtype=y.dtype).abs()
+    return (band.unfold(-1, 15, 1)+ramp).amin(-1).transpose(1, 2)
+
+
+def residual(pos, q, body, prev, prev_q, t, transfer, *, grounded=None, surface=True):
     """Smallest residual after the articulated solves, shared by both transfer directions."""
     y = body.low(body.world(q)).amin(-1, keepdim=True)+pos[..., 1:2]
     h = body.low(body.world(prev_q)).amin(-1, keepdim=True)+prev[..., 1:2]
@@ -94,6 +114,12 @@ def residual(pos, q, body, prev, prev_q, t, transfer):
     recovery = context_mean((-.012-y).clamp_min(0.), 4, 1.65)
     recovery = torch.maximum(recovery, (-.022-y).clamp_min(0.))
     extra = torch.where(transfer[:, None, None], amount, recovery)
+    if not surface:
+        extra = torch.zeros_like(extra)
+    if grounded is not None:
+        # Use the original clearance. This cannot cancel a lift from
+        # negative height, lower just one foot, or touch unknown motions.
+        extra = extra-torch.where(grounded[:, None, None], supported_gap(y, t), 0.)
     return relocate(pos, extra)
 
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import runpy
 import sys
 
-COMMANDS = ("worker", "single", "surface", "components", "baseline", "floor_mesh")
+COMMANDS = ("worker", "single", "surface", "components", "floor_mesh")
 
 
 def main():

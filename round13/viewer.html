@@ -74,7 +74,7 @@ th,td{padding:8px 9px;text-align:left;border-top:1px solid #e6edef}th{font-weigh
 <div class="tabs" id="tabs"></div>
 <div class="form"><input id="search" type="search" placeholder="动作、英文或编号" aria-label="搜索动作"><select id="filter" aria-label="筛选条件">
 <option value="">全部样本</option><option value="seen">常见指令</option><option value="ood">未微调动作</option><option value="3">首段 3 秒</option><option value="6">首段 6 秒</option>
-<option value="newfail">R13 指令未过</option><option value="tilt">站姿侧倾偏大</option><option value="seam">接缝未过</option><option value="shoulder">肩速超限</option><option value="depth">足掌深穿</option><option value="turn">转向超过 90°</option><option value="rated">有人工记录</option></select></div></div>
+<option value="newfail">R13 指令未过</option><option value="tilt">站姿侧倾偏大</option><option value="seam">接缝未过</option><option value="shoulder">肩速超限</option><option value="depth">足掌深穿</option><option value="r13_air">R13 持续离地</option><option value="turn">转向超过 90°</option><option value="rated">有人工记录</option></select></div></div>
 <div id="list"></div><div class="asidefoot"><div class="count"><button id="prev">上一条</button><span class="quiet" id="page"></span><button id="next">下一条</button></div></div></aside>
 <section class="content">
 <div id="notice" hidden></div><div class="head"><div><h2 id="title">正在载入逐帧轨迹…</h2><span id="code"></span> <span id="source" class="quiet"></span></div>
@@ -93,7 +93,7 @@ th,td{padding:8px 9px;text-align:left;border-top:1px solid #e6edef}th{font-weigh
 <h2>站姿偏斜 · 各段中位数</h2>
 <small>角度采用随人体转向的坐标。肩差为左肩减右肩，横移取重心估计相对双脚中心的侧向分量，向左为正。画面虚线和投影角用于对齐视线。筛选中的侧倾偏大指任一版躯干侧倾中位数绝对值超过 5°，仅用于定位。</small>
 <div class="wide"><table class="stat"><thead><tr><th>画面</th><th>段</th><th>躯干侧倾 °</th><th>躯干前倾 °</th><th>骨盆侧倾 °</th><th>骨盆前倾 °</th><th>肩差 cm</th><th>横移 cm</th></tr></thead><tbody id="bias"></tbody></table></div></div>
-<h2>语义、接缝和接触</h2><div class="wide"><table class="stat"><thead><tr><th>画面</th><th>阶段</th><th>指令与姿态</th><th>接缝</th><th>肩峰 °/s</th><th>足低 cm</th><th>手低 cm</th><th>转向 °</th><th>末段坐骨区 cm</th></tr></thead><tbody id="stats"></tbody></table></div>
+<h2>语义、接缝和接触</h2><div class="wide"><table class="stat"><thead><tr><th>画面</th><th>阶段</th><th>指令与姿态</th><th>接缝</th><th>肩峰 °/s</th><th>足低 cm</th><th>手低 cm</th><th>转向 °</th><th>末段髋区 cm</th><th>近地帧 / 15</th><th>连续离地帧</th></tr></thead><tbody id="stats"></tbody></table></div>
 <p class="help">点击数值跳到对应帧。转向列显示该段相对输入末帧的最大偏转。全链另用同一个历史原点核查。数值四舍五入，风险按原始精度判定。</p>
 </div>
 <div class="panel mark"><div class="count"><h2>逐格复核记录</h2><button id="export">导出本页记录</button></div>
@@ -102,7 +102,7 @@ th,td{padding:8px 9px;text-align:left;border-top:1px solid #e6edef}th{font-weigh
 <div class="panel"><details><summary>读图与判定规则</summary>
 <p>每组共用 20 帧站立历史。第 21 帧是生成起点（0 秒）。后续段只使用前一段真实返回的尾 20 帧。两种视角的摄像机、地平面与比例在片内固定，姿态标记由当前帧计算。</p>
 <p>左列 R11 是修正前的对照，右列 R13 是新方案。上排 A、下排 B 分别对应训练种子 20261213、20261214。四说法组只比较同一份 R13 权重。T1 至 T4 只换第一句，后续指令和随机种子固定。动作成功取决于入口、目标姿态、动作判据与接缝。未微调动作只展示姿态与物理量，表达需要人工复核。</p>
-<p>红色提示局部肩速超过 1,000°/s，足底或掌指低于 −5 cm，或相对初始朝向偏转超过 90°。骨架为运动可视化，轮廓是手脚顶点的近似投影。表中深度来自原始全精度网格。坐骨区是髋根周围 20 cm 内的网格近似，显示末 15 帧最低点的中位高度，未测量真实压力。动作命中和物理风险分开报告。</p>
+<p>红色提示局部肩速超过 1,000°/s，足底或掌指低于 −5 cm，或相对初始朝向偏转超过 90°。骨架为运动可视化，轮廓是手脚顶点的近似投影。表中深度来自原始全精度网格。髋区为髋根周围 20 cm 内的网格，显示末 15 帧最低点的中位高度及距地 3 cm 以内的帧数，未测量真实压力。连续离地取全身最低点高于地面 3 cm 的最长连续帧数，点击数值跳到该段起点。连续 12 帧以上提示复查。动作命中和物理风险分开报告。</p>
 <p>页面已内嵌全部本卷轨迹，可直接离线逐帧观看。MP4 和其他分卷需保持原目录结构。研究评估专用。</p></details></div>
 <div class="panel" id="library"><h2>按站姿来源查看全部 1,088 组</h2><p class="quiet">每卷 44 组单轮、8 组多轮、16 组闭环，另在重点页提供 8 组四种说法对照。 R6 历史对照和接触组件实验见量化报告。</p><div id="links"></div>
 <p id="summary" class="quiet"></p></div>
@@ -238,12 +238,16 @@ function detail(){
       cell(v.foot.toFixed(1),v.feet,v.fidx);cell(v.hand.toFixed(1),v.hands,v.hidx);
       cell(v.yaw.toFixed(1),v.turn,v.yidx);
       if(row.parts[k].stage==='下降'||row.parts[k].stage==='坐姿表达'){
-        cell(v.seat.toFixed(1),false,row.parts[k].n-8)
-      }else{tr.append(elem('td','—'))}
+        cell(v.seat.toFixed(1),false,row.parts[k].n-8);
+        cell(String(v.near),v.near<12,row.parts[k].n-15)
+      }else{tr.append(elem('td','—'),elem('td','—'))}
+      if(v.air)cell(String(v.air),v.air>=12,v.air_at);
+      else tr.append(elem('td','0'))
       $('stats').append(tr);
       function rank(name,flag,score,at){
        if(flag&&(!jumps[name]||jumps[name].score<score))jumps[name]={score,frame:t+at,which:panel.label}
       }
+      rank('连续离地',v.air>=12,v.air,v.air_at);
       rank('接缝',!v.seam,1,0);rank('肩速峰值',v.arm,v.peak,v.frame);rank('足底最深',v.feet,-v.foot,v.fidx);
       rank('掌指最深',v.hands,-v.hand,v.hidx);rank('转向',v.turn,v.yaw,v.yidx)
     }
@@ -333,7 +337,7 @@ function start(){
  $('seek').oninput=()=>seek(Number($('seek').value));$('play').onclick=play;$('reset').onclick=()=>seek(0);
  $('rate').onchange=()=>{if(playId){stop();play()}};
  $('export').onclick=()=>{
-  const payload={version:'round13-v1',plan:data.plan,volume:data.volume,records:Object.values(records)};
+  const payload={version:'round13-support-v2',plan:data.plan,volume:data.volume,records:Object.values(records)};
   const link=elem('a'), url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
   link.href=url;link.download='R13_'+data.volume+'_'+Date.now()+'.json';document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),3000)
@@ -341,7 +345,7 @@ function start(){
  for(const [key,name] of Object.entries(data.files)){
    const a=elem('a',key===data.volume?key+' · 本卷':key,key===data.volume?'here':'');a.href=name;$('links').append(a)
  }
- $('summary').textContent=data.context+' 本卷数据来自同一份冻结清单，指纹 '+data.plan.slice(0,16)+'。';
+ $('summary').textContent=data.context+' 当前为持续离地修正版。冻结清单指纹 '+data.plan.slice(0,16)+'。';
  window.addEventListener('keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if(e.key===' '&&e.target.tagName==='BUTTON')return;

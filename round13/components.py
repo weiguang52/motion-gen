@@ -27,7 +27,7 @@ from .paths import root, prior, code, ROLES, record
 
 # The same time parameter, SO(3) boundary and heading are present in
 # the component ladder. A second block removes one term at a time.
-LEVELS = ("contact", "window", "support", "settle", "sole", "palm", "surface")
+LEVELS = ("contact", "window", "support", "settle", "sole", "palm", "surface", "gap")
 ARMS = {"full": (), **{"no_"+k:(k,) for k in ("pace", *LEVELS)},
         **{"through_"+(LEVELS[i-1] if i else "bandwidth"):LEVELS[i:]
            for i in range(len(LEVELS)-1)}}

@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from round1.codec import check, sha256
+from round1.codec import check, sha256, read_npz
+from .report import gap_span
 from round3.protocol import load_json
 from .tracks import ORDER, source
 from .movies import families, read, shorts, parse, bounds
@@ -55,11 +56,11 @@ def focus(roles):
                     (r["phase"]=="seated" and r["task"] is False)):
                 changed.append(r["chain"])
     return list(dict.fromkeys(["U14_00_1", "M14_3", "C14_0_1_3", "C02_1_0_0", "C10_0_0_2",
-                               "M02_6", "C09_0_1_0", "U12_21_1", shorts()[0], *singles[:2], multi[0], cycles[0], *shorts()[1:],
+                               "M02_6", "C09_0_1_0", "C14_0_1_1", "C07_1_0_1", "C03_0_1_1", "U12_21_1", shorts()[0], *singles[:2], multi[0], cycles[0], *shorts()[1:],
                                *singles[2:], *multi[1:], *cycles[1:], *peaks, *changed]))
 
 
-def payload(key, roles, histories, balances):
+def payload(key, roles, histories, balances, gaps):
     raw, rows, names, hashes = read(key)
     n = raw.shape[1]
     p, lows, _, heading, speed, _, _ = parse(raw)
@@ -99,6 +100,9 @@ def payload(key, roles, histories, balances):
                 risks.add("newfail")
             v["seat"] = round(case["contact"]["seat_end_m"]*100., 2)
             v["near"] = case["contact"]["near"]
+            v["air"], v["air_at"] = gaps[role][row["case_id"]]
+            if role in ROLES and v["air"]>=12:
+                risks.add("r13_air")
             stats.append(v)
         if roles[role]["chains"][family]["direction"]:
             risks.add("turn")
@@ -138,8 +142,16 @@ def run(verify=False):
           evidence["method"]==code("ledger"), "ledger drift")
     roles = load_json(root()/"ledger.json")
     rows = load_json(prior()/"histories.json")["rows"]
-    balances = {}
+    balances, gaps, meshes = {}, {}, {}
     for role in ORDER:
+        src = root() if role in ROLES else prior()
+        path = src/("mesh_"+role+".npz")
+        proof = path.with_suffix(".json")
+        curves = read_npz(path)
+        meshes[role] = sha256(path)
+        check(load_json(proof)["sha"]==meshes[role] and
+              sha256(proof) in roles[role]["identity"], "unbound clearance measurements")
+        gaps[role] = {k:gap_span(curves[k]) for k in roles[role]["rows"]}
         b = load_json(root()/f"balance_{role}.json")
         check(b["source"] == sha256(source(role).parent.parent/"http"/role/"responses.json")
               and b["code"] == code("attitude", "stance"), "wrong balance source")
@@ -155,7 +167,7 @@ def run(verify=False):
     seen = set()
     book = {}
     for volume, keys in shelves.items():
-        playlist = [payload(key,roles,histories,balances) for key in keys]
+        playlist = [payload(key,roles,histories,balances,gaps) for key in keys]
         seen.update(keys)
         target = root()/files[volume]
         output = render(volume,files,playlist,plan["sha256"])
@@ -168,7 +180,7 @@ def run(verify=False):
         print("VOLUME", volume, len(keys), len(output), flush=True)
     check(seen == set(families())|set(shorts()) and len(book)==17, "uncatalogued motion")
     record(root()/"volumes.json", dict(pages=book, template=sha256(TEMPLATE), method=code("package"),
-           data=sha256(root()/"summary.json")), verify)
+           data=sha256(root()/"summary.json"), meshes=meshes), verify)
     print("CATALOG_OK", len(seen), flush=True)
 
 

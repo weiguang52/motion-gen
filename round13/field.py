@@ -10,7 +10,7 @@ from round8.boundary import alignment
 from round11.release import Boundary
 from .balance import stand
 from .body import Body
-from .route import DESCEND, ASCEND, STAND, keep_direction
+from .route import DESCEND, ASCEND, STAND, FLOOR, STAY, keep_direction
 from .transfer import gather, pace, support, residual, smooth_transfer, settle, entry
 
 
@@ -33,7 +33,7 @@ class Endpoint:
     def __getattr__(self, key):
         return getattr(self.base, key)
 
-    def project(self, y, prev, n, standing, down, up, heading, kind, omit=()):
+    def project(self, y, prev, n, standing, down, up, heading, kind, omit=(), *, seated=None):
         """The optional tuple of disabled constraints is used by offline audit only."""
         plane = self.head.plane
         rest, body = plane.rest, self.body
@@ -72,8 +72,13 @@ class Endpoint:
         if "palm" not in omit:
             out = self.fingers.project(out, prev, n, kind, plane)
         pos = entry(out[..., :3]+rest[0], base, t)
-        if "surface" not in omit:
-            pos = residual(pos, rot(out), body, base, prev_q, t, transfer)
+        # A transfer has support at both ends. Seated expressions require
+        # an identified floor support. Free motions and jumps are excluded.
+        grounded = transfer if seated is None else transfer | (seated & (kind==EXPRESS))
+        if "surface" not in omit or "gap" not in omit:
+            pos = residual(pos, rot(out), body, base, prev_q, t, transfer,
+                           grounded=grounded if "gap" not in omit else None,
+                           surface="surface" not in omit)
         # All channels after 135 are pelvis-relative.
         revised = torch.cat((pos-rest[0], out[..., 3:]), -1)
         out = use(transfer | ((kind==EXPRESS) & ~standing), revised, out)
@@ -81,7 +86,7 @@ class Endpoint:
 
     def terminal(self, x, v, aux, mu, std, keep):
         ref, _, _, release, express, quiet, _, _, conf, standing, n, heading, targets = aux
-        down, up = targets.unbind(-1)
+        down, up, seated = targets.unbind(-1)
         t = torch.arange(180, device=x.device)[None]
         scale = torch.where(keep, std, 0.)
         raw = x[:, :180]+v[:, :180]/16.
@@ -90,7 +95,7 @@ class Endpoint:
         y = alignment(y, prev, n, conf, mu)
         kind = torch.where(quiet[:, 0], QUIET, (express[:, 0] | standing).long()*EXPRESS)
         kind = torch.where(release[:, 0] | down | up, CHANGE, kind)
-        out = self.project(y, prev, n, standing, down, up, heading, kind)
+        out = self.project(y, prev, n, standing, down, up, heading, kind, seated=seated)
         if self.trace is not None:
             self.trace.copy_(torch.cat((prev, y, out), 1))
         enabled = (t<n[:, None]) & (kind[:, None]!=GENERIC)
@@ -106,14 +111,15 @@ class Controller(Boundary):
 
     def conditions(self, clean, valid, plans, sentence, strength=1.):
         aux, ctx = self.field.conditions(clean, valid, plans, sentence, strength)
-        targets = torch.tensor([[p.direction==DESCEND, p.direction==ASCEND] for p in plans],
+        targets = torch.tensor([[p.direction==DESCEND, p.direction==ASCEND,
+                                 p.state==FLOOR and p.direction==STAY] for p in plans],
                                device=clean.device, dtype=torch.bool)
         redundant = torch.tensor([p.redundant and p.state==STAND and p.kind==QUIET for p in plans],
                                  device=clean.device, dtype=torch.bool)
         carry = torch.tensor([keep_direction(p) for p in plans], device=clean.device, dtype=torch.bool)
         blend = aux[1]
         # A redundant stand-up uses the current support, with a quiet torso.
-        active = aux[4][:, :1] | aux[9][:, None] | targets.any(-1, keepdim=True)
+        active = aux[4][:, :1] | aux[9][:, None] | targets[:, :2].any(-1, keepdim=True)
         select = active[..., None] & self.mask
         arm = torch.where(select, 0., blend[..., 75:135])
         free = torch.cat((blend[..., :75], arm, blend[..., 135:]), -1)
