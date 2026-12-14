@@ -9,6 +9,10 @@
 
 ## 离线研究入口
 
+[Round 12 站姿续写与站坐动起闭环](docs/round12.md) 在 16 条真实站姿末尾分别接续 3 秒和 6 秒动作。R11 的两份权重在 64 条常见站姿三轮链上分别完成 62、58 条。完整下降仅各 74/256，叠加接触、肩速等检查后，常见动作闭环均为 0/128。保留 R6 对照和 R11 的 b18、200 槽 CUDA Graph。本轮训练 0 步，未更改线上服务。
+
+研究服务器的 `outputs/round12_issue10_20261214/` 下，打开 `Round12_Review.html` 可以逐帧检查四路同题视频，`Round12_Routing.html` 固定同一句话对照两种意图路由，`Round12_Report.html` 查看完整量化表、按来源分卷与逐段记录。页面离线可用。加载该目录的私有环境后执行 `bash round12/replay.sh check` 校验清单，或在隔离研究卡空闲时执行 `bash round12/replay.sh verify` 重算评分、复查网格并解码全部视频。
+
 [Round 11 地坐续写、肩部起势与匿名盲测](docs/round11.md) 使用原 R10 双种子权重，检查 20 帧历史如何过渡到新动作。表达阶段改用局部旋转路径连接双臂，缩短计算中的空白区，保留文本的位置和 16 步采样。分别报告起势峰值、完整横摆、单次指向、起立和两轮计时。研究候选未部署。
 
 研究服务器的 `outputs/round11_issue10_20261214/` 下，`Round11_Report.html` 汇总量化表，`Round11_Review.html` 可点选肩速曲线复查 95、91 和风险片段。独立盲评请直接打开 `Round11_Blind_Quick.html` 或 `Round11_Blind.html`，保存评分用页面上的 JSON 导出按钮。加载私有环境后，运行 `bash round11/replay.sh check` 检查锁和文件，`bash round11/replay.sh verify` 重新核分与解码。
