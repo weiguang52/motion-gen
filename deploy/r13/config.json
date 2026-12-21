@@ -1,0 +1,18 @@
+{
+  "variant": "r13_20261213",
+  "adapter": "c720.npz",
+  "adapter_sha256": "11bd737997626d4d3ec85ab1664a19e3f4f68a87f193b39332810efe65a72e77",
+  "base": "HY-Motion-1.0-Lite",
+  "base_sha256": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+  "runtime_commit": "c77c2a39f81efa7268caf18a783f95c94760f3d7",
+  "prefix": "N01",
+  "history_frames": 20,
+  "frames": [
+    75,
+    90,
+    180
+  ],
+  "fps": 30,
+  "sampling_steps": 16,
+  "guidance_scale": 5
+}
