@@ -46,6 +46,56 @@ _PART = re.compile(r"\b(?:hand|arm|shoulder|finger|wrist|foot|feet|leg|knee|elbo
                    r"(?: (?:also|slowly|quickly|gradually|both)){0,2} $")
 
 
+# Classify support changes, never gesture IDs, example sentences or amplitudes.
+_TRAVEL = re.compile(
+    r"\b(?:jump|leap|kick|crouch|march|walk|sprint|crawl|stomp|stamp|pivot|kneel|climb)"
+    r"(?:s|ed|ing)?\b|\b(?:(?:hop|skip|(?:side)?step)(?:s|ping)?|run(?:s|ning)?|"
+    r"jog(?:s|ging)?|squat(?:s|ting)?|(?:back)?pedal(?:s|ling|ing)?)\b|"
+    r"\b(?:lung|strid|danc|shuffl|slid|skat)(?:es?|ing)\b|"
+    r"\bbounc(?:es?|ing) (?:in place|up|on (?:the|their) (?:feet|toes|spot))\b")
+_LEG = r"(?:legs?|knees?|feet|foot|thighs?|ankles?|heels?|toes?)"
+_MOD = r"(?:(?:their|his|her|the|a|both|one|each|either|left|right|other|bent|straight|front|back|up|out) ){0,5}"
+_LIMB = re.compile(
+    r"\b(?:(?:lift|bend|swing|extend|stretch|pull|bring|draw|spread|cross|straighten|curl|flex|"
+    r"tuck|roll|push|lower|retract|plant|sweep)(?:s|es|ing|ed)?|tap(?:s|ping)?|"
+    r"(?:rais|mov|shak|rotat|plac)(?:e|es|ing|ed)) " + _MOD + _LEG + r"\b|"
+    r"\b" + _LEG + r" (?:lift\w*|rais(?:e|es|ing)|ris(?:e|es|ing)|swing\w*|bend\w*|off (?:the )?(?:floor|ground))\b|"
+    r"\b(?:on (?:just |only )?(?:one|a single|(?:(?:their|his|her|the) )?(?:left|right)) (?:leg|foot)|"
+    r"single[- ]leg|one[- ]legged|both feet (?:leave|leaving) the (?:floor|ground)|high knees|"
+    r"tiptoe\w*|weight shift\w*|shift\w* (?:their |the )?weight)\b")
+_ROTATE_BODY = re.compile(
+    r"\b(?:turn(?:s|ing|ed)?|rotat(?:e|es|ing)|spin(?:s|ning)?|twist(?:s|ing)?)"
+    r"(?: (?:slowly|quickly|slightly|fully|the|their|his|her|whole|entire|full)){0,5}"
+    r"(?: (?:body|around|backwards?|away|in place|in a circle|on the spot|"
+    r"to (?:(?:the|their|his|her) )?(?:left|right|face)|left|right|"
+    r"clockwise|counter[- ]?clockwise|by \d+|\d+)|(?=[.,!?;]|$))\b")
+_LOCAL = r"(?:head|neck|hands?|wrists?|arms?|torso|shoulders?|eyes?|palms?|fingers?)"
+_LOCAL_SUBJECT = re.compile(r"\b"+_LOCAL+r" (?:\w+ly )?$")
+_LOCAL_OBJECT = re.compile(r" "+_MOD+_LOCAL+r"\b")
+_ALTERNATION = re.compile(r"\b(?:in|by|take|takes|taking|took) $")
+_NEGATIVE = re.compile(
+    r"\b(?:no|not|without|never|avoid\w*|don't|doesn't|instead of|before|ready to|about to|prepar\w* to)"
+    r"(?: (?:any|ever|actually|even|taking|a|an|single|small|also|\w+ly)){0,5} $")
+
+
+def changes_support(s):
+    for rule in (_TRAVEL, _LIMB, _ROTATE_BODY):
+        for match in rule.finditer(s):
+            left = s[:match.start()]
+            if _NEGATIVE.search(left):
+                continue
+            if rule is _ROTATE_BODY:
+                # An adverbial "in turn" or an arm rotation is not a heading change.
+                if _ALTERNATION.search(left) or _LOCAL_SUBJECT.search(left):
+                    continue
+                if _LOCAL_OBJECT.match(s, match.end()):
+                    continue
+            if rule is _TRAVEL and _LOCAL_OBJECT.match(s, match.end()):
+                continue
+            return True
+    return False
+
+
 def positive(rx, s):
     for m in rx.finditer(s):
         left = s[:m.start()]
@@ -80,11 +130,14 @@ def parse(text, joints):
     if here == STAND:
         if lower:
             return Plan(STAND, CHANGE, original, DESCEND, FLOOR)
+        # A squat may finish with a redundant "stand back up".
+        if changes_support(s):
+            return Plan(STAND, CHANGE, original, FREE, UNKNOWN)
         if raise_up:
             quiet = bool(_UP_ONLY.fullmatch(s))
             return Plan(STAND, QUIET if quiet else EXPRESS, STILL if quiet else original,
                         STAY, STAND, True)
-        if old.kind == CHANGE and (_UP.search(s) or _DOWN.search(s)):
+        if old.kind == CHANGE and (_UP.search(s) or _DOWN.search(s) or _TRAVEL.search(s)):
             return Plan(STAND, EXPRESS, original, STAY, STAND)
     if here == FLOOR:
         if raise_up:

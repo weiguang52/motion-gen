@@ -20,6 +20,12 @@ from .paths import root
 @torch.no_grad()
 def run(seed):
     device()
+    evaluate(seed)
+
+
+@torch.no_grad()
+def evaluate(seed):
+    """Same paired inference after the calling runner verifies its offline GPU."""
     init()
     source=ROOT/"predictions/hy"
     ctrl=load_json(source/"complete.json")
