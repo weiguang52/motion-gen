@@ -1,0 +1,46 @@
+{
+  "candidate": "RT6",
+  "scope": "issue13-experiment",
+  "source_commit": "5afc0e5558abad89d1bd713b6a5036fad2b7cbe0",
+  "frozen_commit": "c77c2a39f81efa7268caf18a783f95c94760f3d7",
+  "review": "https://github.com/weiguang52/motion-gen/issues/13#issuecomment-8217662425",
+  "variant": "r13_20261213",
+  "checkpoint_sha256": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+  "adapter_sha256": "11bd737997626d4d3ec85ab1664a19e3f4f68a87f193b39332810efe65a72e77",
+  "design": {
+    "history_frames": 20,
+    "support": "b18",
+    "slots": 200,
+    "solver": "euler",
+    "steps": 16,
+    "cfg": 5,
+    "precision": "fp32",
+    "fps": 30,
+    "tested_frames": [
+      90,
+      180
+    ],
+    "text_cache": true,
+    "response_cache": false,
+    "post": "stock GPU smoothing then arm6 before mesh and FK"
+  },
+  "runtime": {
+    "arm6_run.py": "aa2b6f1265a660b6584969466a7da233b56c445b47719bc41228558a473c8c47",
+    "entry.py": "02d69f42e7055d5020052b35602d54a290c259e38cce1c82d4cb26618436e3e2",
+    "policy.py": "355581891f85e084519ae25a986994e11d7a6ec8e3b1d6f6a111b134ce703437",
+    "transport.py": "77587c022f890a3a09842f57ee8f87673dcf90be17d570a8b6842f29ebf59c42"
+  },
+  "materialization": "check/arm6/matched",
+  "entry_env": {
+    "WAVE_TEST_MODE": "RT",
+    "ISSUE13_TRANSPORT": "1",
+    "R8_FUSE": "0"
+  },
+  "budget_deg_per_frame": {
+    "shoulder": 21,
+    "elbow": 30,
+    "wrist": 30
+  },
+  "training_steps": 0,
+  "deploy": false
+}

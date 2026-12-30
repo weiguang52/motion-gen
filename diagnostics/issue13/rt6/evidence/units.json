@@ -1,0 +1,12 @@
+{
+  "run": 352,
+  "passed": 352,
+  "skipped": 0,
+  "arm6_guard": true,
+  "suites": {
+    "repository": 332,
+    "round2": 11,
+    "acceptance": 9
+  },
+  "tests_sha256": "a6ae336a8d6279e8ecd6b672e1890467b67bf769a602b8f6fdf0fbf65ae03a73"
+}

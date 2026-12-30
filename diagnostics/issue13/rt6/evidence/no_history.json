@@ -1,0 +1,15 @@
+{
+  "n": 160,
+  "seed": 20261213,
+  "model": "11bd737997626d4d3ec85ab1664a19e3f4f68a87f193b39332810efe65a72e77",
+  "batch": 10,
+  "protocol": "17b480f049fcb1df36f024122a8025467e9412648840acaa27a7e148281bb799",
+  "manifest": "48b38e8965272ae5cca8ceffb195e78fa0f71b8acf847c3de61ae7e4889f347a",
+  "checkpoint": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+  "equal": 160,
+  "equal_r13": 160,
+  "semantic": 110,
+  "flips": 0,
+  "delta": 0.0,
+  "sha256": "a2adde79a3bc8f9967815ab0acfc0c40262b6658c0c20e55b3cc6e7d49ebe11a"
+}
