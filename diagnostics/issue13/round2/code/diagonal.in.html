@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R13 · 地坐斜向指示的变化</title><style>
+@@STYLE@@
+body{max-width:1140px}#strip{grid-template-columns:repeat(2,minmax(240px,1fr))}
+#strip article.c{background:#fafffe}canvas{max-height:min(64vh,660px);width:100%;object-fit:contain}
+#task{font-weight:600;font-size:17px;margin:10px 0 6px}#case{max-width:min(70vw,620px)}
+.metric{grid-template-columns:repeat(2,auto);gap:3px 16px}.metric b{font-size:14px}
+#reason{margin-top:6px;font-weight:650;color:#835015}#status[hidden]{display:none}
+@media(max-width:680px){#strip{grid-template-columns:repeat(2,minmax(212px,1fr))}#case{max-width:80vw}}
+</style>
+<header><div><small class=kicker>T2M　/　MOTION-GEN　·　#13　/　旧地坐复核</small>
+<h1>地坐斜向指示的变化</h1></div><b id=total></b></header>
+<div id=status>正在载入双视角骨架…</div>
+<main hidden>
+<section><div class=bar>
+<label>样本 <select id=case></select></label>
+<button id=prev>上一条</button><button id=next>下一条</button></div>
+<div id=task></div><div class="line quiet"><span id=where></span><span>正侧同步　·　右臂橙色　·　左臂青色</span></div>
+<div id=reason></div></section><div id=strip></div>
+<section class="bar controls">@@CONTROLS@@</section>
+<details open><summary>如何看片</summary>
+<p>该页列出旧地坐核心中关节位置改变的所有样本。逐条确认关节输出相同后，左侧共用 C（冻结）和 T（仅调收尾）的画面，右侧共用 R（仅调检索）和 RT（联合）的画面。编号对应 floor_core.csv.gz 的 idx。</p>
+<p>这组指令要求向左上方指。观察左臂是否兼有向左和向上的分量，是否仅向侧方伸出或过早落下。颜色以角色自身为准。腕轴表示手腕局部方向，不含手指。标为通过表示旧协议任务达标，仍需观察姿态自然度。</p>
+<p>“斜向峰值”是相对同侧肩的左腕高度与侧向伸出距离两者中较小值最大的一帧。该辅助量用于定位观察，无需据此另设通过线。可分别跳到两版峰值，定位后两侧显示同一帧。</p></details>
+<div id=review class=line><small id=note>标注仅保存在本页，关闭前请导出。</small><button id=save>导出复核 CSV</button></div>
+</main>
+<script type="application/octet-stream" id="payload">@@PAYLOAD@@</script>
+<script>
+const $=id=>document.getElementById(id),track=$('track'),select=$('case'),buf=b=>Uint8Array.from(atob(b),x=>x.charCodeAt(0));
+const colors=['#3cddd1','#ffa361'],parents=[-1,0,0,0,1,2,3,4,5,6,7,8,9,9,9,12,13,14,16,17,18,19],marks={};
+let data,seq=[],length=90,f=0,play=false,clock=0,dirty=true,side=1,activeRelease=false;
+@@DRAW@@
+const rowid=r=>[r.idx,r.arm,r.seconds].join(',');
+const peak=i=>data[select.selectedIndex].rows[i].peak_frame;
+function jump(i){f=Math.max(0,Math.min(length-1,i));play=false;dirty=true;$('play').textContent='播放'}
+function show(){
+ const c=data[select.selectedIndex],grid=$('strip');
+ length=c.n;track.max=length-1;side=c.text.includes('right')?1:0;
+ $('task').textContent=c.text;
+ $('where').textContent='旧地坐核心 #'+c.idx+'　·　'+length/30+' 秒　·　30 FPS';
+ $('reason').textContent=c.outcome+'　·　'+(select.selectedIndex+1)+' / '+data.length;
+ grid.replaceChildren();
+ seq=c.rows.map((r,i)=>{
+  const a=document.createElement('article');a.className=i?'c':'';
+  const risk=r.deep||r.seam_fail||r.shoulder_fail;
+  const good=r.task,status=risk?'物理告警':good?'动作通过':'动作未过';
+  const lines=[['斜向峰值帧',r.peak_frame+1],['该帧左腕高出肩',r.up.toFixed(1)+' cm'],['该帧左腕横向伸出',r.left.toFixed(1)+' cm'],['肩速峰值',r.shoulder_deg_s.toFixed(0)+' °/s']];
+  a.innerHTML='<div class="ct"><h3>'+(i?'R 与 RT　校准检索':'C 与 T　原检索')+'</h3><span class="flag '+(good&&!risk?'pass':'fail')+'">'+status+'</span></div><canvas width=480 height=784></canvas><div class=metric>'+lines.map(([k,v])=>'<span>'+k+'</span><b>'+v+'</b>').join('')+'</div>';
+  const box=document.createElement('div'),s=document.createElement('select');
+  for(let v of ['待审','自然','仅向侧方','手臂不够高','方向有误','保持时间不足','其他'])opt(s,v,v);
+  s.value=marks[rowid(r)]||'待审';
+  s.onchange=()=>{if(s.value==='待审')delete marks[rowid(r)];else marks[rowid(r)]=s.value;$('note').textContent='已标注 '+Object.keys(marks).length+' 段，关闭前请导出。'};
+  box.append(s);a.append(box);grid.append(a);
+  return {g:a.querySelector('canvas').getContext('2d'),x:skel(c.points[i]),val:r}
+ });
+ jump(peak(0))
+}
+async function init(){
+ const bytes=buf($('payload').textContent.trim());
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ data=await new Response(stream).json();
+ data.forEach((x,i)=>opt(select,(i+1)+' · #'+x.idx+'　'+x.n/30+' 秒　'+x.outcome,i));
+ $('total').textContent=data.length+' 对复核样本　·　两版同步';
+ select.onchange=show;
+ for(const [k,d] of [['prev',-1],['next',1]])$(k).onclick=()=>{select.selectedIndex=(select.selectedIndex+d+data.length)%data.length;show()};
+ $('play').onclick=()=>{play=!play;clock=performance.now();$('play').textContent=play?'暂停':'播放'};
+ $('peak').textContent='左版斜向峰值';$('peak').onclick=()=>jump(peak(0));
+ const b=document.createElement('button');b.textContent='右版斜向峰值';b.onclick=()=>jump(peak(1));$('peak').after(b);
+ $('less').onclick=()=>jump(f-1);$('more').onclick=()=>jump(f+1);$('speed').value='0.5';
+ track.oninput=()=>jump(+track.value);$('axes').checked=true;
+ $('axes').onchange=$('trace').onchange=$('zoom').onchange=()=>dirty=true;
+ $('save').onclick=()=>{let csv='\ufeffidx,arm,seconds,review\r\n'+Object.entries(marks).map(([k,v])=>k+','+v).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='issue13_diagonal_review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ show();document.querySelector('main').hidden=false;$('status').hidden=true;requestAnimationFrame(redraw);
+}
+init().catch(e=>{$('status').textContent='打开失败 · '+e.message;console.error(e)})
+</script></html>

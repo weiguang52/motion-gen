@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang=zh-CN><head><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地坐起始帧 · 手部接触复核 · #13</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#112f44;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main,header,#status{max-width:1110px;margin:auto;padding:12px 18px}header{padding-top:24px;padding-bottom:0}
+.eyebrow{color:#137774;font-size:13px;font-weight:700;letter-spacing:.1em}h1{font-size:clamp(26px,3.4vw,35px);line-height:1.3;margin:.35em 0 .2em;letter-spacing:-.035em}
+p{margin:.4em 0}#count,.note{font-size:14px;color:#486278}section{background:white;border:1px solid #d9e2e7;border-radius:15px;overflow:hidden;margin-bottom:12px}
+.controls,.under,.facts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #c8d5df;padding:6px 10px;border-radius:8px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#117877}
+#cases{width:min(480px,100%);min-width:0;font-weight:620}#play{background:#075668;color:#fff;font-weight:bold;min-width:5.3em}
+#arms{margin-left:auto;font-weight:650;color:#106b63}#hist{color:#516e80;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #e2ebec;padding:0}
+.facts div{padding:10px 16px}.facts span{display:block;font-size:13px;color:#516779}.facts b{font-size:23px;font-variant-numeric:tabular-nums}
+.red{color:#b93448}.dark{background:#102536;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.dark canvas{width:100%;aspect-ratio:1.64;display:block}
+.dark canvas:first-child{border-right:1px solid #2e4858}.under{font-size:14px}.under strong{font-size:15px}
+input{accent-color:#0b777d;flex:1;min-width:130px}.chart{padding:9px 16px 16px}
+#chart{width:100%;display:block;height:162px;touch-action:pan-y;cursor:crosshair}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.note{margin:8px auto 24px;max-width:90ch;text-align:left}
+output{font-variant-numeric:tabular-nums;font-weight:600}kbd{background:#fff;padding:1px 6px;border-radius:4px;border:1px solid #c4d1da}
+@media(max-width:700px){main,header{padding-left:10px;padding-right:10px}.facts{grid-template-columns:repeat(2,1fr)}.facts b{font-size:20px}
+#arms{margin-left:0}.controls,.under{padding:10px}.dark{grid-template-columns:100%}.dark canvas:first-child{border-bottom:1px solid #365065;border-right:0}
+.chart{padding:8px}.dark canvas{aspect-ratio:1.8}}
+</style></head><body>
+<header><div class=eyebrow>MOTION-GEN　/　#13　·　旧地坐回归</div><h1>手部穿地发生在哪一帧？</h1><div id=count>按返回动作中手部的最低高度排序。</div></header>
+<div id=status>正在读取离线数据…</div>
+<main hidden>
+<section>
+<div class=controls><select id=cases aria-label="选择样本"></select><button id=prev>上一个</button><button id=next>下一个</button><span id=arms></span></div>
+<div class=facts>
+<div><span>输入末帧手部</span><b id=past></b></div>
+<div><span>输出手部最低点</span><b id=lowest class=red></b></div>
+<div><span>低于 −5 cm 的输出帧数</span><b id=bad></b></div>
+<div><span>当前帧手部</span><b id=here></b></div>
+</div>
+<div class=dark><canvas id=front aria-label="正视骨架与手部触地标记"></canvas><canvas id=side aria-label="侧视骨架与手部触地标记"></canvas></div>
+<div class=under><button id=play>慢放</button><button id=back>−1 帧</button><button id=forward>+1 帧</button>
+<input type=range id=track min=0 max=14 value=0 aria-label="调整返回动作帧"><output id=time></output>
+<select id=rate aria-label="播放速度"><option value=".125">⅛ 速</option><option value=".25">¼ 速</option><option value=".5">½ 速</option><option value="1">原速</option></select></div>
+</section>
+<section class=chart><div class=line><strong>每帧两只手表面的最低点（cm）</strong><span id=hist>第一个点为输入末帧，之后为生成的前 15 帧。</span></div><canvas id=chart aria-label="手部最低点相对地面的高度变化"></canvas></section>
+<div class=note>
+<p>橙色为右臂，青色为左臂。圆圈标出两手表面中最低的网格点，可能在两手之间切换。红圈表示该点低于 −5 cm。手腕中心即使在地面上方，手部仍可能穿地。</p>
+<p>每组按原坐标重建完整网格，仅对画面中的水平方向做对齐。高度取自 4,598 个手部顶点。骨架坐标按 2 mm 量化，判定使用原始精度。仅显示返回动作的前 0.5 秒。相同编号且展示内容完全相同的版本共用画面，完整计数见 penetration.csv。</p>
+<p>编号对应 floor_core.csv.gz 的 idx。C 为冻结版，R 仅校准检索，T 仅调收尾，RT 为联合方案。<kbd>←</kbd> <kbd>→</kbd> 切帧，空格播放或暂停。</p>
+</div></main>
+<script type="application/octet-stream" id="payload">@@PAYLOAD@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),list=$('cases');
+let records,parents,c,f=0,timer=0,from,to;
+const cm=v=>v.toFixed(2)+' cm';
+function surface(id){
+ const canvas=$(id),w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ let g=canvas.getContext('2d');g.scale(dpr,dpr);g.lineCap='round';g.lineJoin='round';g.font='13px system-ui,sans-serif';return {w,h,g}
+}
+function line(g,a,b,col,width=1,dash=[]){
+ g.beginPath();g.setLineDash(dash);g.lineWidth=width;g.strokeStyle=col;g.moveTo(...a);g.lineTo(...b);g.stroke();g.setLineDash([])
+}
+function dot(g,a,col,r){g.beginPath();g.fillStyle=col;g.arc(...a,r,0,Math.PI*2);g.fill()}
+function draw(id,dim,title){
+ let {w,h,g}=surface(id),v=c.pose[f],xs=c.pose.flatMap(a=>a.filter((_,k)=>k%3===dim)),hi=Math.max(...c.pose.flatMap(a=>a.filter((_,k)=>k%3===1)));
+ let mid=(Math.max(...xs)+Math.min(...xs))/2,y0=h-41,scale=Math.min((w-68)/(Math.max(...xs)-Math.min(...xs)+5),(h-83)/(hi+25));
+ let p=j=>[w/2+scale*(v[j*3+dim]-mid),y0-scale*v[j*3+1]],lo=y0+scale*25;
+ g.fillStyle='#c6d8e3';g.fillText(title,16,23);g.fillStyle='#fea65d';g.fillText('右 R',w-53,23);
+ for(let i=1;i<6;i++){const y=y0-i*scale*100;if(y>36)line(g,[14,y],[w-14,y],'#213d50')}
+ line(g,[14,y0],[w-14,y0],'#74d4bd',1.2);line(g,[14,lo],[w-14,lo],'#ed8391',1,[5,4]);
+ g.fillStyle='#74d4bd';g.fillText('地面',14,y0-7);g.fillStyle='#ff9fa7';g.fillText('−5 cm',14,lo+17);
+ for(let j=1;j<22;j++){
+  let col=j>=16?(j%2?'#ff9d55':'#47d8ca'):'#c5d4e1';
+  line(g,p(parents[j]),p(j),'#0b1c2a',8);line(g,p(parents[j]),p(j),col,j>=16?5:4);dot(g,p(j),col,j===15?Math.max(6,scale*27):3)
+ }
+ const point=p(22),col=c.y[f+1]<-5?'#ff596b':'#e2fb91';dot(g,point,'#102536',6);g.strokeStyle=col;g.lineWidth=2;g.stroke();dot(g,point,col,2.2)
+}
+function chart(){
+ const {w,h,g}=surface('chart'),v=c.y,top=Math.max(4,Math.ceil(Math.max(...v))+1),bottom=Math.min(-8,Math.floor(Math.min(...v))-1);
+ from=55;to=w-15;
+ const x=i=>from+(to-from)*i/15,y=a=>12+(h-43)*(top-a)/(top-bottom);
+ g.fillStyle='#fff2f1';g.fillRect(from,y(-5),to-from,h-31-y(-5));
+ for(let val of [top,0,-5,bottom]){
+  const style=val===-5?'#c15156':'#647d90';
+  g.textAlign='right';g.fillStyle=style;g.fillText(val,from-9,y(val)+4);
+  line(g,[from,y(val)],[to,y(val)],val===-5?'#ce7578':'#c1d1da',1,val===-5?[4,4]:[])
+ }
+ g.textAlign='center';
+ for(let i=0;i<16;i++){
+  if(i)line(g,[x(i-1),y(v[i-1])],[x(i),y(v[i])],'#167584',2,i===1?[4,4]:[]);
+  dot(g,[x(i),y(v[i])],v[i]<-5?'#cc4958':'#167584',3.3)
+  if(i===0||i%2||w>575){g.fillStyle='#4c6374';g.fillText(i||'输入',x(i),h-9)}
+ }
+ let marker=[x(f+1),y(v[f+1])];line(g,[marker[0],10],[marker[0],h-31],'#102d48',1,[2,3]);dot(g,marker,'#102d48',6);dot(g,marker,'white',2)
+}
+function show(n=0){
+ f=(n+15)%15;$('track').value=f;$('time').textContent='输出 '+(f+1)+' / 15 帧';$('here').textContent=cm(c.y[f+1]);
+ $('here').className=c.y[f+1]<-5?'red':'';draw('front',0,'正视');draw('side',2,'侧视');chart()
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='播放'}
+function play(){if(timer)stop();else{timer=setInterval(()=>show(f+1),1000/30/+$('rate').value);$('play').textContent='暂停'}}
+function seek(n){stop();show(n)}
+function change(step=0){
+ list.selectedIndex=(list.selectedIndex+step+records.length)%records.length;
+ c=records[list.selectedIndex];$('arms').textContent=c.arms.join(' · ')+'　/　'+(c.task?'动作判据通过':'动作判据未过');
+ $('past').textContent=cm(c.y[0]);$('lowest').textContent=cm(Math.min(...c.y.slice(1)));$('bad').textContent=c.count+' 帧';seek(0)
+}
+async function main(){
+ const bytes=Uint8Array.from(atob($('payload').textContent),x=>x.charCodeAt(0));
+ const pack=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ records=pack.clips;parents=pack.parents;
+ const desc={primary:'原时长',swap:'互换时长'},actions={still:'保持',point_l:'向左指',point_r:'向右指'};
+ records.forEach((r,i)=>list.add(new Option((i+1)+'　#'+r.idx+' · '+(desc[r.group]||r.group)+' · '+(actions[r.action]||r.action)+' · '+cm(Math.min(...r.y.slice(1))),i)));
+ $('status').hidden=true;$('count').textContent=records.length+' 组对照，覆盖 '+pack.records+' 次穿地记录。按手部最低点排序。';
+ document.querySelector('main').hidden=false;list.onchange=()=>change();$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1);
+ $('back').onclick=()=>seek(f-1);$('forward').onclick=()=>seek(f+1);$('track').oninput=e=>seek(+e.target.value);$('play').onclick=play;
+ $('rate').onchange=()=>{if(timer){stop();play()}};
+ $('chart').onclick=e=>seek(Math.max(0,Math.min(14,Math.round((e.offsetX-from)/(to-from)*15)-1)));
+ window.onresize=()=>show(f);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ window.onkeydown=e=>{if(['SELECT','INPUT','BUTTON'].includes(e.target.tagName))return;
+ if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')play();else seek(f+(e.key==='ArrowLeft'?-1:1))}}
+ change()
+}
+main().catch(e=>{$('status').hidden=false;$('status').textContent='加载失败，请用新版 Chrome 或 Edge 打开。'+e.message});
+</script></body></html>

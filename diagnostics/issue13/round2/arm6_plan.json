@@ -1,0 +1,184 @@
+{
+  "matched": {
+    "configuration": {
+      "metric": "arm6",
+      "transport": "1",
+      "frames": [
+        90,
+        180
+      ],
+      "match": true,
+      "arms": [
+        "T",
+        "RT"
+      ],
+      "thresholds_deg_per_frame": [
+        21,
+        30,
+        30
+      ],
+      "prompts": {
+        "P4": "a person waves their right hand twice, then lowers it.",
+        "P5": "a person raises the right arm forward and waves the right hand side to side twice, then lowers the arm back down",
+        "L4": "a person waves their left hand twice, then lowers it.",
+        "L5": "a person raises the left arm forward and waves the left hand side to side twice, then lowers the arm back down",
+        "FTR": "a person stays seated on the floor and waves their right hand twice, then lowers it.",
+        "FTL": "a person stays seated on the floor and waves their left hand twice, then lowers it.",
+        "DR": "A person raises their right arm, points forward, then lowers the arm.",
+        "DL": "A person raises their left arm, points forward, then lowers the arm."
+      },
+      "seeds": [
+        1274257381,
+        1186540646,
+        1783588537,
+        862365450,
+        33900418,
+        211804399,
+        358592992,
+        1954567659,
+        2104969987,
+        807969405
+      ],
+      "extra_prompts": [
+        "P4",
+        "P5",
+        "L4",
+        "L5",
+        "FTR",
+        "FTL"
+      ],
+      "extra_seeds": [
+        831500800,
+        990177664,
+        362571141,
+        1376988896,
+        695003398,
+        2021161160,
+        710650272,
+        1755896759,
+        1989050892,
+        840764033
+      ],
+      "source_sha256": "aa2b6f1265a660b6584969466a7da233b56c445b47719bc41228558a473c8c47"
+    },
+    "code": {
+      "entry.py": "02d69f42e7055d5020052b35602d54a290c259e38cce1c82d4cb26618436e3e2",
+      "policy.py": "355581891f85e084519ae25a986994e11d7a6ec8e3b1d6f6a111b134ce703437",
+      "common.py": "5b08d1120885ded01d4d6ccd1b064f3b78339b30a8a0170adae26b3dcbf19e57",
+      "driver.py": "06322153fb26eda543dcc0e82ed236772934dab2e65fcac82cf20538b13acee7",
+      "score_base.py": "80a8edd286838f3398a725c9e7a9a5ceea1a48ffd1cba7ce2430e9c425284b6f",
+      "audit.py": "a2b93c1f1fd5c63f4f83a2feddb1f71dfe0abf06ff2834cc5fc070597a94215d",
+      "transport.py": "77587c022f890a3a09842f57ee8f87673dcf90be17d570a8b6842f29ebf59c42"
+    }
+  },
+  "control": {
+    "configuration": {
+      "metric": "shoulders",
+      "transport": "1",
+      "frames": [
+        90,
+        180
+      ],
+      "match": false,
+      "arms": [
+        "C",
+        "R",
+        "T",
+        "RT"
+      ],
+      "thresholds_deg_per_frame": [
+        21,
+        null,
+        null
+      ],
+      "prompts": {
+        "P4": "a person waves their right hand twice, then lowers it.",
+        "P5": "a person raises the right arm forward and waves the right hand side to side twice, then lowers the arm back down",
+        "L4": "a person waves their left hand twice, then lowers it.",
+        "L5": "a person raises the left arm forward and waves the left hand side to side twice, then lowers the arm back down",
+        "FTR": "a person stays seated on the floor and waves their right hand twice, then lowers it.",
+        "FTL": "a person stays seated on the floor and waves their left hand twice, then lowers it.",
+        "DR": "A person raises their right arm, points forward, then lowers the arm.",
+        "DL": "A person raises their left arm, points forward, then lowers the arm."
+      },
+      "seeds": [
+        1367931226,
+        197473374,
+        173571075,
+        385028557,
+        2081130189,
+        1955310538,
+        1944411809,
+        1046335405,
+        865769236,
+        1890648440
+      ],
+      "extra_prompts": [],
+      "extra_seeds": [],
+      "source_sha256": "aa2b6f1265a660b6584969466a7da233b56c445b47719bc41228558a473c8c47"
+    },
+    "code": {
+      "entry.py": "02d69f42e7055d5020052b35602d54a290c259e38cce1c82d4cb26618436e3e2",
+      "policy.py": "355581891f85e084519ae25a986994e11d7a6ec8e3b1d6f6a111b134ce703437",
+      "common.py": "5b08d1120885ded01d4d6ccd1b064f3b78339b30a8a0170adae26b3dcbf19e57",
+      "driver.py": "06322153fb26eda543dcc0e82ed236772934dab2e65fcac82cf20538b13acee7",
+      "score_base.py": "80a8edd286838f3398a725c9e7a9a5ceea1a48ffd1cba7ce2430e9c425284b6f",
+      "audit.py": "a2b93c1f1fd5c63f4f83a2feddb1f71dfe0abf06ff2834cc5fc070597a94215d",
+      "transport.py": "53e62450eeee3c13177c06f889263e0b210376d3445fe2600eff699ea6dbda0c"
+    }
+  },
+  "fresh": {
+    "configuration": {
+      "metric": "arm6",
+      "transport": "1",
+      "frames": [
+        90,
+        180
+      ],
+      "match": false,
+      "arms": [
+        "T",
+        "RT"
+      ],
+      "thresholds_deg_per_frame": [
+        21,
+        30,
+        30
+      ],
+      "prompts": {
+        "P4": "a person waves their right hand twice, then lowers it.",
+        "P5": "a person raises the right arm forward and waves the right hand side to side twice, then lowers the arm back down",
+        "L4": "a person waves their left hand twice, then lowers it.",
+        "L5": "a person raises the left arm forward and waves the left hand side to side twice, then lowers the arm back down",
+        "FTR": "a person stays seated on the floor and waves their right hand twice, then lowers it.",
+        "FTL": "a person stays seated on the floor and waves their left hand twice, then lowers it.",
+        "DR": "A person raises their right arm, points forward, then lowers the arm.",
+        "DL": "A person raises their left arm, points forward, then lowers the arm."
+      },
+      "seeds": [
+        1367931226,
+        197473374,
+        173571075,
+        385028557,
+        2081130189,
+        1955310538,
+        1944411809,
+        1046335405,
+        865769236,
+        1890648440
+      ],
+      "extra_prompts": [],
+      "extra_seeds": [],
+      "source_sha256": "aa2b6f1265a660b6584969466a7da233b56c445b47719bc41228558a473c8c47"
+    },
+    "code": {
+      "entry.py": "02d69f42e7055d5020052b35602d54a290c259e38cce1c82d4cb26618436e3e2",
+      "policy.py": "355581891f85e084519ae25a986994e11d7a6ec8e3b1d6f6a111b134ce703437",
+      "common.py": "5b08d1120885ded01d4d6ccd1b064f3b78339b30a8a0170adae26b3dcbf19e57",
+      "driver.py": "06322153fb26eda543dcc0e82ed236772934dab2e65fcac82cf20538b13acee7",
+      "score_base.py": "80a8edd286838f3398a725c9e7a9a5ceea1a48ffd1cba7ce2430e9c425284b6f",
+      "audit.py": "a2b93c1f1fd5c63f4f83a2feddb1f71dfe0abf06ff2834cc5fc070597a94215d",
+      "transport.py": "77587c022f890a3a09842f57ee8f87673dcf90be17d570a8b6842f29ebf59c42"
+    }
+  }
+}

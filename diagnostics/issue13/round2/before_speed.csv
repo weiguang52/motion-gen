@@ -1,0 +1,161 @@
+﻿cohort,test,ids,seconds,arm,total,criterion,hits,success,wave,both,strict,lower,side_hold,sustain,wrong_only,retained,seam_fail,deep,shoulder_fail,both6,both10
+pre,both,P4 P5 L4 L5,3,C,40,both,0,0,18,0,0,11,17,14,0,40,0,0,0,0,0
+pre,both,P4 P5 L4 L5,3,R,40,both,0,0,36,0,0,0,1,26,0,40,0,0,0,0,0
+pre,both,P4 P5 L4 L5,3,T,40,both,23,23,23,23,22,40,9,4,0,40,0,0,1,28,20
+pre,both,P4 P5 L4 L5,3,RT,40,both,37,37,37,37,35,40,1,7,0,40,0,0,1,40,35
+pre,both,P4 P5 L4 L5,6,C,40,both,2,2,22,2,1,10,20,18,0,40,0,0,0,3,2
+pre,both,P4 P5 L4 L5,6,R,40,both,0,0,40,0,0,0,5,35,0,40,0,0,0,0,0
+pre,both,P4 P5 L4 L5,6,T,40,both,25,25,25,25,21,40,18,2,0,40,0,0,0,28,25
+pre,both,P4 P5 L4 L5,6,RT,40,both,40,40,40,40,33,40,6,5,0,40,0,0,1,40,40
+pre,strict,P4 P5 L4 L5,3,C,40,strict,0,0,18,0,0,11,17,14,0,40,0,0,0,0,0
+pre,strict,P4 P5 L4 L5,3,R,40,strict,0,0,36,0,0,0,1,26,0,40,0,0,0,0,0
+pre,strict,P4 P5 L4 L5,3,T,40,strict,22,23,23,23,22,40,9,4,0,40,0,0,1,28,20
+pre,strict,P4 P5 L4 L5,3,RT,40,strict,35,37,37,37,35,40,1,7,0,40,0,0,1,40,35
+pre,strict,P4 P5 L4 L5,6,C,40,strict,1,2,22,2,1,10,20,18,0,40,0,0,0,3,2
+pre,strict,P4 P5 L4 L5,6,R,40,strict,0,0,40,0,0,0,5,35,0,40,0,0,0,0,0
+pre,strict,P4 P5 L4 L5,6,T,40,strict,21,25,25,25,21,40,18,2,0,40,0,0,0,28,25
+pre,strict,P4 P5 L4 L5,6,RT,40,strict,33,40,40,40,33,40,6,5,0,40,0,0,1,40,40
+pre,short,P4 L4,3,C,20,both,0,0,18,0,0,0,1,14,0,20,0,0,0,0,0
+pre,short,P4 L4,3,R,20,both,0,0,18,0,0,0,1,14,0,20,0,0,0,0,0
+pre,short,P4 L4,3,T,20,both,18,18,18,18,17,20,1,4,0,20,0,0,0,20,17
+pre,short,P4 L4,3,RT,20,both,18,18,18,18,17,20,1,4,0,20,0,0,0,20,17
+pre,short,P4 L4,6,C,20,both,0,0,20,0,0,0,2,18,0,20,0,0,0,0,0
+pre,short,P4 L4,6,R,20,both,0,0,20,0,0,0,2,18,0,20,0,0,0,0,0
+pre,short,P4 L4,6,T,20,both,20,20,20,20,16,20,4,2,0,20,0,0,0,20,20
+pre,short,P4 L4,6,RT,20,both,20,20,20,20,16,20,4,2,0,20,0,0,0,20,20
+pre,compound,P5 L5,3,C,20,both,0,0,0,0,0,11,16,0,0,20,0,0,0,0,0
+pre,compound,P5 L5,3,R,20,both,0,0,18,0,0,0,0,12,0,20,0,0,0,0,0
+pre,compound,P5 L5,3,T,20,both,5,5,5,5,5,20,8,0,0,20,0,0,1,8,3
+pre,compound,P5 L5,3,RT,20,both,19,19,19,19,18,20,0,3,0,20,0,0,1,20,18
+pre,compound,P5 L5,6,C,20,both,2,2,2,2,1,10,18,0,0,20,0,0,0,3,2
+pre,compound,P5 L5,6,R,20,both,0,0,20,0,0,0,3,17,0,20,0,0,0,0,0
+pre,compound,P5 L5,6,T,20,both,5,5,5,5,5,20,14,0,0,20,0,0,0,8,5
+pre,compound,P5 L5,6,RT,20,both,20,20,20,20,17,20,2,3,0,20,0,0,1,20,20
+pre,raised,P5 L5,3,C,20,wave,0,0,0,0,0,11,16,0,0,20,0,0,0,0,0
+pre,raised,P5 L5,3,R,20,wave,18,0,18,0,0,0,0,12,0,20,0,0,0,0,0
+pre,raised,P5 L5,3,T,20,wave,5,5,5,5,5,20,8,0,0,20,0,0,1,8,3
+pre,raised,P5 L5,3,RT,20,wave,19,19,19,19,18,20,0,3,0,20,0,0,1,20,18
+pre,raised,P5 L5,6,C,20,wave,2,2,2,2,1,10,18,0,0,20,0,0,0,3,2
+pre,raised,P5 L5,6,R,20,wave,20,0,20,0,0,0,3,17,0,20,0,0,0,0,0
+pre,raised,P5 L5,6,T,20,wave,5,5,5,5,5,20,14,0,0,20,0,0,0,8,5
+pre,raised,P5 L5,6,RT,20,wave,20,20,20,20,17,20,2,3,0,20,0,0,1,20,20
+pre,outstretched,P5 L5,3,C,20,side_hold,16,0,0,0,0,11,16,0,0,20,0,0,0,0,0
+pre,outstretched,P5 L5,3,R,20,side_hold,0,0,18,0,0,0,0,12,0,20,0,0,0,0,0
+pre,outstretched,P5 L5,3,T,20,side_hold,8,5,5,5,5,20,8,0,0,20,0,0,1,8,3
+pre,outstretched,P5 L5,3,RT,20,side_hold,0,19,19,19,18,20,0,3,0,20,0,0,1,20,18
+pre,outstretched,P5 L5,6,C,20,side_hold,18,2,2,2,1,10,18,0,0,20,0,0,0,3,2
+pre,outstretched,P5 L5,6,R,20,side_hold,3,0,20,0,0,0,3,17,0,20,0,0,0,0,0
+pre,outstretched,P5 L5,6,T,20,side_hold,14,5,5,5,5,20,14,0,0,20,0,0,0,8,5
+pre,outstretched,P5 L5,6,RT,20,side_hold,2,20,20,20,17,20,2,3,0,20,0,0,1,20,20
+pre,greeting,P1 P2 P3 L1 L2 L3,3,C,60,success,52,52,52,6,4,10,3,36,0,60,0,0,0,7,5
+pre,greeting,P1 P2 P3 L1 L2 L3,3,R,60,success,52,52,52,6,4,10,3,36,0,60,0,0,0,7,5
+pre,greeting,P1 P2 P3 L1 L2 L3,3,T,60,success,52,52,52,6,4,10,3,36,0,60,0,0,0,7,5
+pre,greeting,P1 P2 P3 L1 L2 L3,3,RT,60,success,52,52,52,6,4,10,3,36,0,60,0,0,0,7,5
+pre,greeting,P1 P2 P3 L1 L2 L3,6,C,60,success,60,60,60,9,9,9,3,48,0,60,0,0,0,9,9
+pre,greeting,P1 P2 P3 L1 L2 L3,6,R,60,success,60,60,60,9,9,9,3,48,0,60,0,0,0,9,9
+pre,greeting,P1 P2 P3 L1 L2 L3,6,T,60,success,60,60,60,9,9,9,3,48,0,60,0,0,0,9,9
+pre,greeting,P1 P2 P3 L1 L2 L3,6,RT,60,success,60,60,60,9,9,9,3,48,0,60,0,0,0,9,9
+pre,sustained,SR SL FSR FSL,3,C,40,success,5,5,12,8,3,14,0,5,0,40,0,0,0,12,6
+pre,sustained,SR SL FSR FSL,3,R,40,success,22,22,38,0,0,0,2,22,0,40,0,0,0,0,0
+pre,sustained,SR SL FSR FSL,3,T,40,success,5,5,12,8,3,14,0,5,0,40,0,0,0,12,6
+pre,sustained,SR SL FSR FSL,3,RT,40,success,22,22,38,0,0,0,2,22,0,40,0,0,0,0,0
+pre,sustained,SR SL FSR FSL,6,C,40,success,0,0,19,16,14,27,1,0,0,40,0,0,0,19,10
+pre,sustained,SR SL FSR FSL,6,R,40,success,34,34,40,1,0,1,2,34,0,40,0,0,0,1,1
+pre,sustained,SR SL FSR FSL,6,T,40,success,0,0,19,16,14,27,1,0,0,40,0,0,0,19,10
+pre,sustained,SR SL FSR FSL,6,RT,40,success,34,34,40,1,0,1,2,34,0,40,0,0,0,1,1
+pre,standing-continuous,SR SL,3,C,20,success,5,5,11,8,3,14,0,5,0,20,0,0,0,12,6
+pre,standing-continuous,SR SL,3,R,20,success,12,12,20,0,0,0,1,12,0,20,0,0,0,0,0
+pre,standing-continuous,SR SL,3,T,20,success,5,5,11,8,3,14,0,5,0,20,0,0,0,12,6
+pre,standing-continuous,SR SL,3,RT,20,success,12,12,20,0,0,0,1,12,0,20,0,0,0,0,0
+pre,standing-continuous,SR SL,6,C,20,success,0,0,11,11,10,20,0,0,0,20,0,0,0,14,5
+pre,standing-continuous,SR SL,6,R,20,success,16,16,20,1,0,1,0,16,0,20,0,0,0,1,1
+pre,standing-continuous,SR SL,6,T,20,success,0,0,11,11,10,20,0,0,0,20,0,0,0,14,5
+pre,standing-continuous,SR SL,6,RT,20,success,16,16,20,1,0,1,0,16,0,20,0,0,0,1,1
+pre,floor-continuous,FSR FSL,3,C,20,success,0,0,1,0,0,0,0,0,0,20,0,0,0,0,0
+pre,floor-continuous,FSR FSL,3,R,20,success,10,10,18,0,0,0,1,10,0,20,0,0,0,0,0
+pre,floor-continuous,FSR FSL,3,T,20,success,0,0,1,0,0,0,0,0,0,20,0,0,0,0,0
+pre,floor-continuous,FSR FSL,3,RT,20,success,10,10,18,0,0,0,1,10,0,20,0,0,0,0,0
+pre,floor-continuous,FSR FSL,6,C,20,success,0,0,8,5,4,7,1,0,0,20,0,0,0,5,5
+pre,floor-continuous,FSR FSL,6,R,20,success,18,18,20,0,0,0,2,18,0,20,0,0,0,0,0
+pre,floor-continuous,FSR FSL,6,T,20,success,0,0,8,5,4,7,1,0,0,20,0,0,0,5,5
+pre,floor-continuous,FSR FSL,6,RT,20,success,18,18,20,0,0,0,2,18,0,20,0,0,0,0,0
+pre,floor-end,FTR FTL,3,C,20,success,0,0,6,0,0,0,0,1,0,20,0,0,0,0,0
+pre,floor-end,FTR FTL,3,R,20,success,0,0,18,0,0,0,2,5,0,20,0,0,0,0,0
+pre,floor-end,FTR FTL,3,T,20,success,0,0,7,0,0,2,0,1,0,20,0,0,0,1,0
+pre,floor-end,FTR FTL,3,RT,20,success,0,0,14,0,0,0,2,4,0,20,0,0,0,0,0
+pre,floor-end,FTR FTL,6,C,20,success,4,4,8,4,4,13,0,0,0,20,0,0,0,7,4
+pre,floor-end,FTR FTL,6,R,20,success,2,2,18,2,1,3,4,12,0,20,0,0,0,2,1
+pre,floor-end,FTR FTL,6,T,20,success,6,6,8,6,6,17,0,0,0,20,0,0,0,11,6
+pre,floor-end,FTR FTL,6,RT,20,success,12,12,14,12,11,17,5,0,0,20,0,0,0,13,11
+pre,floor-moving,FTR FTL,3,C,20,wave,6,0,6,0,0,0,0,1,0,20,0,0,0,0,0
+pre,floor-moving,FTR FTL,3,R,20,wave,18,0,18,0,0,0,2,5,0,20,0,0,0,0,0
+pre,floor-moving,FTR FTL,3,T,20,wave,7,0,7,0,0,2,0,1,0,20,0,0,0,1,0
+pre,floor-moving,FTR FTL,3,RT,20,wave,14,0,14,0,0,0,2,4,0,20,0,0,0,0,0
+pre,floor-moving,FTR FTL,6,C,20,wave,8,4,8,4,4,13,0,0,0,20,0,0,0,7,4
+pre,floor-moving,FTR FTL,6,R,20,wave,18,2,18,2,1,3,4,12,0,20,0,0,0,2,1
+pre,floor-moving,FTR FTL,6,T,20,wave,8,6,8,6,6,17,0,0,0,20,0,0,0,11,6
+pre,floor-moving,FTR FTL,6,RT,20,wave,14,12,14,12,11,17,5,0,0,20,0,0,0,13,11
+pre,legacy-greetings,GR GL FGR FGL,3,C,40,success,37,37,37,0,0,0,0,32,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,3,R,40,success,37,37,37,0,0,0,0,32,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,3,T,40,success,37,37,37,0,0,0,0,32,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,3,RT,40,success,37,37,37,0,0,0,0,32,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,6,C,40,success,40,40,40,0,0,0,3,36,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,6,R,40,success,40,40,40,0,0,0,3,36,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,6,T,40,success,40,40,40,0,0,0,3,36,0,40,0,0,0,0,0
+pre,legacy-greetings,GR GL FGR FGL,6,RT,40,success,40,40,40,0,0,0,3,36,0,40,0,0,0,0,0
+pre,point-forward,CR CL DR DL HR HL,3,C,60,success,0,0,0,0,0,5,55,0,0,60,0,0,0,0,0
+pre,point-forward,CR CL DR DL HR HL,3,R,60,success,60,60,0,0,0,60,0,0,0,60,0,0,0,0,0
+pre,point-forward,CR CL DR DL HR HL,3,T,60,success,0,0,0,0,0,23,55,0,0,60,0,0,3,0,0
+pre,point-forward,CR CL DR DL HR HL,3,RT,60,success,60,60,0,0,0,60,0,0,0,60,0,0,0,0,0
+pre,point-forward,CR CL DR DL HR HL,6,C,60,success,0,0,0,0,0,2,58,0,0,60,0,0,0,0,0
+pre,point-forward,CR CL DR DL HR HL,6,R,60,success,60,60,0,0,0,60,0,0,0,60,0,0,0,1,0
+pre,point-forward,CR CL DR DL HR HL,6,T,60,success,0,0,0,0,0,20,58,0,0,60,0,0,0,0,0
+pre,point-forward,CR CL DR DL HR HL,6,RT,60,success,60,60,0,0,0,60,0,0,0,60,0,0,0,1,0
+pre,forward-no-tail,CR CL HR HL,3,C,40,success,0,0,0,0,0,3,37,0,0,40,0,0,0,0,0
+pre,forward-no-tail,CR CL HR HL,3,R,40,success,40,40,0,0,0,40,0,0,0,40,0,0,0,0,0
+pre,forward-no-tail,CR CL HR HL,3,T,40,success,0,0,0,0,0,3,37,0,0,40,0,0,0,0,0
+pre,forward-no-tail,CR CL HR HL,3,RT,40,success,40,40,0,0,0,40,0,0,0,40,0,0,0,0,0
+pre,forward-no-tail,CR CL HR HL,6,C,40,success,0,0,0,0,0,0,38,0,0,40,0,0,0,0,0
+pre,forward-no-tail,CR CL HR HL,6,R,40,success,40,40,0,0,0,40,0,0,0,40,0,0,0,1,0
+pre,forward-no-tail,CR CL HR HL,6,T,40,success,0,0,0,0,0,0,38,0,0,40,0,0,0,0,0
+pre,forward-no-tail,CR CL HR HL,6,RT,40,success,40,40,0,0,0,40,0,0,0,40,0,0,0,1,0
+pre,point-drop,DR DL,3,C,20,front_low,0,0,0,0,0,2,18,0,0,20,0,0,0,0,0
+pre,point-drop,DR DL,3,R,20,front_low,20,20,0,0,0,20,0,0,0,20,0,0,0,0,0
+pre,point-drop,DR DL,3,T,20,front_low,0,0,0,0,0,20,18,0,0,20,0,0,3,0,0
+pre,point-drop,DR DL,3,RT,20,front_low,20,20,0,0,0,20,0,0,0,20,0,0,0,0,0
+pre,point-drop,DR DL,6,C,20,front_low,0,0,0,0,0,2,20,0,0,20,0,0,0,0,0
+pre,point-drop,DR DL,6,R,20,front_low,20,20,0,0,0,20,0,0,0,20,0,0,0,0,0
+pre,point-drop,DR DL,6,T,20,front_low,0,0,0,0,0,20,20,0,0,20,0,0,0,0,0
+pre,point-drop,DR DL,6,RT,20,front_low,20,20,0,0,0,20,0,0,0,20,0,0,0,0,0
+pre,reach,BR BL,3,C,20,success,9,9,7,0,0,1,0,4,0,20,0,0,0,0,0
+pre,reach,BR BL,3,R,20,success,20,20,1,1,1,20,0,0,0,20,0,0,0,1,0
+pre,reach,BR BL,3,T,20,success,9,9,7,0,0,1,0,4,0,20,0,0,0,0,0
+pre,reach,BR BL,3,RT,20,success,20,20,1,1,1,20,0,0,0,20,0,0,0,1,0
+pre,reach,BR BL,6,C,20,success,8,8,15,0,0,0,2,8,2,20,0,0,0,0,0
+pre,reach,BR BL,6,R,20,success,20,20,1,1,1,19,0,0,0,20,0,0,0,1,1
+pre,reach,BR BL,6,T,20,success,8,8,15,0,0,0,2,8,2,20,0,0,0,0,0
+pre,reach,BR BL,6,RT,20,success,20,20,1,1,1,19,0,0,0,20,0,0,0,1,1
+pre,side-order,AR AL ER EL,3,C,40,success,40,40,0,0,0,2,36,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,3,R,40,success,40,40,0,0,0,2,36,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,3,T,40,success,40,40,0,0,0,2,36,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,3,RT,40,success,40,40,0,0,0,2,36,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,6,C,40,success,40,40,0,0,0,0,34,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,6,R,40,success,40,40,0,0,0,0,34,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,6,T,40,success,40,40,0,0,0,0,34,0,0,40,0,0,0,0,0
+pre,side-order,AR AL ER EL,6,RT,40,success,40,40,0,0,0,0,34,0,0,40,0,0,0,0,0
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,3,C,70,success,67,67,1,0,0,47,7,0,0,70,0,0,0,0,0
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,3,R,70,success,67,67,1,0,0,47,7,0,0,70,0,0,0,0,0
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,3,T,70,success,67,67,1,0,0,47,7,0,0,70,0,0,0,0,0
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,3,RT,70,success,67,67,1,0,0,47,7,0,0,70,0,0,0,0,0
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,6,C,70,success,66,66,4,1,1,44,10,1,3,70,0,0,0,2,1
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,6,R,70,success,66,66,4,1,1,44,10,1,3,70,0,0,0,2,1
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,6,T,70,success,66,66,4,1,1,44,10,1,3,70,0,0,0,2,1
+pre,stand-core,Knod Kshake Kclap Karms Kopen Kshrug Ksalute,6,RT,70,success,66,66,4,1,1,44,10,1,3,70,0,0,0,2,1
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,3,C,90,success,82,82,1,0,0,28,27,0,0,90,0,0,0,0,0
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,3,R,90,success,82,82,1,0,0,28,27,0,0,90,0,0,0,0,0
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,3,T,90,success,82,82,1,0,0,28,27,0,0,90,0,0,0,0,0
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,3,RT,90,success,82,82,1,0,0,28,27,0,0,90,0,0,0,0,0
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,6,C,90,success,88,88,5,2,1,24,27,0,2,90,0,0,0,2,1
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,6,R,90,success,88,88,5,2,1,24,27,0,2,90,0,0,0,2,1
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,6,T,90,success,88,88,5,2,1,24,27,0,2,90,0,0,0,2,1
+pre,floor-core,FKnod FKshake FKclap FKarms FKopen FKshrug FKsalute FKpoint_r FKpoint_l,6,RT,90,success,88,88,5,2,1,24,27,0,2,90,0,0,0,2,1

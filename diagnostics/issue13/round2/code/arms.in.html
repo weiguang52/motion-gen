@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R13 · 收手时的肘腕变化</title><style>
+@@STYLE@@
+body{max-width:1140px}#strip{grid-template-columns:repeat(2,minmax(240px,1fr))}
+#strip article.c{background:#fafffe}canvas{max-height:min(64vh,660px);width:100%;object-fit:contain}
+#task{font-weight:600;font-size:17px;margin:10px 0 6px}#case{max-width:min(70vw,620px)}
+.metric{grid-template-columns:repeat(2,auto);gap:3px 16px}.metric b{font-size:14px}
+#reason{margin-top:6px;font-weight:650;color:#835015}#status[hidden]{display:none}
+@media(max-width:680px){#strip{grid-template-columns:repeat(2,minmax(212px,1fr))}#case{max-width:80vw}}
+</style>
+<header><div><small class=kicker>T2M　/　MOTION-GEN　·　#13　/　补充检查</small>
+<h1>收手时的肘腕变化</h1></div><b id=total></b></header>
+<div id=status>正在载入双视角骨架…</div>
+<main hidden>
+<section><div class=bar>
+<label>样本 <select id=case></select></label>
+<button id=prev>上一条</button><button id=next>下一条</button></div>
+<div id=task></div><div class="line quiet"><span id=where></span><span>正侧同步　·　右臂橙色　·　左臂青色</span></div>
+<div id=reason></div></section><div id=strip></div>
+<section class="bar controls">@@CONTROLS@@</section>
+<details open><summary>如何看片</summary>
+<p>每组两段使用同一提示词、种子、历史和收尾曲线。左边按双肩限制角速度，右边在同一条动作轨迹上给肘、腕也留出时间。T 只改收尾，RT 同时调整检索。后缀 6 表示按两肩、两肘、两腕一起分配时间。两版都保留前 18 帧和最后一帧。</p>
+<p>页面列出肘或腕局部角速度超过 1,000°/秒，或两版自动判定改变的所有配对。按两版最高肘腕速度降序排列。这是有意挑出的复核样本，不能用本页的通过比例推断整体效果。</p>
+<p>切换样本会暂停在左侧肘或腕峰值处。建议点击逐帧或四分之一倍速，关注肘是否突然翻转、手腕是否跳步、回落是否自然。腕轴表示手腕局部方向，不含手指。左侧峰值可能出现在保留的起势内，此时两边都会保留该动作。</p>
+<p>摆动按高位腕横移至少三段，末帧腕低于肩至少 35 cm 记回落，前指则检查胸部坐标系下向前伸臂的持续帧。物理告警只含接缝、超过 5 cm 的网格穿地和肩速超过 1,000°/秒。肘腕峰值为额外诊断。</p></details>
+<div id=review class=line><small id=note>标注仅保存在本页，关闭前请导出。</small><button id=save>导出复核 CSV</button></div>
+</main>
+<script type="application/octet-stream" id="payload">@@PAYLOAD@@</script>
+<script>
+const $=id=>document.getElementById(id),track=$('track'),select=$('case'),buf=b=>Uint8Array.from(atob(b),x=>x.charCodeAt(0));
+const colors=['#3cddd1','#ffa361'],parents=[-1,0,0,0,1,2,3,4,5,6,7,8,9,9,9,12,13,14,16,17,18,19],marks={};
+let data,seq=[],length=90,f=0,play=false,clock=0,dirty=true,side=1,activeRelease=true;
+@@DRAW@@
+const cohorts={main:'正式组',confirm:'追加组',fresh:'独立新种子'};
+const label={18:'左肘',19:'右肘',20:'左腕',21:'右腕'};
+const rowid=r=>[r.cohort,r.arm,r.q,r.seconds,r.seed].join(',');
+const peak=i=>data[select.selectedIndex].rows[i].peak_frame;
+function jump(i){f=Math.max(0,Math.min(length-1,i));play=false;dirty=true;$('play').textContent='播放'}
+function show(){
+ const c=data[select.selectedIndex],grid=$('strip');
+ length=c.n;track.max=length-1;side=c.text.includes('right')?1:0;
+ $('task').textContent=c.text;
+ $('where').textContent=cohorts[c.cohort]+'　·　'+c.q+'　·　'+length/30+' 秒　·　种子 '+c.seed+'　·　30 FPS';
+ let reasons=[];
+ if(c.severity>1000)reasons.push('肘腕峰值超过 1,000°/秒');
+ if(c.difference)reasons.push('两版判定有变化');
+ if(c.rows[0].peak_frame<18)reasons.push('峰值在保留的前 18 帧内');
+ $('reason').textContent=reasons.join('　·　');
+ grid.replaceChildren();
+ seq=c.rows.map((r,i)=>{
+  const a=document.createElement('article');a.className=i?'c':'';
+  const risk=r.deep||r.seam_fail||r.shoulder_fail;
+  let good=r.success&&(c.q.startsWith('D')?r.front_low:r.both);
+  let status=risk?'物理告警':good?'主动作并回落':r.success?'主动作达标':'未达到主要求';
+  const lines=[['肘 / 腕峰值',r.elbow.toFixed(0)+' / '+r.wrist.toFixed(0)+' °/s'],['肩速峰值',r.shoulder_deg_s.toFixed(0)+' °/s'],['手腕单帧最大位移',r.peak_wrist_cm.toFixed(1)+' cm'],['峰值位置',label[r.peak_joint]+' · 第 '+(r.peak_frame+1)+' 帧'],[c.q.startsWith('D')?'前指且回落':'高位横移',c.q.startsWith('D')?(r.front_low?'是':'否'):r.legs+' 段'],['末帧腕肩高差',r.end_cm.toFixed(1)+' cm']];
+  a.innerHTML='<div class="ct"><h3>'+r.arm+(i?'　肩、肘和腕':'　仅肩')+'</h3><span class="flag '+(good&&!risk?'pass':'fail')+'">'+status+'</span></div><canvas width=480 height=784></canvas><div class=metric>'+lines.map(([k,v])=>'<span>'+k+'</span><b>'+v+'</b>').join('')+'</div>';
+  const box=document.createElement('div'),s=document.createElement('select');
+  for(let v of ['待审','自然','肘部突跳','腕部突跳','侧伸','幅度不足','未收手','其他'])opt(s,v,v);
+  s.value=marks[rowid(r)]||'待审';
+  s.onchange=()=>{if(s.value==='待审')delete marks[rowid(r)];else marks[rowid(r)]=s.value;$('note').textContent='已标注 '+Object.keys(marks).length+' 段，关闭前请导出。'};
+  box.append(s);a.append(box);grid.append(a);
+  return {g:a.querySelector('canvas').getContext('2d'),x:skel(c.points[i]),val:r}
+ });
+ jump(peak(0))
+}
+async function init(){
+ const bytes=buf($('payload').textContent.trim());
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ data=await new Response(stream).json();
+ data.forEach((x,i)=>opt(select,(i+1)+' · '+cohorts[x.cohort]+' · '+x.q+' '+x.n/30+'s · '+x.rows[0].arm+' · '+x.seed+' · '+Math.round(x.severity)+'°/s',i));
+ $('total').textContent=data.length+' 对复核样本　·　两版同步';
+ select.onchange=show;
+ for(const [k,d] of [['prev',-1],['next',1]])$(k).onclick=()=>{select.selectedIndex=(select.selectedIndex+d+data.length)%data.length;show()};
+ $('play').onclick=()=>{play=!play;clock=performance.now();$('play').textContent=play?'暂停':'播放'};
+ $('peak').textContent='左版肘腕峰值';$('peak').onclick=()=>jump(peak(0));
+ const b=document.createElement('button');b.textContent='右版肘腕峰值';b.onclick=()=>jump(peak(1));$('peak').after(b);
+ $('less').onclick=()=>jump(f-1);$('more').onclick=()=>jump(f+1);$('speed').value='0.5';
+ track.oninput=()=>jump(+track.value);$('axes').checked=true;
+ $('axes').onchange=$('trace').onchange=$('zoom').onchange=()=>dirty=true;
+ $('save').onclick=()=>{let csv='\ufeffcohort,arm,q,seconds,seed,review\r\n'+Object.entries(marks).map(([k,v])=>k+','+v).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='issue13_arms_review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ show();document.querySelector('main').hidden=false;$('status').hidden=true;requestAnimationFrame(redraw);
+}
+init().catch(e=>{$('status').textContent='打开失败 · '+e.message;console.error(e)})
+</script></html>

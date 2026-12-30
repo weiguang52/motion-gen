@@ -1,0 +1,19 @@
+{
+  "adapter": "11bd737997626d4d3ec85ab1664a19e3f4f68a87f193b39332810efe65a72e77",
+  "checkpoint": "d83f118f8d74db76249db86dcf9982a8229f43ef4e9fa11f683019d6230dd486",
+  "variant": "r13_20261213",
+  "stage": "b18",
+  "slots": 200,
+  "launches": 16,
+  "runner": {
+    "entry.py": "02d69f42e7055d5020052b35602d54a290c259e38cce1c82d4cb26618436e3e2",
+    "policy.py": "355581891f85e084519ae25a986994e11d7a6ec8e3b1d6f6a111b134ce703437",
+    "common.py": "5b08d1120885ded01d4d6ccd1b064f3b78339b30a8a0170adae26b3dcbf19e57",
+    "driver.py": "06322153fb26eda543dcc0e82ed236772934dab2e65fcac82cf20538b13acee7",
+    "score_base.py": "80a8edd286838f3398a725c9e7a9a5ceea1a48ffd1cba7ce2430e9c425284b6f",
+    "audit.py": "a2b93c1f1fd5c63f4f83a2feddb1f71dfe0abf06ff2834cc5fc070597a94215d",
+    "transport.py": "53e62450eeee3c13177c06f889263e0b210376d3445fe2600eff699ea6dbda0c"
+  },
+  "manifest_sha256": "834cbfc06d967ed07860b9c20fcc2162aca23383b8228b0e0a8755d8ac783cea",
+  "branch_base": "c1213cf060ea287a74020eb75c434f523825803a"
+}
