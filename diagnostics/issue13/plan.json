@@ -1,0 +1,55 @@
+{
+  "source": "c77c2a39f81efa7268caf18a783f95c94760f3d7",
+  "base": "f993bfa32dbf453e10275c10c3e024748cb0f335",
+  "fps": 30,
+  "steps": 16,
+  "cfg": 5,
+  "frames": [
+    90,
+    180
+  ],
+  "old": [
+    1274257381,
+    1186540646,
+    1783588537,
+    862365450,
+    33900418
+  ],
+  "new": [
+    211804399,
+    358592992,
+    1954567659,
+    2104969987,
+    807969405
+  ],
+  "prompts": {
+    "P1": "a person waves their right hand in greeting.",
+    "P2": "a person raises their right hand and waves hello.",
+    "P3": "a person bends their right elbow and waves their hand from side to side.",
+    "P4": "a person waves their right hand twice, then lowers it.",
+    "P5": "a person raises the right arm forward and waves the right hand side to side twice, then lowers the arm back down",
+    "L1": "a person waves their left hand in greeting.",
+    "L2": "a person raises their left hand and waves hello.",
+    "L3": "a person bends their left elbow and waves their hand from side to side.",
+    "L4": "a person waves their left hand twice, then lowers it.",
+    "L5": "a person raises the left arm forward and waves the left hand side to side twice, then lowers the arm back down",
+    "SR": "a person keeps waving their right hand continuously throughout the clip.",
+    "GR": "A person waves the right hand back and forth in greeting.",
+    "FSR": "a person stays seated on the floor and keeps waving their right hand continuously throughout the clip.",
+    "FGR": "A person stays seated on the floor and waves the right hand back and forth in greeting.",
+    "FTR": "a person stays seated on the floor and waves their right hand twice, then lowers it.",
+    "SL": "a person keeps waving their left hand continuously throughout the clip.",
+    "GL": "A person waves the left hand back and forth in greeting.",
+    "FSL": "a person stays seated on the floor and keeps waving their left hand continuously throughout the clip.",
+    "FGL": "A person stays seated on the floor and waves the left hand back and forth in greeting.",
+    "FTL": "a person stays seated on the floor and waves their left hand twice, then lowers it."
+  },
+  "arms": {
+    "A": null,
+    "B": 0.0,
+    "C": 1.0,
+    "D30": 0.3,
+    "D50": 0.5
+  },
+  "criteria": "frozen #198 high wrist >= -15 cm, longest segment, 5 frame smoothed shoulder-axis excursions >= 8 cm, >=3 legs; end <= -35 cm. Add 6/10 cm sensitivity. Lowering commanded on P4 P5 L4 L5 FT. Side leakage and final third sustain reported separately."
+}
