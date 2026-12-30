@@ -175,3 +175,7 @@ stream_batch_outputs/
 /outputs/hymotion_compile_cache/
 
 /outputs/hymotion_perf_issue6_release_20261204/
+
+# Offline research packs, non-redistributable weights and private evaluations
+/outputs/round1*/
+/round1/.cache/

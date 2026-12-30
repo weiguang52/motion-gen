@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>地坐续写 · Round 11 实测记录</title>
+<style>
+:root{--ink:#153143;--muted:#466170;--base:#f3f6f7;--line:#d6e2e6;--jade:#087569;--warm:#a44d16}
+*{box-sizing:border-box}
+body{background:var(--base);color:var(--ink);margin:0;font:16px/1.63 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main,header>div,nav>div,footer{max-width:1380px;margin:auto;padding:0 28px}
+header{background:#122f3b;color:white;padding:33px 0 30px;border-top:5px solid #56c5a1}
+h1,h2,h3,p{margin:0}
+header h1{font-size:clamp(26px,3.1vw,44px);line-height:1.35;margin:12px 0 15px;letter-spacing:.02em}
+header p{color:#d3e7eb;max-width:880px}
+header small{font:600 .88rem/1.5 monospace;letter-spacing:.13em;color:#96ded1}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 0}
+a{color:#00695e;text-underline-offset:4px}
+.actions a{font-weight:650;background:#f0f7f8;color:#114556;text-decoration:none;border-radius:6px;padding:9px 14px}
+.actions a:first-child{background:#8de2c6;color:#102e3b}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #d08c39;outline-offset:2px}
+nav{position:sticky;top:0;border-bottom:1px solid #cedddd;z-index:9;background:white}
+nav>div{display:flex;gap:25px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:#375867;padding:14px 0 11px;border-bottom:3px solid transparent;font-weight:600;font-size:15px}
+nav a:hover,nav a.selected{color:#00756a;border-color:#00756a}
+article{scroll-margin-top:76px;margin:38px 0}
+h2{font-size:24px;letter-spacing:.015em;line-height:1.5}
+h2 b{color:var(--jade);font:500 20px monospace;padding-right:10px}
+article>p,footer p{margin:9px 0 14px;max-width:990px;color:var(--muted)}
+section{scroll-margin-top:80px;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden;margin:16px 0}
+section h3{font-size:17px;margin:16px 18px 8px}
+section>p{color:var(--muted);font-size:14px;max-width:1080px;margin:6px 18px 14px}
+.scroll{overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;white-space:nowrap;width:100%;font:14px/1.48 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 15px;border-top:1px solid #e0eaee;background:white}
+thead th{background:#eef3f6;color:#365361;font-size:13px}
+tr>:first-child{text-align:left;position:sticky;left:0;z-index:1;box-shadow:1px 0 #e7eef0}
+tbody tr:nth-child(even)>*{background:#f8fafb}
+tbody tr.candidate>*{background:#e3f4ee;color:#00584f;font-weight:650}
+tbody tr:hover>*{background:#fdf2df}
+body.focused .archive{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px auto}
+.stats div{border:1px solid var(--line);background:white;border-radius:9px;padding:16px 18px}
+.stats small,.stats span{display:block;font-size:14px;color:var(--muted)}
+.stats strong{display:block;color:#096c62;font-size:clamp(20px,2.15vw,30px);margin:6px 0;line-height:1.3;font-variant-numeric:tabular-nums}
+.stats div:last-child strong{color:#97511e}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+button{font:inherit;color:var(--jade);border:1px solid #a9bfc4;background:white;border-radius:5px;cursor:pointer;padding:6px 12px}
+button[aria-pressed=true]{color:white;background:var(--jade)}
+.callout{padding:16px 19px;border-left:4px solid #dc8d42;border-radius:2px;background:#fff6e8;color:#73431a}
+.peak{display:grid;gap:12px 28px;grid-template-columns:1fr 1fr;padding:8px 18px 18px}
+.peak div{display:grid;grid-template-columns:62px 1fr 36px;gap:10px;align-items:center;font-size:14px}
+.peak b{text-align:right}
+meter{width:100%;height:19px;border-radius:3px;appearance:none;background:none}
+meter::-webkit-meter-bar{background:#e9eef0;border:0;border-radius:2px}
+meter::-webkit-meter-optimum-value{background:#b77332}
+.candidate meter::-webkit-meter-optimum-value{background:#078070}
+footer{padding-bottom:45px;border-top:1px solid var(--line);font-size:14px}
+footer strong{display:block;margin-top:18px}
+code{overflow-wrap:anywhere}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}main,header>div,nav>div,footer{padding-inline:16px}.peak{grid-template-columns:1fr}th,td{padding:9px 12px}}
+@media(max-width:510px){.stats div{padding:12px}.stats{gap:7px}.stats small,.stats span{font-size:12px}header{padding:22px 0}.actions a{font-size:14px;padding:8px 10px}nav>div{gap:18px}h2{font-size:21px}nav a{font-size:14px}th,td{padding:8px 10px}section>p{margin-inline:12px}article{margin-top:26px}}
+@media print{header{background:none;color:#000}header p,header small{color:#333}nav,.tools,.actions{display:none}.scroll{overflow:visible}section{break-inside:avoid}table{font-size:9px}th,td,thead th{padding:4px;font-size:9px}main{padding:0}body{background:white;print-color-adjust:exact}tr>:first-child{position:static}.stats strong{font-size:17px}}
+</style></head>
+<body><header><div><small>MOTION-GEN　/　ISSUE 10　/　ROUND 11</small>
+<h1>坐稳之后，抬手还会突然跳动吗？</h1>
+<p>同一组 R10 权重，重做手臂历史约束的释放方式。检查肩部起势、表达质量与响应速度，并把未参与选型的日常动作交给独立盲评。</p>
+<div class="actions"><a href="Round11_Review.html#95">复查 95 和 91</a><a href="Round11_Blind_Quick.html">先盲评 24 对</a><a href="Round11_Blind.html">全量盲评 192 对</a><a href="Round11_Notes.md">量化简表 MD</a></div></div></header>
+<nav aria-label="本页目录"><div>__LINKS__</div></nav>
+<main>__STATS__
+<div class="tools"><button type="button" id="toggle" aria-pressed="false">回归表只看 R10、R11</button><span>绿色行标记 R11。A 与 B 是训练种子，盲评页的 A、B 仅表示画面位置。宽表可横向滚动。</span></div>
+__SECTIONS__
+</main>
+<footer><strong>复核与边界</strong>
+<p>研究分支 <code>codex/issue10-round1</code>　·　选型指纹 <code>__SELECTION__</code></p>
+<p>查看 <a href="Round11_Review.html#91">原 91</a>、<a href="Round11_Review.html#P">R11 起势峰值</a>、<a href="Round11_Review.html#RA">R10 A 起势峰值</a>、<a href="Round11_Review.html#RB">R10 B 起势峰值</a>、<a href="Round11_Review.html#FA">横摆不足</a>或<a href="Round11_Review.html#CA">接触风险</a>。评审入口均为离线文件，每个页面内置逐帧投影。盲评材料不附答案。</p>
+<p>本轮未更新权重，未执行机器人逆解、限速或仿真。测得的肩速只用于人体动作研究，无法据此判断真实设备能否安全执行。保留原有生产服务。</p>
+</footer><script>
+const toggle=document.getElementById('toggle');
+toggle.onclick=()=>{const x=document.body.classList.toggle('focused');toggle.setAttribute('aria-pressed',x);toggle.textContent=x?'显示历史对照':'回归表只看 R10、R11'};
+const links=[...document.querySelectorAll('nav a')];
+function track(){
+ const top=links.map(a=>document.querySelector(a.hash).getBoundingClientRect().top);
+ let i=0;for(let j=0;j<top.length;j++)if(top[j]<=115)i=j;
+ links.forEach((a,j)=>a.classList.toggle('selected',j===i));
+}
+addEventListener('scroll',track,{passive:true});track();
+</script></body></html>

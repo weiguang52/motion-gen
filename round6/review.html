@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>T2M · 地坐续写与起立复核</title>
+<style>
+:root{--bg:#f2f5f4;--edge:#d9e2e0;--ink:#152f3a;--muted:#516871;--teal:#076358;--amber:#97380f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main,.nav{width:min(1440px,96%);margin:auto}
+header{background:#122d38;color:#f7fcff}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 0}nav{display:flex;gap:18px}nav a{color:#c4e5da;text-decoration:none;font-size:14px}.brand{font:600 13px/1.4 ui-monospace,monospace;letter-spacing:.1em}b{font-weight:650}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.04em;line-height:1.35}h2{font-size:21px}h3{font-size:17px}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:26px 0 18px}.intro p,.minor{font-size:14px;color:var(--muted)}.lead{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.08em}
+.warning{padding:11px 16px;border-left:4px solid #b55520;background:#fff3e3;color:#793814;border-radius:3px 9px 9px 3px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(288px,1fr);gap:16px;align-items:start}
+.box{min-width:0;border:1px solid var(--edge);background:white;border-radius:14px;overflow:hidden}
+#screen{display:block;width:100%;aspect-ratio:1440/880;object-fit:contain;background:#162f38}#strip{width:100%;border:1px solid var(--edge)}.bar,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pad{padding:15px 18px}.actions{justify-content:flex-start}.stack{display:grid;gap:10px}
+button,select,input,a.button,textarea{font:inherit;color:inherit;border:1px solid #c6d4d4;background:#fff;border-radius:8px;padding:6px 12px;min-height:36px;max-width:100%;line-height:1.55}
+select,textarea,input{width:100%}button,a.button{cursor:pointer;font-size:14px;font-weight:500;text-decoration:none}button:hover,a.button:hover{background:#eef8f3;border-color:var(--teal)}:focus-visible{outline:3px solid #00a491;outline-offset:1px}button.main,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+#name{font-size:19px}#key{font:12px ui-monospace,monospace;color:var(--teal)}
+#prompt{font-size:15px;overflow-wrap:anywhere;margin:3px 0 10px}#tips{color:var(--muted);font-size:13px}
+aside label{color:var(--muted);font-size:13px}#list{max-height:325px;overflow:auto;display:grid;gap:4px;padding:4px}
+#list button{width:100%;text-align:left;border:none;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#list small{font-size:11px;white-space:nowrap}.ribbon{border-top:1px solid var(--edge);margin-top:12px;padding-top:12px}
+#details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}#details div{background:#f5f8f7;border-radius:8px;padding:10px;font-variant-numeric:tabular-nums;font-size:13px;overflow-wrap:anywhere}#details b{display:block}
+section.box{margin-top:20px;padding:20px}.scroll{overflow-x:auto;margin:12px 0 18px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:14px}td,th{padding:8px 13px;border-bottom:1px solid #e4ecea}th{background:#eaf2ef;font-weight:650}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#f3f8f6}tbody tr:hover{background:#f7faf8}
+summary{cursor:pointer;color:var(--teal);font-weight:550}summary::marker{color:var(--teal)}footer{padding:18px 0 36px;color:var(--muted)}footer a{color:var(--teal)}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.nav{flex-wrap:wrap;gap:10px}#list{max-height:225px}}
+@media(max-width:580px){.nav,main{width:94%}nav{gap:12px}nav a{font-size:13px}.intro{margin-top:18px;gap:6px}section.box,.pad{padding:12px}#details{gap:4px}#details div{padding:7px;font-size:12px}#details b{min-height:39px}.bar{gap:6px}button,a.button{font-size:13px;padding:5px 9px}th,td{padding:6px 9px}.intro p{font-size:13px}.warning{font-size:14px}}
+[hidden]{display:none!important}.crop{width:100%;aspect-ratio:900/550;overflow:hidden;background:#edf4f4;position:relative}
+#panel{width:400%;height:300%;max-width:none;position:absolute;top:0;left:0;display:block}
+#position{accent-color:var(--teal);padding:0;margin:6px 0 0;cursor:pointer}
+#stamp{font:13px system-ui;color:var(--teal);font-variant-numeric:tabular-nums}
+button:disabled{opacity:.45;cursor:default}
+</style></head>
+<body>
+<header><div class="nav"><span class="brand">MOTION-GEN &nbsp; / &nbsp; T2M &nbsp; / &nbsp; 06</span><nav><a href="#review">动作对照</a><a href="#results">双种子</a><a href="#language">语义</a><a href="#limits">逆解</a></nav></div></header>
+<main>
+<div class="intro"><div><div class="lead">HY-MOTION LITE　·　单流续写　 /　两次 4k</div><h1>手撑起立与地坐表达</h1></div><p>2026 年 12 月 13 日　 ·　 同一历史与采样种子<br>每组含 20 帧历史和 3 秒或 6 秒续写，30 FPS</p></div>
+<div class="warning"><b>仅供离线复核。</b> 起立腕心和原始关节角速度明显改善，手指与足底仍会下穿。28 自由度逆解仍超出 URDF 速度限制，未上机。</div>
+<div class="grid" id="review">
+<article class="box">
+<div class="pad"><div class="bar"><h2 id="name">对照视频</h2><span id="key"></span></div><p id="prompt"></p>
+<div class="bar"><div class="actions"><button id="prev">上一条</button><button id="next" class="main">下一条</button><button id="join">查看接缝</button><button id="step" aria-pressed="false">逐帧</button></div>
+<div class="actions"><button id="slow" aria-pressed="false">半速</button><a class="button" id="open" target="_blank" rel="noopener">单独打开</a></div></div></div>
+<video controls loop playsinline id="screen" preload="metadata" aria-label="三组同步动作对比"></video>
+<div id="frames" hidden>
+<div class="crop"><img id="panel" alt="当前帧的正面和侧面动作对比"></div>
+<div class="pad"><div class="bar"><div class="actions"><button id="backFrame">前一帧</button><button id="nextFrame">后一帧</button>
+<button id="exitFrames">返回视频</button></div><output id="stamp" for="position"></output></div>
+<input aria-label="按帧定位，支持方向键" type="range" id="position" min="0" step="1" value="20"></div></div>
+<div class="pad"><p id="tips"></p><div id="details"></div>
+<details class="ribbon" id="still"><summary>查看六个时刻的静帧对照</summary><img id="strip" alt="接缝、动作中段和结束帧" loading="lazy"></details></div>
+</article>
+<aside class="box pad"><div class="bar"><h3>审阅清单</h3><span id="count" class="minor"></span></div>
+<div class="stack"><select id="group" aria-label="视频分组"></select>
+<input type="search" id="query" aria-label="搜索编号和提示词" placeholder="搜索动作、英文或编号">
+<div id="list" aria-label="候选动作"></div></div>
+<div class="stack ribbon">
+<div class="bar"><label for="mark">个人复核</label><span id="done" class="minor"></span></div>
+<select id="mark"><option value="">未审</option><option>可接受</option><option>动作不符</option><option>接触异常</option><option>速度异常</option><option>需讨论</option></select>
+<textarea id="note" rows="2" placeholder="记下出现问题的时间或关节" aria-label="意见"></textarea>
+<div class="bar"><button id="save" class="main">导出审核 JSON</button><span class="minor" id="saved">仅本页面保存</span></div>
+</div></aside></div>
+<section class="box" id="results"><h2>双种子回归</h2>
+<p class="minor">A 与 B 在同一冻结底模上分别从头训练接触模块。各 4,000 步，9,804 个可训练参数。评估时沿用相同的 40 段地坐历史，每段 5 个噪声种子。静止和起立分别有 200 条。</p>
+<div class="scroll" id="actionsTable"></div><h3>实际 NPY 和端到端耗时</h3>
+<p class="minor">原版 f993bfa 接口在隔离进程内运行，每种设置 80 次缓存命中和 80 次未命中。含导出与读取，单位毫秒。冷指文本特征未命中，不包含首次加载权重。</p>
+<div class="scroll" id="http"></div><h3>接触和下穿</h3>
+<p class="minor">每版共 81,000 个输出帧。手和脚各自查最低点，同一帧可能同时计入两列。下穿按低于地面 5 厘米统计。腕心按起立片段统计，手和脚按网格帧统计。腕心过线仍可能发生指尖下穿。</p>
+<div class="scroll" id="parts"></div>
+<p>手掌列为单独验证的推理选项，修正地坐表达与静止时手腕末端的方向，不改起立动作。手撑卸载用前半段接近地面、最后 12 帧双手离地估计，无法证实实际受力。</p>
+</section>
+<section class="box" id="language"><h2>换词、否定和动作顺序</h2>
+<p class="minor">短句由有限的英语规则补充地坐上下文。四段历史 × 五个采样种子，共 20 条。多个短句映射到同一文本，不可把每个别名都当成一次独立的泛化成功。</p>
+<div class="scroll" id="syntax"></div>
+<h3>只有一次向外摆动，算挥手吗？</h3><p>此处要求在正确姿态阶段内，右手抬起并完成左右两个方向的明显换向。末端站稳但没挥够，仍算失败。下表区分主版本和独立的相位实验。相位实验只把起立前的局部引导提前四分之一周期，保留原来的抬手速度和起立时间。</p>
+<div class="scroll" id="ordering"></div></section>
+<section class="box" id="limits"><h2>30 Hz 离线逆解</h2>
+<p>每版 600 条运动，输入有 20 帧历史，按真实时间送入 28 自由度 Pink，滤波和插值后为 90 Hz。下表以 200 条起立为主。机器人每个关节都有自己的限制，不能用人体关节的 740°/s 替代。表中的手腕和足踝误差为各片段平均位置误差的中位数。</p>
+<div class="scroll" id="ik"></div><p>对 A、B 各 600 条固定同一组 30 Hz 关节角，改用线性或保形三次插值（PCHIP）后，90 Hz 角度越界均从 262 条降到 0 条。超过关节速度限制的仍有 430 条，包括全部起立。只改插值无法解决速度问题。</p>
+<h3>原时长内能否保留所有姿态？</h3>
+<p>固定接缝，原样经过所有 30 Hz 关节角。即使可以任意分配各帧时长，仅按关节速度上限算出的最短时间也会超过部分片段的原时长。对应数字附在主表视频下方。若强制保留时间戳，则至少有一个关节必须偏离原轨迹，表中给出这项不可避免的最大角度改变量。</p>
+<p>两组均有 37 条保留原路径时会超时。36 条地坐表达与 R5 相同，新增 1 条起立。<a href="?clip=duration_P01-rise-11#review">复看新增的 3 秒起立反例</a>。</p>
+<div class="scroll" id="budget"></div>
+<p class="minor">末两列为原始轨迹与固定时间限速对照的腕心跟踪误差中位数。5° 仅作描述。限速对照使用完整未来信息，未约束加速度，也没有验证接触。固定基座、相对骨盆缩放、限制目标速度。没有执行动力学、支撑力、平衡、碰撞或硬件验证。超限样本禁止直接用于机器人控制。</p></section>
+<footer>离线复核材料，仅限获准的研究用途。对照视频由真实运行结果渲染。<a href="#review">回到视频</a></footer>
+</main>
+<script>
+const DATA=/*PAYLOAD*/;
+const el=id=>document.getElementById(id), rows=DATA.rows, metrics=DATA.metrics;
+const groups={all:'全部对照',npy:'主表 · HTTP 导出',swap:'互换时长 · 同一动作',slow:'慢速起立 · 失败样本',crossover:'同一前缀 · 起立换词',extra:'独立前缀 · 语义与顺序',palm:'可选修正 · 手掌',timing:'可选修正 · 挥手相位',duration:'逆解超时 · 3 秒起立'};
+const storeKey='motiongen-06-20261213';
+let chosen=0, visible=[], edits={};
+try{edits=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){el('saved').textContent='请在关闭前导出'}
+function option(key,label){const node=document.createElement('option');node.textContent=label;node.value=key;el('group').appendChild(node)}
+for(const [k,t] of Object.entries(groups))option(k,t);
+function fill(){
+const g=el('group').value, search=el('query').value.trim().toLowerCase();
+visible=rows.map((r,i)=>i).filter(i=>(g==='all'||rows[i].tag===g)&&[rows[i].zh,rows[i].prompt,rows[i].id].join(' ').toLowerCase().includes(search));
+el('list').textContent='';el('count').textContent=visible.length+' / '+rows.length;
+if(!visible.length)el('list').textContent='无匹配项，请换个关键词。';
+for(const i of visible){const row=rows[i],b=document.createElement('button'),small=document.createElement('small');
+b.setAttribute('aria-pressed',String(chosen===i));b.append((edits[row.key]?.mark?'✓ ':'')+String(i+1).padStart(2,'0')+'　'+row.zh);
+small.textContent=row.id.split('-')[0]+' · '+row.n/30+'s';b.appendChild(small);b.onclick=()=>select(i);el('list').appendChild(b)}
+el('done').textContent='已审 '+rows.filter(r=>edits[r.key]?.mark).length+' 条';
+}
+const video=el('screen');
+function select(i){
+ if(i===undefined)return;
+ exitFrames();chosen=i;const r=rows[i];video.pause();video.poster=r.poster;video.src=r.file;
+ video.defaultPlaybackRate=video.playbackRate=el('slow').getAttribute('aria-pressed')==='true' ? 0.5 : 1;
+ el('open').href=r.file;el('strip').src=r.strip;el('name').textContent=r.zh;el('key').textContent=r.id+'   /   '+r.n/30+'s';
+ el('mark').value=edits[r.key]?.mark||'';el('note').value=edits[r.key]?.note||'';
+ el('prompt').textContent=r.prompt;
+ const extra=(r.tag==='npy'||r.tag==='palm'||r.tag==='duration')?'实际导出。浅色手掌为轮廓近似，数值来自完整网格。':'研究骨架。'+(r.tag==='timing'?'实际导出回读到统一骨架。':'展示导出前的原始动作。');
+ el('tips').textContent=groups[r.tag]+'。'+extra+' 蓝色为本人左侧，橙色为右侧。红虚线表示地面以下 5 cm。';
+ el('details').textContent='';
+ r.details.forEach((v,j)=>{let c=document.createElement('div'),b=document.createElement('b');b.textContent=r.labels[j];
+ c.append(b,'末段髋高 '+v.hip_end+' cm',document.createElement('br'),'最低腕心 '+v.wrist+' cm');
+ if(v.hand!==undefined)c.append(document.createElement('br'),'低位帧　手 '+v.hand+' / 脚 '+v.feet);
+ if(v.seconds!==undefined)c.append(document.createElement('br'),'原路径至少 '+v.seconds.toFixed(2)+' s',document.createElement('br'),'定时最少改 '+v.degrees.toFixed(1)+'°');
+ el('details').append(c)});
+ fill();const list=el('list'),button=list.querySelector('[aria-pressed="true"]');if(button){const y=button.getBoundingClientRect().top-list.getBoundingClientRect().top;if(y<0||y+button.offsetHeight>list.clientHeight)list.scrollTop+=y-list.clientHeight/2}
+}
+function filter(){fill();if(!visible.includes(chosen))select(visible[0])}
+el('group').onchange=filter;el('query').oninput=filter;
+function move(step){const n=visible.length;if(n)select(visible[(visible.indexOf(chosen)+n+step)%n])}
+el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
+el('slow').onclick=()=>{const v=el('slow').getAttribute('aria-pressed')!=='true';el('slow').setAttribute('aria-pressed',String(v));video.playbackRate=video.defaultPlaybackRate=v ? 0.5 : 1};
+function exitFrames(){
+ el('frames').hidden=true;video.hidden=false;el('slow').hidden=false;el('step').setAttribute('aria-pressed','false');
+}
+function frame(n){
+ const r=rows[chosen],p=el('panel'),slider=el('position'),len=20+r.n;
+ video.pause();video.hidden=true;el('frames').hidden=false;el('slow').hidden=true;el('step').setAttribute('aria-pressed','true');
+ n=Math.max(0,Math.min(len-1,n));slider.max=len-1;slider.value=n;
+ el('backFrame').disabled=n===0;el('nextFrame').disabled=n===len-1;
+ const src=r.sheets[Math.floor(n/12)];
+ if(p.getAttribute('src')!==src){p.style.visibility='hidden';p.src=src}
+ p.style.transform='translate('+(-(n%4)*25)+'%,'+(-Math.floor(n%12/4)*100/3)+'%)';
+ el('stamp').textContent=(n+1)+' / '+len+' · '+(n<20?'历史 ':n===20?'接缝 ':'续写 ')+((n-20)/30).toFixed(2)+' 秒';
+}
+el('panel').onload=()=>{el('panel').style.visibility='visible'};
+el('panel').onerror=()=>{el('stamp').textContent='读取帧图失败，请打开下方静帧对照';el('still').open=true};
+el('step').onclick=()=>{if(el('frames').hidden)frame(Math.floor((video.currentTime||0)*30));else exitFrames()};
+el('exitFrames').onclick=exitFrames;
+el('position').oninput=e=>frame(Number(e.target.value));
+el('backFrame').onclick=()=>frame(Number(el('position').value)-1);
+el('nextFrame').onclick=()=>frame(Number(el('position').value)+1);
+el('join').onclick=()=>frame(20);
+video.addEventListener('error',()=>{el('still').open=true});
+function record(){const k=rows[chosen].key;edits[k]={mark:el('mark').value,note:el('note').value,at:new Date().toISOString()};
+ try{localStorage.setItem(storeKey,JSON.stringify(edits));el('saved').textContent='当前浏览器已保存'}catch(e){el('saved').textContent='请在关闭前导出'}fill()}
+el('mark').onchange=record;el('note').oninput=record;
+el('save').onclick=()=>{const body=rows.map(r=>({id:r.key,video:r.file,prompt:r.prompt,...(edits[r.key]||{})}));
+const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:'application/json'}));
+const a=document.createElement('a');a.href=url;a.download='round6_review.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+function matrix(id,header,body){
+ const table=document.createElement('table');const head=table.createTHead(),sub=table.createTBody();
+ [header,...body].forEach((values,i)=>{const tr=(i===0?head:sub).insertRow();values.forEach(v=>{let td=document.createElement(i===0?'th':'td');td.textContent=v;tr.appendChild(td)})});el(id).appendChild(table)}
+const dec=x=>x.toFixed(1),lat=x=>x.map(dec).join(' / '), m=metrics.slice(0,3);
+matrix('actionsTable',['原始输出','无前缀一致 / 160','语义 / 160','表达 / 200','单侧 / 80','互换表达 / 200','互换单侧 / 80','静止','起立','起立超速','表达超速','起立峰速 P95°/s'],metrics.map(x=>[x.name,x.original,x.daily,x.expression,x.side,x.swapped,x.swap_side,x.hold,x.rise,x.speed,x.armSpeed,dec(x.p95)]));
+matrix('http',['导出','表达 / 200','单侧 / 80','接缝 / 600','足踝警报 / 600','热 P50 / P95','冷 P50 / P95'],metrics.map(x=>[x.name,x.npy,x.npyside,x.seam,x.warning,lat(x.hot),lat(x.cold)]));
+matrix('parts',['网格','起立腕心 / 200','接近后卸载 / 200','手部帧','表达手部','静止手部','起立手部','足部帧','同步下穿','下穿总帧','最低点属手','持续下穿 / 600'],metrics.map(x=>[x.name,x.wrist,x.unload,x.h,x.he,x.hh,x.hr,x.f,x.both,x.frames,dec(100*x.hand_low/x.frames)+'%',x.sustained]));
+matrix('ik',['逆解','30 Hz 超 740°/s','输出峰速 P95°/s','超速条数 / 200','超速时刻 / 81000','角度越界 / 200','最大越界 °','手部 mm','足踝 mm','全部超速 / 600'],m.map(x=>[x.name,x.ik_over,dec(x.ik_p95),x.ik_speed,x.ik_frames,x.ik_pos,x.ik_max.toFixed(3),dec(x.ik_hand),dec(x.ik_foot),x.ik_any]));
+matrix('budget',['速度可行性','原路径超时 / 600','其中表达','其中起立','定时改动 > 5° / 600','改动下界 P95°','表达手腕 mm','起立手腕 mm'],m.map(x=>[x.name,x.too_long,x.express_long,x.rise_long,x.changed,dec(x.angle_p95),dec(x.ref_hand)+' → '+dec(x.adj_hand),dec(x.ref_rise)+' → '+dec(x.adj_rise)]));
+const s=DATA.semantic;
+matrix('syntax',['原始动作','R5','A','B'],[['gets up from the floor','r6canonical',20],['stands back up','r6back',0],['rises to standing','r6standing','—'],['gets to their feet','r6feet','—'],['returns to a standing position','r6upright','—'],['slowly stands up from the ground','r6slow','—'],['否定修饰 / 30','negative',4],['先挥再起 / 10','first',0],['先起再挥 / 10','second',0]].map(([name,k,b])=>[name,b,...s.map(x=>x[k])]));
+matrix('ordering',['独立 HTTP 复测','A 默认','A 提前','B 默认','B 提前'],[['先挥再起 / 10','wave_first'],['先起再挥 / 10','rise_first'],['扩展历史 / 20','more'],['换词加扩展历史 / 20','rewrite']].map(([name,k])=>[name,...s.flatMap(x=>['normal','quarter'].map(p=>x[p][k].npy.passed))]));
+const at=rows.findIndex(r=>r.key===new URLSearchParams(location.search).get('clip'));
+select(at<0?0:at);
+</script></body></html>

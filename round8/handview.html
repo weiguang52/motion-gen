@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>T2M · 手部网格复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153535;background:#f1f5f4;font:15px/1.6 "Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;line-height:1.45;color:inherit;border:1px solid #cfddda;background:white;border-radius:8px;padding:7px 13px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:#14887a;background:#e9f5f0}button:focus-visible{outline:3px solid #58b2a7;outline-offset:2px}
+button.active{color:#fff;border-color:#09685d;background:#09685d;font-weight:600}
+button:disabled{opacity:.4;cursor:default}h1,h2,h3,p{padding:0;margin:0}
+h1{font-size:21px;line-height:1.3}h2{font-size:21px}h3{font-size:17px}
+.wrap{max-width:1336px;margin:auto;padding:0 3vw}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{justify-content:space-between}
+header{background:#fff;border-bottom:1px solid #d7e1df;padding:16px 0}
+.sign{height:44px;width:44px;position:relative;background:#08685d;border-radius:13px}
+.sign:before,.sign:after{content:"";width:16px;height:16px;border-radius:50%;position:absolute;top:12px;border:2px solid #ecfbf9}
+.sign:before{left:6px}.sign:after{right:6px;border-color:#ffd799}
+.muted,.note{color:#55706e;font-size:13px}.mono{font-family:Consolas,monospace;color:#456765;font-size:13px}
+.meta{font-size:12px;color:#366960;font-weight:600;letter-spacing:.08em}
+main{padding-top:17px;padding-bottom:28px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px}
+aside,article,footer{background:white;border:1px solid #d8e2df;border-radius:13px}
+aside{padding:16px 12px;align-self:start;min-width:0}
+aside h3{padding:0 4px 10px;border-bottom:1px solid #e2ebe8}
+#items .muted{margin:14px 5px 4px;font-weight:bold}
+aside button{text-align:left;width:100%;border:1px solid transparent;font-size:14px;white-space:nowrap;padding:7px}
+aside button span{display:inline-block;min-width:29px;font-family:Consolas,monospace;opacity:.78}
+aside button.active{color:#085f54;background:#e2f4ed;border-color:#addbce}
+.switch{display:inline-flex;padding:3px;gap:2px;background:#eff4f3;border:1px solid #e3ece9;border-radius:10px}
+.switch button{border:none;padding:6px 13px;background:transparent;font-size:14px}
+.switch button.active{color:#055d53;background:white;box-shadow:0 1px 4px #25484220}
+#inspect{min-width:0}
+#summary{margin:0 0 12px}#phrase{margin-top:5px;font-size:14px;line-height:1.4;overflow-wrap:anywhere;color:#456260}
+#duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+article{padding:0;overflow:hidden}
+article .row{padding:12px 15px;gap:5px}
+article:last-child{border-color:#83bdb1}
+article:last-child h3{color:#046157}
+img{width:100%;aspect-ratio:648/498;height:auto;display:block}
+.picture{position:relative;box-shadow:inset 0 0 0 1px #dee7e4;border-block:1px solid #dee7e4}
+.scale{position:absolute;left:10px;bottom:8px;color:#365959;font-size:11px;text-align:center;line-height:1.4;background:#ffffffc9;border-radius:3px;padding:2px 0 4px}
+.scale:after{content:"";display:block;border:solid #42605e;border-width:0 1px 2px;height:4px}
+.chip{border-radius:7px;padding:4px 9px;font-size:13px;font-weight:600;color:#22645c;background:#e7f4f0}
+.bad{color:#a82a46;background:#ffeaed}
+.stat{font-weight:bold;font-size:16px}
+.key{font-size:13px;line-height:1.5;display:flex;gap:15px;flex-wrap:wrap;color:#3c5553;margin:12px 3px}
+.dot{display:inline-block;margin-right:5px;height:10px;width:10px;border-radius:50%;background:#dc1342}
+footer{padding:14px 16px}
+#frames{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap}
+#frames button{padding:6px 11px;font:14px/1.2 Consolas,monospace}
+#frames .flag:after{content:"";display:inline-block;background:#dd2750;width:6px;height:6px;border-radius:50%;margin-left:6px;vertical-align:middle}
+#frames .flag.active:after{background:#ffb8c7}
+.note{line-height:1.7;padding-top:10px}
+.note strong{color:#1a4c47}
+@media(max-width:950px){main{grid-template-columns:minmax(0,1fr);gap:13px}aside{padding:10px 12px}aside h3{display:none}#items{display:flex;align-items:center;gap:5px;flex-wrap:wrap}aside button{width:auto;padding:5px 8px;border-color:#e1e9e8;font-size:13px}#items .muted{display:none}aside button span{min-width:23px}}
+@media(max-width:650px){.wrap{padding:0 12px}header{padding:12px 0}.sign{display:none}h1,h2{font-size:18px}#duo{grid-template-columns:minmax(0,1fr);gap:9px}.meta{font-size:11px}article .row{padding:8px 12px}main{padding-top:10px}.switch button{padding:5px 9px}.key{gap:7px}.stat{font-size:15px}footer{padding:12px}#items{flex-wrap:nowrap;overflow:auto;max-width:100%;padding-bottom:3px}#items button{flex:none}#phrase{font-size:13px}.mono{font-size:12px}.note{font-size:13px}.row{gap:7px}}
+</style></head>
+<body>
+<header><div class="wrap row split">
+<div class="row"><div class="sign"></div><div><h1>手部网格复核</h1><div class="meta">T2M　/　ROUND 8　·　同题同帧</div></div></div>
+<div class="row"><div class="switch" aria-label="训练种子"><button id="a">种子 A</button><button id="b">种子 B</button></div>
+<div class="switch" aria-label="投影方向"><button id="front">正面</button><button id="side">侧面</button></div></div>
+</div></header>
+<div class="wrap"><main>
+<aside><h3>抽检片段 <span class="muted">11</span></h3><nav id="items" aria-label="片段"></nav></aside>
+<div id="inspect">
+<div id="summary"><div class="row split"><h2 id="title"></h2><div class="mono" id="ref"></div></div><p id="phrase"></p></div>
+<div id="duo"></div>
+<div class="key" id="key"></div>
+<footer>
+<div class="row split"><div><strong id="moment"></strong><div id="time" class="muted"></div></div>
+<div class="row"><button id="prev">← 上一处</button><button id="next">下一处 →</button></div></div>
+<div id="frames" aria-label="抽检帧"></div>
+<p id="explain" class="note"></p>
+</footer>
+<p class="note"><strong>如何对照</strong>　片号与帧号对应校准版评审页，开头 20 帧为历史。两版使用相同的投影方向与比例尺，水平方向各自居中。图像来自固定手型显示网格，不反映真实手指或接触力。仅供内部非商业研究。</p>
+</div>
+</main></div>
+<script id="payload" type="application/json">@@DETAIL@@</script>
+<script>
+'use strict';
+const clips=JSON.parse(document.getElementById('payload').textContent);
+const el=id=>document.getElementById(id);
+const node=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
+const names={clap:'反复拍手',salute:'右手敬礼',hands:'掌指与地面'};
+const short={clap:'拍手',salute:'敬礼',hands:'掌指'};
+const two=n=>String(n).padStart(2,'0');
+let pos=0,seed=0,view=0,index=0;
+const toggle=(b,v)=>{b.classList.toggle('active',v);b.setAttribute('aria-pressed',v?'true':'false')};
+const sign=x=>x<0?'−'+Math.abs(x).toFixed(2):x.toFixed(2);
+const chips=[];
+function label(kind,color){
+ const span=node('span');const d=node('i','dot');d.style.background=color;span.append(d,kind);return span
+}
+function display(){
+ const c=clips[pos],frames=c.events[seed],f=frames[index],floor=c.mode==='hands';
+ el('title').textContent=two(c.number)+'　'+names[c.mode];
+ el('ref').textContent=c.key;
+ el('phrase').textContent=c.prompts.join(' ');
+ el('moment').textContent='第 '+f.frame+' 帧　·　'+(index+1)+' / '+frames.length+' 处';
+ el('time').textContent=(f.frame===20?'最后一帧历史':'生成后 '+((f.frame-21)/30).toFixed(2)+' 秒')+'　·　30 帧/秒';
+ chips.forEach((b,k)=>toggle(b,k===pos));
+ ['a','b','front','side'].forEach((id,j)=>toggle(el(id),j<2?seed===j:view===j-2));
+ el('duo').replaceChildren();el('frames').replaceChildren();
+ for(const [i,info] of f.sides.entries()){
+   const box=node('article'),top=node('div','row split'),bottom=node('div','row split'),image=node('img');
+   const alarm=floor?info.level<0:info.cross;
+   const result=floor?(info.level< -5?'低于 −5 cm':info.level<0?'低于地面':'未低于地面'):(info.cross?'检出交叉':'未检出交叉');
+   const variant='R'+(7+i)+' '+(seed?'B':'A');
+   top.append(node('h3','',variant),node('span','chip'+(alarm?' bad':''),result));
+   const scene=node('div','picture'),bar=node('div','scale','5 cm');
+   bar.style.width=(500/f.cm)+'%';
+   image.src='data:image/jpeg;base64,'+info.images[view];
+   image.alt=variant+' 第 '+f.frame+' 帧 '+(view?'侧面':'正面')+' '+result;
+   scene.append(image,bar);
+   bottom.append(node('span','muted',floor?(info.side===1?'左手':'右手')+'最低点':'最近顶点距离'),
+    node('span','stat',floor?sign(info.level)+' cm':info.gap.toFixed(2)+' mm'));
+   box.append(top,scene,bottom);el('duo').append(box);
+ }
+ const key=el('key');key.replaceChildren();
+ if(floor){
+    key.append(label('最低点','#dc1342'),label('地面','#1a6c5e'),label('−5 cm 虚线','#c33340'));
+ }else{
+    key.append(label('右手','#f28937'),c.mode==='clap'?label('左手','#2b87d5'):label('头部','#7595aa'),label('三角面交叉点，含背面','#dc1342'));
+ }
+ frames.forEach((event,i)=>{
+   const item=event.sides[1],mark=floor?item.level< -5:item.cross;
+   const b=node('button',mark?'flag':'',String(event.frame));toggle(b,index===i);
+   b.title='第 '+event.frame+' 帧';b.onclick=()=>{index=i;display()};el('frames').append(b)
+ });
+ el('prev').disabled=index===0;el('next').disabled=index===frames.length-1;
+ el('explain').textContent=floor?'帧号旁的红点表示 R8 该手低于 −5 cm。包含历史末帧、前四个生成帧，以及两版各自的手部最低帧。每帧取两版中最低点所在的一侧，左右两图始终看同一只手。':(c.mode==='clap'?'按 R8 每次腕距合拢时抽帧。':'按 R8 右手最接近头部的连续 7 帧抽检。')+'同帧的 R7 可能尚未接近。帧号旁的红点代表 R8 检出交叉。图中红点为三角形边穿过另一侧表面的实际位置，包括被挡住的部分。顶点距离为正也可能相交。';
+}
+function choose(p,s){
+ pos=p;seed=s;const c=clips[pos],events=c.events[seed];
+ index=Math.max(0,events.findIndex(x=>c.mode==='hands'?x.frame===21:x.sides[1].cross));
+ display()
+}
+clips.forEach((c,i)=>{
+ if(!i||c.mode!==clips[i-1].mode)el('items').append(node('p','muted',names[c.mode]));
+ const b=node('button');b.id='clip'+c.number;
+ b.append(node('span','',two(c.number)),short[c.mode]+' · '+c.key.split('-')[1]);
+ b.onclick=()=>choose(i,seed);chips.push(b);el('items').append(b)
+});
+el('a').onclick=()=>choose(pos,0);el('b').onclick=()=>choose(pos,1);
+el('front').onclick=()=>{view=0;display()};el('side').onclick=()=>{view=1;display()};
+el('prev').onclick=()=>{if(index>0){index--;display()}};
+el('next').onclick=()=>{if(index<clips[pos].events[seed].length-1){index++;display()}};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el(e.key==='ArrowRight'?'next':'prev').click()}
+});
+choose(0,0);
+</script>
+</body></html>

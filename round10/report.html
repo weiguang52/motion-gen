@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R10 · 地坐挥手与指向 | MOTION LAB</title>
+<style>
+:root{--ink:#16313d;--sub:#506672;--line:#d8e2e2;--tint:#e8f4ee;--sea:#056d5e;--paper:#f5f7f5;--gold:#ae5019;color-scheme:light}
+*{box-sizing:border-box}body{background:var(--paper);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);margin:0}
+main,nav,header>div,footer{max-width:1400px;padding:0 34px;margin:auto}
+header{background:#11353f;color:white}header>div{padding-top:19px;padding-bottom:32px}
+.row,nav{display:flex;flex-wrap:wrap;gap:11px;align-items:center}.push{margin-left:auto}
+.logo{font-weight:800;letter-spacing:1.8px;font-size:14px}
+.stamp{background:#c3eadb;color:#154f48;font-weight:700;padding:2px 10px;border-radius:5px;letter-spacing:.7px;font-size:13px}
+.meta{color:#bdd0d3;font-size:13px}.kicker{font-size:12px;letter-spacing:2px;color:var(--sea);font-weight:800}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,43px);line-height:1.35;font-weight:650;margin:29px 0 12px}
+header p{font-size:17px;max-width:1030px;color:#edf6f5;line-height:1.8}
+.actions{margin-top:22px}.actions a,.actions span{border-radius:7px;padding:8px 14px;color:white;text-decoration:none;font-size:14px;font-weight:650;border:1px solid #83aaa8;white-space:nowrap}
+.actions a:first-child{background:#baf1da;color:#19433f;border-color:#baf1da}
+.actions a:hover{background:#fff;color:#0e5e54}
+.actions span{background:#fff0df;color:#9e420f;border-color:#ffddbb}
+a{color:var(--sea);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #d98731;outline-offset:3px}
+.wrap{background:white;border-bottom:1px solid var(--line)}
+nav{gap:22px;padding-top:12px;padding-bottom:12px}nav a{text-decoration:none;font-size:14px;font-weight:650}
+section{margin:30px 0;scroll-margin:12px}
+h2{font-size:23px;margin-top:4px;font-weight:690}h3{font-size:17px}small{font-size:13px;color:var(--sub);font-weight:500}
+p,li{color:var(--sub)}ul{margin:12px 0;padding-left:21px}li+li{margin-top:7px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.card,.box,details{background:white;border:1px solid var(--line);border-radius:12px}
+.card{padding:17px 18px}.card p{font-size:13px;margin:1px 0 12px}
+.line{display:grid;grid-template-columns:33px minmax(0,1fr) 76px;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:14px;color:#3c5866;height:29px}
+.line b{text-align:right;font-weight:590;letter-spacing:.1px}.bars{background:#f1f4f4;display:flex;gap:2px;flex-direction:column}.bars i{display:block;height:5px;background:#75909f}.bars i+i{background:#a0b6bb}
+.line:last-child{color:var(--sea);font-weight:bold}.line:last-child .bars i{background:#007966}.line:last-child .bars i+i{background:#46b48c}
+.warn .line:last-child{color:var(--gold)}.warn .line:last-child .bars i{background:#b85b20}.warn .line:last-child .bars i+i{background:#ea9d5d}
+.explain{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.box{padding:20px 23px;min-width:0}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.quick a{background:#edf5f2;text-decoration:none;padding:10px;border-radius:5px;font-size:14px}.quick a:hover{background:#c6e8dc}
+.quick b{color:#577976;font-weight:530;margin-right:9px;font-size:12px}
+.scroll{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:7px;background:white;scrollbar-width:thin}
+table{border-collapse:separate;border-spacing:0;min-width:100%;white-space:nowrap;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 13px;border-bottom:1px solid #ebefee;background:white}
+tr:last-child td,tr:last-child th{border-bottom:0}
+th{color:#49666e;background:#edf3f1;font-weight:650}
+tr>:first-child{position:sticky;left:0;text-align:left;box-shadow:1px 0 #dfe5e3;color:var(--ink)}
+.eight td:nth-last-child(-n+2){color:var(--sea);background:#f0faf7;font-weight:610}.eight th:nth-last-child(-n+2){background:#d8eee7}
+tr:hover td{background:#faf9f3}tbody th{background:white}
+.bad{color:#ac401a;font-weight:700}.good{color:#047363;font-weight:700}
+.heat th,.heat td{padding:9px 10px;text-align:center;border:2px solid white;font-size:13px}
+.heat .v8{background:#167661;color:white}.heat .v7,.heat .v6{background:#a9dac3}.heat .v5,.heat .v4{background:#f3e9c1}.heat .v3,.heat .v2,.heat .v1{background:#f8c4a3}.heat .v0{background:#b14523;color:white}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 18px;margin:12px 0 20px}.toc a{text-decoration:none;padding:5px 0;font-size:14px}.toc a:hover{text-decoration:underline}
+details{padding:13px 20px;scroll-margin:9px;margin:9px 0}
+summary{cursor:pointer;font-size:16px;font-weight:650}summary span{color:var(--sea);margin:0 12px 0 4px;font-size:14px}
+details[open]{padding-bottom:22px}details[open] summary{margin-bottom:9px}
+code{font:13px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{padding-bottom:38px;color:var(--sub);font-size:14px}.source p{margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:1110px){.cards{grid-template-columns:1fr 1fr}.explain{grid-template-columns:1fr}.toc{grid-template-columns:1fr 1fr}}
+@media(max-width:670px){header>div,nav,main,footer{padding-left:15px;padding-right:15px}.push{margin:0}.actions a,.actions span{padding:7px 10px}header p{font-size:15px}h2{font-size:20px}nav{gap:8px 16px}.cards,.toc{grid-template-columns:1fr}.card{padding:13px 15px}.box,details{padding:14px}section{margin:21px 0}.quick a{padding:8px;font-size:13px}.quick b{margin-right:5px}.line{height:26px}th,td{padding:8px 10px}tr>:first-child{white-space:normal;min-width:103px;max-width:140px}.heat tr>:first-child{min-width:63px}summary{font-size:15px}.scroll{max-height:64vh}details[open]{padding-bottom:14px}.logo{font-size:13px}}
+@media print{header{background:white;color:var(--ink)}header p,.meta{color:var(--sub)}.actions,nav,.toc{display:none}.scroll{overflow:visible}table{font-size:10px}.card,.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+ <div class="row"><span class="logo">MOTION LAB</span><span class="stamp">R10</span><span class="meta">HY-Motion Lite　/　Issue #10</span><span class="meta push">@@DATE@@　北京</span></div>
+ <h1>坐稳之后，手势能否跟上指令？</h1>
+ <p>@@CONTENT@@</p>
+ <div class="row actions"><a href="Round10_Quick.html">先看 @@K@@ 段 ↗</a><a href="Round10_Review.html">完整审阅 · @@N@@ 段 ↗</a><span>@@STATUS@@</span></div>
+</div></header>
+<div class="wrap"><nav><a href="#compare">四版对照</a><a href="#watch">看片要点</a><a href="#stress">短挥后起</a><a href="#guard">回归与时延</a><a href="#details">分项数据</a><a href="#trace">实验记录</a></nav></div>
+<main>
+<section id="compare">
+ <div class="kicker">01　同题对照</div>
+ <h2>先看动作是否完成，再核对轨迹</h2>
+ <p>每格依次列 A、B 两个训练种子，上条为 A，下条为 B。前五项来自同一批额外单侧题。R6 沿用既有对照，不能按两个独立训练重复解读。</p>
+ <div class="cards">@@BOARD@@</div>
+</section>
+<section class="explain" id="watch">
+ <div class="box"><div class="kicker">02　结果解读</div><h2>自动分数需要配合画面</h2><ul>@@NOTES@@</ul></div>
+ <div class="box"><div class="kicker">看片入口</div><h2>从同一帧开始比较</h2><div class="quick">@@LINKS@@</div>
+ <p>全量页含 @@CLOSE@@ 段手部特写、@@IMAGES@@ 张局部图。先按原速查看，再切到 0.5× 或逐帧核对。曲线可点击定位。特意保留了失败和边缘案例。</p></div>
+</section>
+<section id="stress">
+ <div class="kicker">03　同一句话换噪声</div><h2>2.5 秒挥手，再起立</h2>
+ <p>每列固定一个生成种子，数值为 8 个前缀里两段都通过的数量。绿色越深，通过数越多。横向滚动可查看全部 16 列。</p>
+ @@HEAT@@
+</section>
+<section id="guard">
+ <div class="kicker">04　验收条件</div><h2>基础能力、穿插与单流时延</h2>
+ <p>两项并列时依次为原时长和换时长。时延按本轮给定的参考区间标示。冷与热指文本缓存，两者都已预热 CUDA Graph 并关闭响应缓存。站姿及掌指下穿另看分项 07。</p>
+ @@SAFETY@@
+</section>
+<section id="details">
+ <div class="kicker">05　复核明细</div><h2>按问题查看原始计数与配对区间</h2>
+ <div class="toc">@@INDEX@@</div>
+ @@DATA@@
+</section>
+<section class="box source" id="trace">
+ <div class="kicker">06　实验记录</div><h2>两组均从各自的 R8 开始</h2>
+ <p>训练保留原有主干及地坐支撑，只拟合上肢可观测通道的速度场。先训练完整窗口，再使用标注有效段。没有折返代理损失、条件振荡器、动作模板或推理重抽。沿用 R9 的拍手素材和末步手部保护，补上斜向接近时的指尖余量。原始训练数据保持不变。</p>
+ <p>锁定 @@SELECT@@。使用隔离的 f993bfa 请求入口，每组 2,016 次带历史请求。R10 新增 4,032 次导出，八组共核对 16,128 次。历史长 20 帧，30 Hz。单张 RTX 4090、FP32、CFG 5、16 步。无前缀走独立逐元素复现检查。所有分数根据完整清单计算。</p>
+ <p>仅用于非商业研究。评审只覆盖人体动作与显示网格。未做机器人关节限制、重定向或仿真。</p>
+ <p>选档记录　<code>@@SHA@@</code></p>@@DELTAS@@
+ <a href="evidence.md">打开 Markdown 数据表</a>
+</section>
+</main>
+<footer>Motion Lab　·　T2M　·　Round 10　　<a href="#compare">返回顶部 ↑</a></footer>
+<script>
+function focusTable(){const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView({block:'start'})}}
+window.addEventListener('hashchange',focusTable);focusTable();
+document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>{document.getElementById(a.hash.slice(1)).open=true}));
+</script>
+</body>
+</html>
